@@ -1,224 +1,1220 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MedX - Apprendre la médecine seul & efficacement avec MedX</title>
-  <!-- FontAwesome pour les icônes de la page -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f97316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>S – Meilleur des Meilleurs | Bac Madagascar</title>
+
+  <!-- MANIFESTE PWA INTÉGRÉ EN DATA-URI (FICHIER UNIQUE) -->
+  <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22S%20-%20Meilleur%20des%20Meilleurs%22%2C%22short_name%22%3A%22Bac%20S%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2318100c%22%2C%22theme_color%22%3A%22%23f97316%22%2C%22orientation%22%3A%22portrait%22%7D' />
 
   <style>
     :root {
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --bg-main: #f8fafc;
-      --surface: #ffffff;
-      --text-main: #0f172a;
+      --bg-dark: #18100c;
+      --text-dark: #1e293b;
       --text-muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
-      --radius: 12px;
+      --accent-orange: #f97316;
+      --accent-gold: #eab308;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); line-height: 1.5; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    /* En-tête / Navigation */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 2rem;
+    body {
+      background: #0f0a07;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #3b1c0a 0%, #1d1410 38%, #141118 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 78px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+    }
+
+    /* HEADER */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(24, 14, 8, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .app-header h1 {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    /* DRAPEAU MADAGASCAR */
+    .mada-flag {
+      display: flex;
+      width: 26px;
+      height: 18px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .flag-white { width: 34%; background: #ffffff; }
+    .flag-right { width: 66%; display: flex; flex-direction: column; }
+    .flag-red { height: 50%; background: #fc3d32; }
+    .flag-green { height: 50%; background: #007e3a; }
+
+    /* ÉCRANS */
+    .screen {
+      display: none;
+      padding: 14px 16px;
+      animation: fadeIn 0.2s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BANNIÈRE HERO SÉRIE S */
+    .hero-banner {
+      background: radial-gradient(circle at top, #fbbf24 0%, #ea580c 55%, #7c2d12 100%);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .hero-badge { font-size: 1.8rem; margin-bottom: -6px; }
+    .hero-letter {
+      font-size: 3.4rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .hero-slogan {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-style: italic;
+      margin-top: 6px;
+      color: #fef08a;
+    }
+    .hero-sub {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    /* GRILLE DES 6 TUILES */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tile {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 8px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .tile:active { transform: scale(0.95); }
+    .tile-icon { font-size: 1.6rem; }
+    .tile-label { font-size: 0.78rem; font-weight: 700; line-height: 1.2; text-align: center; }
+
+    .tile-orange { background: linear-gradient(145deg, #f97316, #c2410c); }
+    .tile-cyan   { background: linear-gradient(145deg, #06b6d4, #0369a1); }
+    .tile-purple { background: linear-gradient(145deg, #8b5cf6, #5b21b6); }
+    .tile-green  { background: linear-gradient(145deg, #22c55e, #15803d); }
+    .tile-pink   { background: linear-gradient(145deg, #ec4899, #be185d); }
+    .tile-amber  { background: linear-gradient(145deg, #eab308, #b45309); }
+
+    /* CARTE PROGRESSION */
+    .progress-card {
+      background: linear-gradient(135deg, #291d18, #3b261c);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .progress-info { display: flex; align-items: center; gap: 12px; }
+    .progress-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 4px solid #f97316;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fde047;
+    }
+    .progress-title { font-size: 0.85rem; color: #cbd5e1; }
+    .progress-level { font-size: 0.95rem; font-weight: 700; color: #fff; }
+    .trophy { font-size: 1.8rem; }
+
+    /* ONGLETS DE FILTRE PAR MATIÈRE */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #f97316;
+      color: #fff;
+    }
+
+    /* LISTES DE LEÇONS / VIDÉOS / SUJETS */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .list-card {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .list-card:active { transform: scale(0.99); }
+
+    .list-card-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      overflow: hidden;
+    }
+
+    .list-icon {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: #fff7ed;
+      color: #ea580c;
+    }
+
+    .pdf-badge {
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 9px 7px;
+      border-radius: 8px;
+    }
+
+    .list-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 265px;
+    }
+    .list-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .chevron { color: #94a3b8; font-weight: 700; font-size: 1.1rem; }
+
+    /* QCM INTERACTIF */
+    .qcm-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      margin-bottom: 12px;
     }
+    .timer-pill {
+      background: #16a34a;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .qcm-counter {
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+    }
+    .qcm-card {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .qcm-subject-tag {
+      display: inline-block;
+      background: #ffedd5;
+      color: #c2410c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .qcm-question {
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .qcm-options { display: flex; flex-direction: column; gap: 8px; }
 
-    /* Style du conteneur du Logo SVG */
-    .brand-logo-svg {
+    .option-btn {
       display: flex;
       align-items: center;
-      text-decoration: none;
-      height: 42px;
-      transition: opacity 0.2s ease;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
     }
-    .brand-logo-svg:hover {
-      opacity: 0.9;
-    }
-    .brand-logo-svg svg {
-      height: 100%;
-      width: auto;
-    }
-
-    /* Liens de Navigation */
-    .nav-links {
+    .option-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
       display: flex;
-      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
     }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .option-btn.correct .option-letter { background: #16a34a; color: #fff; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .option-btn.wrong .option-letter { background: #dc2626; color: #fff; }
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--primary);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: #f0f9ff;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-    .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; color: var(--text-main); font-weight: 800; }
-    .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto 1.5rem auto; }
-    .btn-hero {
-      background: var(--primary);
-      color: white;
-      text-decoration: none;
-      padding: 0.75rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      display: inline-block;
-      transition: background 0.2s;
-    }
-    .btn-hero:hover { background: var(--primary-dark); }
-
-    /* Section Ressources */
-    .container { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; }
-    .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.25rem; }
-    
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-    }
-    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; }
-    .card a { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
-    .card a:hover { text-decoration: underline; }
-
-    /* Bouton Téléchargement App */
-    .btn-app {
-      background: var(--primary);
-      color: white;
-      text-decoration: none;
-      padding: 0.85rem 1.25rem;
+    .qcm-feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: background 0.2s;
+      font-size: 0.88rem;
     }
-    .btn-app:hover { background: var(--primary-dark); }
-    .app-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; }
+    .qcm-feedback.ok { background: #dcfce7; color: #166534; }
+    .qcm-feedback.ko { background: #fee2e2; color: #991b1b; }
+
+    .qcm-explanation {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #1e3a8a;
+      line-height: 1.4;
+    }
+
+    .qcm-actions { display: flex; flex-direction: column; gap: 8px; }
+    .qcm-nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* BOUTONS CTA */
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+    .cta-orange { background: linear-gradient(90deg, #f97316, #ea580c); }
+    .cta-blue   { background: linear-gradient(90deg, #2563eb, #1d4ed8); }
+    .cta-purple { background: linear-gradient(90deg, #7c3aed, #5b21b6); }
+    .cta-dark   { background: #334155; }
+
+    /* DIVERS & MODALE */
+    .section-intro { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 10px; }
+    .sim-card {
+      background: #fff;
+      color: var(--text-dark);
+      padding: 18px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-specs { list-style: none; font-size: 0.9rem; color: #334155; line-height: 1.6; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-content {
+      background: #fff;
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body { font-size: 0.9rem; line-height: 1.55; }
+
+    /* BARRE NAVIGATION INFÉRIEURE */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #18110e;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 30;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .nav-item small { font-size: 0.7rem; font-weight: 600; }
+    .nav-item.active { color: #fbbf24; }
   </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <button id="btn-back" class="icon-btn hidden" aria-label="Retour">←</button>
+      <h1 id="header-title">S – Meilleur des Meilleurs</h1>
+      <div class="mada-flag" title="Madagascar">
+        <span class="flag-white"></span>
+        <div class="flag-right">
+          <span class="flag-red"></span>
+          <span class="flag-green"></span>
+        </div>
+      </div>
+    </header>
 
-  <!-- BARRE DE NAVIGATION AVEC LOGO VECTORIEL MEDX -->
-  <header>
-    <a href="index.html" class="brand-logo-svg" title="MedX Accueil">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120">
-        <defs>
-          <linearGradient id="medGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0066FF" />
-            <stop offset="100%" stop-color="#00C6FF" />
-          </linearGradient>
-        </defs>
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <main id="screen-home" class="screen active">
+      <div class="hero-banner">
+        <div class="hero-badge">🎓</div>
+        <div class="hero-letter">S</div>
+        <p class="hero-slogan">Réussir, c'est possible !</p>
+        <span class="hero-sub">Préparation Bac Madagascar • Série S</span>
+      </div>
 
-        <!-- Texte MED -->
-        <text x="10" y="85" font-family="'Segoe UI', Roboto, sans-serif" font-size="68" font-weight="800" fill="#0F172A" letter-spacing="2">
-          MED
-        </text>
+      <div class="dashboard-grid">
+        <button class="tile tile-orange" onclick="navigateTo('cours')">
+          <span class="tile-icon">📖</span>
+          <span class="tile-label">Cours<br>Série S</span>
+        </button>
 
-        <!-- X Vectoriel Stéthoscope -->
-        <g transform="translate(170, 10)">
-          <!-- Branche gauche du X -->
-          <path d="M 25 20 L 45 20 L 85 100 L 65 100 Z" fill="url(#medGradient)" />
-          
-          <!-- Branche droite du X -->
-          <path d="M 75 20 L 58 53 L 72 63 L 95 20 Z" fill="url(#medGradient)" />
-          
-          <!-- Boucle stéthoscope -->
-          <path d="M 58 53 C 45 75 40 95 60 112 C 75 125 100 120 110 100 C 115 90 110 80 100 80 C 90 80 88 92 82 98 C 75 105 65 102 58 92 C 52 82 55 70 65 58 Z" fill="url(#medGradient)" />
+        <button class="tile tile-cyan" onclick="navigateTo('exercices')">
+          <span class="tile-icon">✍️</span>
+          <span class="tile-label">Exercices<br>Corrigés</span>
+        </button>
 
-          <!-- Pavillon du stéthoscope -->
-          <circle cx="102" cy="80" r="12" fill="url(#medGradient)" />
-          <circle cx="102" cy="80" r="7" fill="#FFFFFF" />
-          
-          <!-- Embouts auriculaires -->
-          <circle cx="25" cy="18" r="4" fill="#0066FF" />
-          <circle cx="95" cy="18" r="4" fill="#0066FF" />
-        </g>
-      </svg>
-    </a>
+        <button class="tile tile-purple" onclick="navigateTo('qcm')">
+          <span class="tile-icon">☑️</span>
+          <span class="tile-label">QCM<br>Série S</span>
+        </button>
 
-    <nav class="nav-links">
-      <a href="index.html" class="active">Accueil</a>
-      <a href="anglais.htm">Anglais</a>
-      <a href="medecine.htm">Médecine</a>
-      <a href="contact.htm">Services</a>
-      <a href="un propos.htm">À propos</a>
+        <button class="tile tile-green" onclick="navigateTo('videos')">
+          <span class="tile-icon">▶️</span>
+          <span class="tile-label">Vidéos<br>Pédagogiques</span>
+        </button>
+
+        <button class="tile tile-pink" onclick="navigateTo('sujets')">
+          <span class="tile-icon">📄</span>
+          <span class="tile-label">Sujets<br>Bac S</span>
+        </button>
+
+        <button class="tile tile-amber" onclick="navigateTo('simulations')">
+          <span class="tile-icon">⏱️</span>
+          <span class="tile-label">Simulations<br>d'examens</span>
+        </button>
+      </div>
+
+      <div class="progress-card" onclick="navigateTo('revisions')">
+        <div class="progress-info">
+          <div class="progress-circle">
+            <span id="progress-percent">70%</span>
+          </div>
+          <div>
+            <div class="progress-title">Ma progression</div>
+            <div class="progress-level" id="progress-level">Niveau : Très bon</div>
+          </div>
+        </div>
+        <div class="trophy">🏆</div>
+      </div>
+    </main>
+
+    <!-- ÉCRAN 2 : COURS SÉRIE S (20 LEÇONS PAR MATIÈRE) -->
+    <section id="screen-cours" class="screen">
+      <div class="filter-tabs" id="cours-tabs">
+        <button class="tab-btn active" onclick="filterCourses('maths', this)">Maths (20)</button>
+        <button class="tab-btn" onclick="filterCourses('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-btn" onclick="filterCourses('svt', this)">SVT (20)</button>
+        <button class="tab-btn" onclick="filterCourses('philo', this)">Philo & Langues (20)</button>
+      </div>
+
+      <div id="courses-list" class="item-list"></div>
+    </section>
+
+    <!-- ÉCRAN 3 : EXERCICES CORRIGÉS -->
+    <section id="screen-exercices" class="screen">
+      <div class="section-intro">Séries d'exercices types Bac avec correction détaillée :</div>
+      <div id="exercices-list" class="item-list"></div>
+    </section>
+
+    <!-- ÉCRAN 4 : QCM SÉRIE S (20 QCM PAR MATIÈRE) -->
+    <section id="screen-qcm" class="screen">
+      <div class="filter-tabs" id="qcm-tabs">
+        <button class="tab-btn active" onclick="filterQcm('all', this)">Toutes (80)</button>
+        <button class="tab-btn" onclick="filterQcm('maths', this)">Maths (20)</button>
+        <button class="tab-btn" onclick="filterQcm('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-btn" onclick="filterQcm('svt', this)">SVT (20)</button>
+        <button class="tab-btn" onclick="filterQcm('philo', this)">Philo/Langues (20)</button>
+      </div>
+
+      <div class="qcm-topbar">
+        <div class="timer-pill">⏱️ <span id="qcm-timer">30:00</span></div>
+        <div class="qcm-counter">Question <span id="qcm-index">1</span> / <span id="qcm-total">20</span></div>
+      </div>
+
+      <div class="qcm-card">
+        <span class="qcm-subject-tag" id="qcm-subject">Mathématiques</span>
+        <h2 id="qcm-question" class="qcm-question">Chargement...</h2>
+        <div id="qcm-options" class="qcm-options"></div>
+
+        <div id="qcm-feedback" class="qcm-feedback hidden"></div>
+        <div id="qcm-explanation" class="qcm-explanation hidden"></div>
+      </div>
+
+      <div class="qcm-actions">
+        <div class="qcm-nav-row">
+          <button class="cta-btn cta-dark" onclick="prevQuestion()">⬅️ Précédente</button>
+          <button class="cta-btn cta-blue" onclick="nextQuestion()">Suivante ➡️</button>
+        </div>
+        <button class="cta-btn cta-purple" onclick="toggleExplanation()">💡 Voir l'explication</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 5 : VIDÉOS PÉDAGOGIQUES (20 VIDÉOS PAR MATIÈRE) -->
+    <section id="screen-videos" class="screen">
+      <div class="filter-tabs" id="videos-tabs">
+        <button class="tab-btn active" onclick="filterVideos('maths', this)">Maths (20)</button>
+        <button class="tab-btn" onclick="filterVideos('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-btn" onclick="filterVideos('svt', this)">SVT (20)</button>
+        <button class="tab-btn" onclick="filterVideos('philo', this)">Philo & Langues (20)</button>
+      </div>
+
+      <div id="videos-list" class="item-list"></div>
+    </section>
+
+    <!-- ÉCRAN 6 : SUJETS D'EXAMENS BAC S -->
+    <section id="screen-sujets" class="screen">
+      <div class="filter-tabs" id="sujets-tabs">
+        <button class="tab-btn active" onclick="filterSujets('all', this)">Bac S</button>
+        <button class="tab-btn" onclick="filterSujets('2025', this)">2025</button>
+        <button class="tab-btn" onclick="filterSujets('2024', this)">2024</button>
+        <button class="tab-btn" onclick="filterSujets('2023', this)">2023</button>
+      </div>
+
+      <div id="sujets-list" class="item-list"></div>
+    </section>
+
+    <!-- ÉCRAN 7 : SIMULATIONS D'EXAMENS -->
+    <section id="screen-simulations" class="screen">
+      <div class="sim-card">
+        <h3>🎯 Examen Blanc Bac Série S</h3>
+        <p>Conditions réelles d'examen : chronomètre officiel et entraînement sur les 80 QCM par matière.</p>
+        <ul class="sim-specs">
+          <li>• Mathématiques (Coeff. 5)</li>
+          <li>• Physique-Chimie (Coeff. 5)</li>
+          <li>• Sciences de la Vie et de la Terre (Coeff. 4)</li>
+          <li>• Philosophie & Langues</li>
+        </ul>
+        <button class="cta-btn cta-orange" onclick="navigateTo('qcm')">
+          🚀 Démarrer une simulation
+        </button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 8 : PROFIL & RÉVISIONS -->
+    <section id="screen-revisions" class="screen">
+      <div class="sim-card">
+        <h3>📊 Suivi de Révision Série S</h3>
+        <p>Score QCM enregistré : <strong id="saved-score">0</strong> pts</p>
+        <p>Objectif : Mention Très Bien au Baccalauréat de Madagascar.</p>
+        <button class="cta-btn cta-blue" onclick="resetProgress()">Réinitialiser ma progression</button>
+      </div>
+    </section>
+
+    <!-- MODALE LECTEUR -->
+    <div id="reader-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Titre</h3>
+          <button onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION INFÉRIEURE -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="home" onclick="navigateTo('home', this)">
+        <span>🏠</span>
+        <small>Accueil</small>
+      </button>
+      <button class="nav-item" data-target="cours" onclick="navigateTo('cours', this)">
+        <span>📚</span>
+        <small>Cours</small>
+      </button>
+      <button class="nav-item" data-target="qcm" onclick="navigateTo('qcm', this)">
+        <span>🏆</span>
+        <small>QCM</small>
+      </button>
+      <button class="nav-item" data-target="videos" onclick="navigateTo('videos', this)">
+        <span>▶️</span>
+        <small>Vidéos</small>
+      </button>
     </nav>
-  </header>
+  </div>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <h1>Apprendre la médecine seul & efficacement</h1>
-    <p>Une méthode simple basée sur des ressources claires et des cours pratiques.</p>
-    <a href="medecine.html" class="btn-hero">Découvrir les cours</a>
-  </section>
+  <script>
+    /* =========================================================================
+       1. SERVICE WORKER HORS-LIGNE EMBARQUÉ (FICHIER UNIQUE)
+       ========================================================================= */
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'bac-s-singlefile-v1';
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('fetch', e => {
+          e.respondWith(
+            caches.match(e.request).then(res => res || fetch(e.request).catch(() => new Response('Hors ligne')))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
 
-  <!-- CONTENU PRINCIPAL -->
-  <main class="container">
-    <h2 class="section-title">Ressources & Exercices</h2>
+    /* =========================================================================
+       2. CONFIGURATION DES COURS : 20 LEÇONS PAR MATIÈRE
+          -> Modifiez simplement "titre" et collez votre URL dans "lien" !
+       ========================================================================= */
+    const COURS_PAR_MATIERE = {
+      maths: [
+        { num: 1,  titre: "Leçon 1 : Nombres complexes (Forme algébrique & trigonométrique)", lien: "COLLER_VOTRE_LIEN_MATHS_01_ICI" },
+        { num: 2,  titre: "Leçon 2 : Nombres complexes et géométrie", lien: "COLLER_VOTRE_LIEN_MATHS_02_ICI" },
+        { num: 3,  titre: "Leçon 3 : Limites et continuité d'une fonction", lien: "COLLER_VOTRE_LIEN_MATHS_03_ICI" },
+        { num: 4,  titre: "Leçon 4 : Dérivabilité et étude de fonctions", lien: "COLLER_VOTRE_LIEN_MATHS_04_ICI" },
+        { num: 5,  titre: "Leçon 5 : Fonction logarithme népérien (ln)", lien: "COLLER_VOTRE_LIEN_MATHS_05_ICI" },
+        { num: 6,  titre: "Leçon 6 : Fonction exponentielle (exp)", lien: "COLLER_VOTRE_LIEN_MATHS_06_ICI" },
+        { num: 7,  titre: "Leçon 7 : Fonctions puissances et croissance comparée", lien: "COLLER_VOTRE_LIEN_MATHS_07_ICI" },
+        { num: 8,  titre: "Leçon 8 : Primitives d'une fonction continue", lien: "COLLER_VOTRE_LIEN_MATHS_08_ICI" },
+        { num: 9,  titre: "Leçon 9 : Calcul intégral et aires", lien: "COLLER_VOTRE_LIEN_MATHS_09_ICI" },
+        { num: 10, titre: "Leçon 10 : Équations différentielles linéaires", lien: "COLLER_VOTRE_LIEN_MATHS_10_ICI" },
+        { num: 11, titre: "Leçon 11 : Suites numériques et récurrence", lien: "COLLER_VOTRE_LIEN_MATHS_11_ICI" },
+        { num: 12, titre: "Leçon 12 : Suites adjacentes et convergence", lien: "COLLER_VOTRE_LIEN_MATHS_12_ICI" },
+        { num: 13, titre: "Leçon 13 : Dénombrement et analyse combinatoire", lien: "COLLER_VOTRE_LIEN_MATHS_13_ICI" },
+        { num: 14, titre: "Leçon 14 : Probabilités conditionnelles et indépendance", lien: "COLLER_VOTRE_LIEN_MATHS_14_ICI" },
+        { num: 15, titre: "Leçon 15 : Variables aléatoires et loi binomiale", lien: "COLLER_VOTRE_LIEN_MATHS_15_ICI" },
+        { num: 16, titre: "Leçon 16 : Arithmétique dans Z (Divisibilité et congruences)", lien: "COLLER_VOTRE_LIEN_MATHS_16_ICI" },
+        { num: 17, titre: "Leçon 17 : Nombres premiers et théorème de Bézout", lien: "COLLER_VOTRE_LIEN_MATHS_17_ICI" },
+        { num: 18, titre: "Leçon 18 : Géométrie dans l'espace (Produit scalaire)", lien: "COLLER_VOTRE_LIEN_MATHS_18_ICI" },
+        { num: 19, titre: "Leçon 19 : Droites et plans de l'espace", lien: "COLLER_VOTRE_LIEN_MATHS_19_ICI" },
+        { num: 20, titre: "Leçon 20 : Similitudes planes directes", lien: "COLLER_VOTRE_LIEN_MATHS_20_ICI" }
+      ],
+      pc: [
+        { num: 1,  titre: "Leçon 1 : Cinématique du point matériel", lien: "COLLER_VOTRE_LIEN_PC_01_ICI" },
+        { num: 2,  titre: "Leçon 2 : Les trois lois de Newton", lien: "COLLER_VOTRE_LIEN_PC_02_ICI" },
+        { num: 3,  titre: "Leçon 3 : Mouvement dans un champ de pesanteur uniforme", lien: "COLLER_VOTRE_LIEN_PC_03_ICI" },
+        { num: 4,  titre: "Leçon 4 : Mouvement des satellites et planètes", lien: "COLLER_VOTRE_LIEN_PC_04_ICI" },
+        { num: 5,  titre: "Leçon 5 : Oscillateurs mécaniques libres (Pendule)", lien: "COLLER_VOTRE_LIEN_PC_05_ICI" },
+        { num: 6,  titre: "Leçon 6 : Champ magnétique et force de Lorentz", lien: "COLLER_VOTRE_LIEN_PC_06_ICI" },
+        { num: 7,  titre: "Leçon 7 : Induction électromagnétique et loi de Lenz", lien: "COLLER_VOTRE_LIEN_PC_07_ICI" },
+        { num: 8,  titre: "Leçon 8 : Dipôle RC (Charge et décharge)", lien: "COLLER_VOTRE_LIEN_PC_08_ICI" },
+        { num: 9,  titre: "Leçon 9 : Dipôle RL et bobine", lien: "COLLER_VOTRE_LIEN_PC_09_ICI" },
+        { num: 10, titre: "Leçon 10 : Circuit RLC série en régime forcé", lien: "COLLER_VOTRE_LIEN_PC_10_ICI" },
+        { num: 11, titre: "Leçon 11 : Ondes mécaniques progressives", lien: "COLLER_VOTRE_LIEN_PC_11_ICI" },
+        { num: 12, titre: "Leçon 12 : Interférences lumineuses (Fentes de Young)", lien: "COLLER_VOTRE_LIEN_PC_12_ICI" },
+        { num: 13, titre: "Leçon 13 : Radioactivité et réactions nucléaires", lien: "COLLER_VOTRE_LIEN_PC_13_ICI" },
+        { num: 14, titre: "Leçon 14 : Cinétique chimique et facteurs cinétiques", lien: "COLLER_VOTRE_LIEN_PC_14_ICI" },
+        { num: 15, titre: "Leçon 15 : Autoprotolyse de l'eau et pH", lien: "COLLER_VOTRE_LIEN_PC_15_ICI" },
+        { num: 16, titre: "Leçon 16 : Acides forts et bases fortes", lien: "COLLER_VOTRE_LIEN_PC_16_ICI" },
+        { num: 17, titre: "Leçon 17 : Acides faibles, bases faibles et solutions tampons", lien: "COLLER_VOTRE_LIEN_PC_17_ICI" },
+        { num: 18, titre: "Leçon 18 : Dosages acido-basiques", lien: "COLLER_VOTRE_LIEN_PC_18_ICI" },
+        { num: 19, titre: "Leçon 19 : Les alcools et leurs oxydations", lien: "COLLER_VOTRE_LIEN_PC_19_ICI" },
+        { num: 20, titre: "Leçon 20 : Acides carboxyliques, esters et saponification", lien: "COLLER_VOTRE_LIEN_PC_20_ICI" }
+      ],
+      svt: [
+        { num: 1,  titre: "Leçon 1 : Structure et réplication de l'ADN", lien: "COLLER_VOTRE_LIEN_SVT_01_ICI" },
+        { num: 2,  titre: "Leçon 2 : Synthèse des protéines (Transcription & Traduction)", lien: "COLLER_VOTRE_LIEN_SVT_02_ICI" },
+        { num: 3,  titre: "Leçon 3 : La mitose et le cycle cellulaire", lien: "COLLER_VOTRE_LIEN_SVT_03_ICI" },
+        { num: 4,  titre: "Leçon 4 : La méiose et le brassage chromosomique", lien: "COLLER_VOTRE_LIEN_SVT_04_ICI" },
+        { num: 5,  titre: "Leçon 5 : Lois de Mendel (Monohybridisme)", lien: "COLLER_VOTRE_LIEN_SVT_05_ICI" },
+        { num: 6,  titre: "Leçon 6 : Dihybridisme et gènes liés", lien: "COLLER_VOTRE_LIEN_SVT_06_ICI" },
+        { num: 7,  titre: "Leçon 7 : Génétique humaine et arbres généalogiques", lien: "COLLER_VOTRE_LIEN_SVT_07_ICI" },
+        { num: 8,  titre: "Leçon 8 : Gamétogenèse chez l'Homme", lien: "COLLER_VOTRE_LIEN_SVT_08_ICI" },
+        { num: 9,  titre: "Leçon 9 : Fécondation et développement embryonnaire", lien: "COLLER_VOTRE_LIEN_SVT_09_ICI" },
+        { num: 10, titre: "Leçon 10 : Régulation des cycles sexuels", lien: "COLLER_VOTRE_LIEN_SVT_10_ICI" },
+        { num: 11, titre: "Leçon 11 : Maîtrise de la reproduction", lien: "COLLER_VOTRE_LIEN_SVT_11_ICI" },
+        { num: 12, titre: "Leçon 12 : Le tissu nerveux et le potentiel d'action", lien: "COLLER_VOTRE_LIEN_SVT_12_ICI" },
+        { num: 13, titre: "Leçon 13 : La transmission synaptique", lien: "COLLER_VOTRE_LIEN_SVT_13_ICI" },
+        { num: 14, titre: "Leçon 14 : Le réflexe myotatique", lien: "COLLER_VOTRE_LIEN_SVT_14_ICI" },
+        { num: 15, titre: "Leçon 15 : Activité cardiaque et pression artérielle", lien: "COLLER_VOTRE_LIEN_SVT_15_ICI" },
+        { num: 16, titre: "Leçon 16 : Régulation de la glycémie", lien: "COLLER_VOTRE_LIEN_SVT_16_ICI" },
+        { num: 17, titre: "Leçon 17 : Le système immunitaire (Immunité innée & acquise)", lien: "COLLER_VOTRE_LIEN_SVT_17_ICI" },
+        { num: 18, titre: "Leçon 18 : Dysfonctionnements immunitaires et VIH", lien: "COLLER_VOTRE_LIEN_SVT_18_ICI" },
+        { num: 19, titre: "Leçon 19 : Cartographie géologique", lien: "COLLER_VOTRE_LIEN_SVT_19_ICI" },
+        { num: 20, titre: "Leçon 20 : Géologie de Madagascar", lien: "COLLER_VOTRE_LIEN_SVT_20_ICI" }
+      ],
+      philo: [
+        { num: 1,  titre: "Leçon 1 : Méthodologie de la dissertation philosophique", lien: "COLLER_VOTRE_LIEN_PHILO_01_ICI" },
+        { num: 2,  titre: "Leçon 2 : Méthodologie du commentaire de texte", lien: "COLLER_VOTRE_LIEN_PHILO_02_ICI" },
+        { num: 3,  titre: "Leçon 3 : La conscience et l'inconscient", lien: "COLLER_VOTRE_LIEN_PHILO_03_ICI" },
+        { num: 4,  titre: "Leçon 4 : Le désir et les passions", lien: "COLLER_VOTRE_LIEN_PHILO_04_ICI" },
+        { num: 5,  titre: "Leçon 5 : Autrui et l'intersubjectivité", lien: "COLLER_VOTRE_LIEN_PHILO_05_ICI" },
+        { num: 6,  titre: "Leçon 6 : La liberté et le déterminisme", lien: "COLLER_VOTRE_LIEN_PHILO_06_ICI" },
+        { num: 7,  titre: "Leçon 7 : Le devoir et la morale", lien: "COLLER_VOTRE_LIEN_PHILO_07_ICI" },
+        { num: 8,  titre: "Leçon 8 : Le bonheur", lien: "COLLER_VOTRE_LIEN_PHILO_08_ICI" },
+        { num: 9,  titre: "Leçon 9 : La culture et la nature", lien: "COLLER_VOTRE_LIEN_PHILO_09_ICI" },
+        { num: 10, titre: "Leçon 10 : Le langage et la communication", lien: "COLLER_VOTRE_LIEN_PHILO_10_ICI" },
+        { num: 11, titre: "Leçon 11 : Le travail et la technique", lien: "COLLER_VOTRE_LIEN_PHILO_11_ICI" },
+        { num: 12, titre: "Leçon 12 : L'art et le beau", lien: "COLLER_VOTRE_LIEN_PHILO_12_ICI" },
+        { num: 13, titre: "Leçon 13 : La religion", lien: "COLLER_VOTRE_LIEN_PHILO_13_ICI" },
+        { num: 14, titre: "Leçon 14 : La science et la vérité", lien: "COLLER_VOTRE_LIEN_PHILO_14_ICI" },
+        { num: 15, titre: "Leçon 15 : La démonstration et l'expérimentation", lien: "COLLER_VOTRE_LIEN_PHILO_15_ICI" },
+        { num: 16, titre: "Leçon 16 : L'État, la justice et le droit", lien: "COLLER_VOTRE_LIEN_PHILO_16_ICI" },
+        { num: 17, titre: "Leçon 17 : Français - Résumé et discussion", lien: "COLLER_VOTRE_LIEN_PHILO_17_ICI" },
+        { num: 18, titre: "Leçon 18 : Français - Essai argumentatif", lien: "COLLER_VOTRE_LIEN_PHILO_18_ICI" },
+        { num: 19, titre: "Leçon 19 : Anglais - Reading Comprehension & Grammar", lien: "COLLER_VOTRE_LIEN_PHILO_19_ICI" },
+        { num: 20, titre: "Leçon 20 : Malagasy - Famakafakana sy Lahatsoratra", lien: "COLLER_VOTRE_LIEN_PHILO_20_ICI" }
+      ]
+    };
 
-    <div class="grid-cards">
-      <div class="card">
-        <h3>Exercice sous forme de QCM</h3>
-        <p>Comprendre la leçon et mémoriser les points importants.</p>
-        <a href="#">Ouvrir l'exercice</a>
-      </div>
+    /* =========================================================================
+       3. CONFIGURATION DES VIDÉOS : 20 VIDÉOS PAR MATIÈRE
+          -> Modifiez simplement "titre", "duree" et collez votre URL dans "lien" !
+       ========================================================================= */
+    const VIDEOS_PAR_MATIERE = {
+      maths: Array.from({ length: 20 }, (_, i) => ({
+        num: i + 1,
+        titre: `Vidéo Maths ${i + 1} : [Cliquez dans le code pour modifier le titre]`,
+        duree: "10:00",
+        lien: `COLLER_VOTRE_LIEN_VIDEO_MATHS_${String(i + 1).padStart(2, '0')}_ICI`
+      })),
+      pc: Array.from({ length: 20 }, (_, i) => ({
+        num: i + 1,
+        titre: `Vidéo Physique-Chimie ${i + 1} : [Modifier le titre ici]`,
+        duree: "12:00",
+        lien: `COLLER_VOTRE_LIEN_VIDEO_PC_${String(i + 1).padStart(2, '0')}_ICI`
+      })),
+      svt: Array.from({ length: 20 }, (_, i) => ({
+        num: i + 1,
+        titre: `Vidéo SVT ${i + 1} : [Modifier le titre ici]`,
+        duree: "09:30",
+        lien: `COLLER_VOTRE_LIEN_VIDEO_SVT_${String(i + 1).padStart(2, '0')}_ICI`
+      })),
+      philo: Array.from({ length: 20 }, (_, i) => ({
+        num: i + 1,
+        titre: `Vidéo Philo/Langues ${i + 1} : [Modifier le titre ici]`,
+        duree: "08:45",
+        lien: `COLLER_VOTRE_LIEN_VIDEO_PHILO_${String(i + 1).padStart(2, '0')}_ICI`
+      }))
+    };
 
-      <div class="card">
-        <h3>Lesson sur toutes les Unités d'études</h3>
-        <p>Maîtrisez les Unités d'études.</p>
-        <a href="medecine.html">Lire la leçon</a>
-      </div>
+    /* =========================================================================
+       4. BANQUE DE 80 QCM (20 PAR MATIÈRE : MATHS, PC, SVT, PHILO/LANGUES)
+       ========================================================================= */
+    const QCM_BANK = [
+      // --- 20 QCM MATHÉMATIQUES ---
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La dérivée de f(x) = ln(x² + 1) sur ℝ est :', options: ['1 / (x² + 1)', '2x / (x² + 1)', '2x · ln(x² + 1)', 'x / (x² + 1)'], answer: 1, explanation: 'La dérivée de ln(u) est u\'/u avec u(x) = x² + 1 et u\'(x) = 2x.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Le module du nombre complexe z = 3 - 4i est :', options: ['1', '7', '5', '25'], answer: 2, explanation: '|z| = √(3² + (-4)²) = √25 = 5.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La limite de (eˣ - 1) / x quand x tend vers 0 vaut :', options: ['0', '1', '+∞', 'e'], answer: 1, explanation: 'C’est le taux d’accroissement de exp en 0, égal à exp\'(0) = e⁰ = 1.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Une primitive de f(x) = 2x·e^(x²) sur ℝ est :', options: ['e^(x²)', '2e^(x²)', 'x²·e^(x²)', 'e^(2x)'], answer: 0, explanation: 'De la forme u\'·e^u avec u(x) = x², donc une primitive est e^u = e^(x²).' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La valeur de i²⁰²⁶ dans ℂ est :', options: ['1', '-1', 'i', '-i'], answer: 1, explanation: '2026 = 4 × 506 + 2, donc i²⁰²⁶ = i² = -1.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Les solutions de l’équation différentielle y\' + 3y = 0 sont :', options: ['C·e^(3x)', 'C·e^(-3x)', '3x + C', 'C·cos(3x)'], answer: 1, explanation: 'Pour y\' + ay = 0, les solutions sont y(x) = C·e^(-ax).' },
+      { cat: 'maths', matiere: 'Mathématiques', question: '∫₀¹ eˣ dx est égale à :', options: ['e', 'e - 1', '1 - e', '1'], answer: 1, explanation: '[eˣ]₀¹ = e¹ - e⁰ = e - 1.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Si uₙ = 5 × (1/2)ⁿ, alors lim(n→+∞) uₙ vaut :', options: ['5', '+∞', '0', '1/2'], answer: 2, explanation: 'Suite géométrique de raison q = 1/2 ∈ ]-1 ; 1[, donc elle converge vers 0.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Le nombre d’anagrammes du mot "BAC" est :', options: ['3', '6', '9', '27'], answer: 1, explanation: '3! = 3 × 2 × 1 = 6 permutations possibles.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Un argument de z = 1 + i est :', options: ['π/2', 'π/3', 'π/4', 'π/6'], answer: 2, explanation: 'cos(θ) = √2/2 et sin(θ) = √2/2, donc arg(z) = π/4 [2π].' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La limite de ln(x) / x quand x tend vers +∞ est :', options: ['+∞', '1', '0', '-∞'], answer: 2, explanation: 'Par croissance comparée, x l’emporte sur ln(x) en +∞.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'L’équation ln(2x - 1) = 0 a pour solution :', options: ['x = 1/2', 'x = 1', 'x = 0', 'x = e'], answer: 1, explanation: 'ln(2x - 1) = 0 ⇔ 2x - 1 = 1 ⇔ 2x = 2 ⇔ x = 1.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Dans une loi binomiale B(n, p), l’espérance E(X) vaut :', options: ['n + p', 'n / p', 'n × p', 'n × p(1 - p)'], answer: 2, explanation: 'L’espérance d’une variable binomiale est E(X) = np.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Deux vecteurs u(1; 2; -1) et v(3; 0; 3) sont :', options: ['Colinéaires', 'Orthogonaux', 'Opposés', 'Égaux'], answer: 1, explanation: 'Produit scalaire u·v = 1×3 + 2×0 + (-1)×3 = 3 - 3 = 0, donc orthogonaux.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Le reste de la division euclidienne de 29 par 5 est :', options: ['5', '4', '1', '0'], answer: 1, explanation: '29 = 5 × 5 + 4 avec 0 ≤ 4 < 5.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La dérivée de cos(3x) est :', options: ['sin(3x)', '-sin(3x)', '-3sin(3x)', '3sin(3x)'], answer: 2, explanation: '(cos(u))\' = -u\'·sin(u) = -3sin(3x).' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'Si P(A) = 0,4 et P(B) = 0,5 avec A et B indépendants, P(A ∩ B) vaut :', options: ['0,9', '0,2', '0,1', '0,45'], answer: 1, explanation: 'Pour deux événements indépendants, P(A ∩ B) = P(A) × P(B) = 0,4 × 0,5 = 0,2.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La somme 1 + 2 + 3 + ... + 10 vaut :', options: ['45', '50', '55', '60'], answer: 2, explanation: 'n(n+1)/2 = 10 × 11 / 2 = 55.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La forme exponentielle de z = -2 est :', options: ['2e^(iπ)', '2e^(iπ/2)', '2e^(0)', '-2e^(iπ)'], answer: 0, explanation: 'Module 2 et argument π car z est un réel strictement négatif.' },
+      { cat: 'maths', matiere: 'Mathématiques', question: 'La fonction f(x) = x³ est :', options: ['Paire', 'Impaire', 'Ni paire ni impaire', 'Périodique'], answer: 1, explanation: 'f(-x) = (-x)³ = -x³ = -f(x), donc f est impaire.' },
 
-      <div class="card">
-        <h3>American English</h3>
-        <p>Expressions clés et vocabulaire usuel des natifs.</p>
-        <a href="#">Découvrir</a>
-      </div>
-    </div>
+      // --- 20 QCM PHYSIQUE-CHIMIE ---
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La constante de temps τ d’un dipôle RC s’exprime par :', options: ['τ = R / C', 'τ = C / R', 'τ = R × C', 'τ = √(RC)'], answer: 2, explanation: 'τ = R × C en secondes (Ω × F = s).' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'Le pH d’une solution d’acide fort de concentration C = 10⁻³ mol/L vaut :', options: ['3', '11', '7', '1,5'], answer: 0, explanation: 'Pour un acide fort dilué, pH = -log(C) = -log(10⁻³) = 3.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'À la résonance d’intensité dans un circuit RLC série, l’impédance Z vaut :', options: ['Z = Lω', 'Z = 1/(Cω)', 'Z = R', 'Z = 0'], answer: 2, explanation: 'À la résonance, Lω₀ = 1/(Cω₀), donc Z = R.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La période propre T₀ d’un pendule élastique horizontal (m, k) est :', options: ['2π√(k/m)', '2π√(m/k)', '2π√(g/l)', '√(m/k)'], answer: 1, explanation: 'T₀ = 2π√(m/k).' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'L’énergie emmagasinée dans un condensateur de capacité C est :', options: ['1/2 · L · i²', '1/2 · C · u²', 'C · u', 'R · i²'], answer: 1, explanation: 'E_c = 1/2 · C · u_C² en Joules.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'L’oxydation ménagée d’un alcool primaire en défaut d’oxydant donne :', options: ['Une cétone', 'Un aldéhyde', 'Un alcène', 'Un ester'], answer: 1, explanation: 'Un alcool primaire oxydé avec défaut d’oxydant conduit à un aldéhyde.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'L’interfrange i dans l’expérience des fentes de Young vaut :', options: ['λ·D / a', 'λ·a / D', 'a·D / λ', 'λ / (a·D)'], answer: 0, explanation: 'i = λ·D / a (D : distance fentes-écran, a : écart entre fentes).' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La relation entre demi-vie t₁/₂ et constante radioactive λ est :', options: ['t₁/₂ = λ · ln(2)', 't₁/₂ = ln(2) / λ', 't₁/₂ = 1 / λ', 't₁/₂ = e^λ'], answer: 1, explanation: 'N(t₁/₂) = N₀/2 ⇒ e^(-λ·t₁/₂) = 1/2 ⇒ t₁/₂ = ln(2) / λ.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La réaction entre un acide carboxylique et un alcool est :', options: ['Totale et rapide', 'Lente et limitée', 'Totale et lente', 'Instantannée'], answer: 1, explanation: 'L’estérification directe est lente, limitée (réversible) et athermique.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La force de Lorentz exercée sur une charge q de vitesse v dans B est :', options: ['F = q·E', 'F = q·(v ∧ B)', 'F = m·g', 'F = I·l·B'], answer: 1, explanation: 'La force magnétique de Lorentz est F = q(v ∧ B).' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'À 25°C, le produit ionique de l’eau Ke vaut :', options: ['10⁻⁷', '10⁻¹⁴', '14', '7'], answer: 1, explanation: 'À 25°C, Ke = [H₃O⁺][OH⁻] = 10⁻¹⁴.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La constante de temps τ d’une bobine (L, R) vaut :', options: ['R / L', 'L / R', 'L × R', '√(L/R)'], answer: 1, explanation: 'Dans un dipôle RL, τ = L / R.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La saponification d’un ester par la soude (NaOH) est une réaction :', options: ['Limitée', 'Totale', 'Équilibrée', 'Endothermique'], answer: 1, explanation: 'La saponification est une réaction lente mais totale.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La deuxième loi de Newton s’écrit pour un système de masse constante :', options: ['∑F = m·v', '∑F = m·a', '∑F = 0', '∑F = 1/2 m·v²'], answer: 1, explanation: 'Dans un référentiel galiléen, ∑F_ext = m·a_G.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'À la demi-équivalence d’un dosage acide faible / base forte :', options: ['pH = 7', 'pH = pKa', 'pH = 14', 'pH = 0'], answer: 1, explanation: 'À la demi-équivalence, [A⁻] = [AH], d’où pH = pKa.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'Un alcool tertiaire soumis à une oxydation ménagée :', options: ['Donne un acide', 'Donne une cétone', 'Ne réagit pas', 'Donne un aldéhyde'], answer: 2, explanation: 'Le carbone fonctionnel d’un alcool tertiaire ne porte pas d’atome d’hydrogène.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La célérité c d’une onde lumineuse dans le vide vaut environ :', options: ['3 × 10⁶ m/s', '3 × 10⁸ m/s', '340 m/s', '3 × 10⁵ m/s'], answer: 1, explanation: 'c ≈ 3,00 × 10⁸ m·s⁻¹.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'La radioactivité β⁻ correspond à l’émission :', options: ['D’un noyau d’hélium', 'D’un électron', 'D’un positon', 'D’un photon'], answer: 1, explanation: 'Lors de la désintégration β⁻, un neutron se transforme en proton + électron.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'L’énergie d’un photon de fréquence ν est donnée par :', options: ['E = h / ν', 'E = h · ν', 'E = m · c', 'E = 1/2 h·ν²'], answer: 1, explanation: 'Relation de Planck-Einstein : E = h·ν = h·c/λ.' },
+      { cat: 'pc', matiere: 'Physique-Chimie', question: 'Un catalyseur modifie :', options: ['L’état final du système', 'La vitesse de réaction', 'Le rendement final', 'Le pH final'], answer: 1, explanation: 'Un catalyseur accélère la réaction sans modifier l’état d’équilibre.' },
 
-    <!-- TÉLÉCHARGEMENT APK -->
-    <div>
-      <a href="#" class="btn-app">
-        <i class="fa-solid fa-mobile-screen-button"></i> Télécharger l'Application Android (APK Gratuit)
-      </a>
-      <div class="app-note">Compatible avec tous les Android.</div>
-    </div>
-  </main>
+      // --- 20 QCM SVT ---
+      { cat: 'svt', matiere: 'SVT', question: 'La séparation des chromatides sœurs a lieu durant :', options: ['La prophase', 'La métaphase', 'L’anaphase', 'La télophase'], answer: 2, explanation: 'Durant l’anaphase, les centromères se clivent et les chromatides migrent aux pôles.' },
+      { cat: 'svt', matiere: 'SVT', question: 'La synthèse de l’ARNm à partir de l’ADN s’appelle :', options: ['La réplication', 'La transcription', 'La traduction', 'La mitose'], answer: 1, explanation: 'La transcription se déroule dans le noyau grâce à l’ARN polymérase.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Dans l’ARN, la base azotée qui remplace la thymine (T) est :', options: ['L’adénine (A)', 'La guanine (G)', 'L’uracile (U)', 'La cytosine (C)'], answer: 2, explanation: 'L’ARN contient A, U, C, G (pas de thymine).' },
+      { cat: 'svt', matiere: 'SVT', question: 'Un test-cross consiste à croiser un individu de phénotype dominant avec :', options: ['Un individu homozygote dominant', 'Un individu double récessif', 'Un individu hétérozygote', 'Un individu sauvage'], answer: 1, explanation: 'Le test-cross utilise un testeur homozygote récessif.' },
+      { cat: 'svt', matiere: 'SVT', question: 'L’hormone responsable du pic déclenchant l’ovulation est :', options: ['La progestérone', 'La LH', 'L’insuline', 'La testostérone'], answer: 1, explanation: 'Le pic de LH provoque l’ovulation vers le 14e jour du cycle.' },
+      { cat: 'svt', matiere: 'SVT', question: 'L’hormone hypoglycémiante sécrétée par les cellules β du pancréas est :', options: ['Le glucagon', 'L’insuline', 'L’adrénaline', 'Le cortisol'], answer: 1, explanation: 'L’insuline favorise le stockage du glucose (glycogénogenèse) et baisse la glycémie.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Les anticorps sont sécrétés par :', options: ['Les lymphocytes T8', 'Les plasmocytes', 'Les hématies', 'Les macrophages'], answer: 1, explanation: 'Les lymphocytes B se différencient en plasmocytes producteurs d’anticorps.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Le potentiel de repos d’un neurone est d’environ :', options: ['+30 mV', '-70 mV', '0 mV', '+100 mV'], answer: 1, explanation: 'La membrane plasmique est polarisée autour de -70 mV au repos.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Le brassage intrachromosomique résulte du :', options: ['Brassage interchromosomique', 'Crossing-over en prophase I', 'De la fécondation', 'De la réplication'], answer: 1, explanation: 'L’échange de segments entre chromosomes homologues (crossing-over) a lieu en prophase I.' },
+      { cat: 'svt', matiere: 'SVT', question: 'La traduction de l’ARNm en protéine s’effectue au niveau :', options: ['Du noyau', 'Des ribosomes', 'Des mitochondries', 'De la membrane'], answer: 1, explanation: 'Les ribosomes lisent les codons de l’ARNm dans le cytoplasme.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Un neurotransmetteur libéré dans la fente synaptique provoque l’ouverture de canaux :', options: ['Voltage-dépendants', 'Chimio-dépendants', 'Mécaniques', 'Thermiques'], answer: 1, explanation: 'Les récepteurs postsynaptiques sont des canaux chimio-dépendants.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Dans le réflexe myotatique, le centre nerveux est :', options: ['Le cerveau', 'La moelle épinière', 'Le cervelet', 'Le bulbe rachidien'], answer: 1, explanation: 'Le réflexe myotatique est un réflexe médullaire monosynaptique.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Le VIH infecte prioritairement :', options: ['Les lymphocytes T4 (CD4)', 'Les globules rouges', 'Les neurones', 'Les plaquettes'], answer: 0, explanation: 'Le VIH cible les cellules possédant le récepteur CD4, notamment les LT4.' },
+      { cat: 'svt', matiere: 'SVT', question: 'La réplication de l’ADN s’effectue selon un mode :', options: ['Conservatif', 'Semi-conservatif', 'Dispersif', 'Aléatoire'], answer: 1, explanation: 'Chaque nouvelle molécule d’ADN conserve un brin ancien et synthétise un brin nouveau.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Si un gène est porté par le chromosome X et récessif, la maladie touche surtout :', options: ['Les filles', 'Les garçons', 'Autant les deux', 'Personne'], answer: 1, explanation: 'Les garçons (XY) n’ont qu’un seul chromosome X.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Le corps jaune sécrète principalement :', options: ['De la FSH', 'De la progestérone et des œstrogènes', 'De la GnRH', 'De la testostérone'], answer: 1, explanation: 'En phase lutéale, le corps jaune sécrète surtout de la progestérone.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Le codon initiateur de la traduction est généralement :', options: ['UAA', 'AUG', 'UGA', 'UAG'], answer: 1, explanation: 'AUG code pour la méthionine et démarre la traduction.' },
+      { cat: 'svt', matiere: 'SVT', question: 'En géologie, le socle cristallin de Madagascar occupe environ :', options: ['Un tiers de l’île (Ouest)', 'Deux tiers de l’île (Centre et Est)', 'Uniquement le Sud', 'Uniquement le Nord'], answer: 1, explanation: 'Le socle précambrien couvre environ les 2/3 orientaux de Madagascar.' },
+      { cat: 'svt', matiere: 'SVT', question: 'Sur une carte géologique, des courbes de niveau très rapprochées indiquent :', options: ['Une plaine plate', 'Une pente forte', 'Une rivière', 'Une faille'], answer: 1, explanation: 'Plus les courbes de niveau sont serrées, plus la pente topographique est raide.' },
+      { cat: 'svt', matiere: 'SVT', question: 'La pilule œstroprogestative agit principalement en :', options: ['Stimulant l’ovulation', 'Inhibant le complexe hypothalamo-hypophysaire', 'Détruisant les spermatozoïdes', 'Provoquant la nidation'], answer: 1, explanation: 'Elle exerce un rétrocontrôle négatif bloquant le pic de LH et l’ovulation.' },
+
+      // --- 20 QCM PHILO & LANGUES ---
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Qui est l’auteur de la célèbre formule « Je pense, donc je suis » ?', options: ['Platon', 'René Descartes', 'Emmanuel Kant', 'Jean-Paul Sartre'], answer: 1, explanation: 'Descartes formule le Cogito dans le Discours de la méthode (1637).' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Pour Sartre, « L’existence précède l’essence » signifie que :', options: ['L’Homme a un destin fixé d’avance', 'L’Homme se définit par ses actes et sa liberté', 'La nature domine l’Homme', 'Dieu décide tout'], answer: 1, explanation: 'L’existentialisme affirme que l’Homme existe d’abord puis se construit librement.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Selon Freud, le psychisme humain est composé de :', options: ['Corps et âme', 'Ça, Moi et Surmoi', 'Raison et passion', 'Sens et entendement'], answer: 1, explanation: 'La seconde topique freudienne distingue le Ça, le Moi et le Surmoi.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Pour Karl Popper, une théorie scientifique doit être :', options: ['Irréfutable', 'Falsifiable (réfutable)', 'Dogmatique', 'Éternelle'], answer: 1, explanation: 'Le critère de scientificité selon Popper est la réfutabilité par l’expérience.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Chez Kant, l’impératif catégorique commande :', options: ['Par intérêt personnel', 'Par devoir moral universel', 'Par peur de la loi', 'Pour le plaisir'], answer: 1, explanation: 'L’action morale doit pouvoir être érigée en loi universelle.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Dans l’allégorie de la Caverne de Platon, les ombres représentent :', options: ['La vérité absolue', 'Les illusions du monde sensible', 'Les idées mathématiques', 'Le Bien suprême'], answer: 1, explanation: 'Les prisonniers prennent les apparences sensibles pour la réalité.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Pour Rousseau, le contrat social permet de concilier :', options: ['Richesse et pouvoir', 'Liberté et obéissance à la loi', 'Force et contrainte', 'Roi et sujets'], answer: 1, explanation: 'Obéir à la loi qu’on s’est prescrite est liberté selon Rousseau.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Selon Spinoza, la liberté consiste dans :', options: ['L’ignorance des causes', 'La connaissance de la nécessité', 'Le hasard pur', 'Le caprice'], answer: 1, explanation: 'Comprendre ce qui nous détermine rend l’homme libre et actif.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Gaston Bachelard affirme que la connaissance scientifique se construit :', options: ['Dans le prolongement de l’opinion', 'Contre l’opinion (rupture épistémologique)', 'Sans expérience', 'Par intuition pure'], answer: 1, explanation: '« L’opinion pense mal ; elle ne pense pas » (La Formation de l’esprit scientifique).' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Pour Aristote, l’Homme est par nature :', options: ['Un animal solitaire', 'Un animal politique', 'Un pur esprit', 'Un dieu déchu'], answer: 1, explanation: 'L’Homme s’accomplit au sein de la cité (polis).' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Une dissertation philosophique comporte obligatoirement :', options: ['Un résumé de cours', 'Une introduction, un développement dialectique et une conclusion', 'Une biographie d’auteur', 'Une liste de citations'], answer: 1, explanation: 'La structure problématisée (thèse, antithèse, synthèse) est essentielle.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Pour Nietzsche, la morale traditionnelle est souvent :', options: ['Une affirmation de la vie', 'Une négation des instincts vitaux', 'Une science exacte', 'Une loi physique'], answer: 1, explanation: 'Nietzsche critique les valeurs qui déprécient la vie terrestre.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Le solipsisme est la doctrine selon laquelle :', options: ['Tout est matière', 'Seul le sujet pensant existe avec certitude', 'Dieu est dans la nature', 'La science explique tout'], answer: 1, explanation: 'Le solipsisme enferme le sujet dans sa seule conscience.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Selon Hegel, « Rien de grand ne s’est accompli dans le monde sans... » :', options: ['Argent', 'Passion', 'Hasard', 'Silence'], answer: 1, explanation: 'La passion est le moteur de l’histoire chez Hegel.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'En français, une proposition subordonnée introduite par "bien que" exprime :', options: ['La cause', 'La concession / l’opposition', 'Le but', 'La conséquence'], answer: 1, explanation: '« Bien que » introduit une subordonnée circonstancielle de concession (suivie du subjonctif).' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'Quelle figure de style consiste à rapprocher deux termes opposés (ex: « obscure clarté ») ?', options: ['La métaphore', 'L’oxymore', 'L’anaphore', 'La litote'], answer: 1, explanation: 'L’oxymore unit deux mots contradictoires dans un même groupe.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'In English, choose the correct form: "If I ____ harder, I would pass the Bac."', options: ['study', 'studied', 'will study', 'have studied'], answer: 1, explanation: 'Conditionnel type 2 : If + Past Simple, ... would + base verbale.' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'In English: "She has lived in Antananarivo ____ 2020."', options: ['for', 'since', 'during', 'ago'], answer: 1, explanation: '« Since » s’utilise devant un point de départ précis dans le passé (2020).' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'In English, the passive form of "Students revise lessons" is:', options: ['Lessons are revised by students', 'Lessons were revised', 'Lessons is revised', 'Students are revised'], answer: 0, explanation: 'Présent simple passif : sujet + are + participe passé (revised).' },
+      { cat: 'philo', matiere: 'Philo & Langues', question: 'En philosophie, l’empirisme soutient que toute connaissance provient :', options: ['Des idées innées', 'De l’expérience sensible', 'De la seule logique', 'Du rêve'], answer: 1, explanation: 'Locke et Hume montrent que l’esprit est à l’origine une table rase.' }
+    ];
+
+    /* =========================================================================
+       5. SUJETS BAC & EXERCICES
+       ========================================================================= */
+    const EXERCICES_DATA = [
+      { title: 'Exercice Type Bac : Nombres Complexes', sub: 'Résolution dans ℂ et configurations géométriques', content: '<p><strong>Énoncé :</strong> Résoudre z² - 4z + 8 = 0.</p><p><strong>Corrigé :</strong> Δ = -16 = (4i)², d’où z₁ = 2 - 2i et z₂ = 2 + 2i.</p>' },
+      { title: 'Exercice Type Bac : Circuit RLC Série', sub: 'Impédance et résonance d’intensité', content: '<p><strong>Corrigé :</strong> À la résonance, Lω₀ = 1/(Cω₀) et l’impédance totale est minimale (Z = R).</p>' },
+      { title: 'Exercice Type Bac : Génétique Mendélienne', sub: 'Dihybridisme avec gènes liés', content: '<p><strong>Méthode :</strong> L’obtention de 2 grands pourcentages parentaux et 2 petits recombinés lors d’un test-cross prouve la liaison génétique avec crossing-over.</p>' }
+    ];
+
+    const SUJETS_DATA = [
+      { year: '2025', title: 'Sujet Bac Série S 2025 (Corrigé)', sub: 'Session officielle Madagascar • Maths, PC, SVT' },
+      { year: '2024', title: 'Sujet Bac Série S 2024 (Corrigé)', sub: 'Session officielle Madagascar • Maths, PC, SVT' },
+      { year: '2023', title: 'Sujet Bac Série S 2023 (Corrigé)', sub: 'Session officielle Madagascar • Maths, PC, SVT' },
+      { year: '2022', title: 'Sujet Bac Série S 2022 (Corrigé)', sub: 'Session officielle Madagascar • Maths, PC, SVT' },
+      { year: '2021', title: 'Sujet Bac Série S 2021 (Corrigé)', sub: 'Session officielle Madagascar • Maths, PC, SVT' }
+    ];
+
+    /* =========================================================================
+       6. LOGIQUE APPLICATIVE
+       ========================================================================= */
+    let activeQcmList = [...QCM_BANK];
+    let currentQcmIndex = 0;
+    let qcmAnswered = false;
+    let score = parseInt(localStorage.getItem('bac_s_score') || '0', 10);
+    let timerSeconds = 30 * 60;
+    let timerInterval = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCourses('maths');
+      renderVideos('maths');
+      renderExercices();
+      renderSujets('all');
+      loadQuestion(0);
+      updateScoreUI();
+    });
+
+    function navigateTo(screenName, navBtn = null) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen-${screenName}`);
+      if (target) target.classList.add('active');
+
+      const titles = {
+        home: 'S – Meilleur des Meilleurs',
+        cours: 'Cours Série S (20 / matière)',
+        exercices: 'Exercices Corrigés S',
+        qcm: 'QCM Série S (20 / matière)',
+        videos: 'Vidéos (20 / matière)',
+        sujets: 'Sujets d\'examens Bac S',
+        simulations: 'Simulations d\'examens',
+        revisions: 'Profil & Révisions'
+      };
+      document.getElementById('header-title').textContent = titles[screenName] || 'Série S';
+
+      const backBtn = document.getElementById('btn-back');
+      if (screenName === 'home') {
+        backBtn.classList.add('hidden');
+      } else {
+        backBtn.classList.remove('hidden');
+        backBtn.onclick = () => navigateTo('home');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (navBtn) {
+        navBtn.classList.add('active');
+      } else {
+        const matchingNav = document.querySelector(`.nav-item[data-target="${screenName}"]`);
+        if (matchingNav) matchingNav.classList.add('active');
+      }
+
+      if (screenName === 'qcm' && !timerInterval) startTimer();
+    }
+
+    // COURS (20 PAR MATIÈRE)
+    function renderCourses(matiere) {
+      const list = document.getElementById('courses-list');
+      const lecons = COURS_PAR_MATIERE[matiere] || [];
+      list.innerHTML = lecons.map(item => `
+        <div class="list-card" onclick="ouvrirLien('${escapeStr(item.titre)}', '${escapeStr(item.lien)}', 'Cours')">
+          <div class="list-card-left">
+            <div class="list-icon">${item.num}</div>
+            <div>
+              <div class="list-title">${item.titre}</div>
+              <div class="list-sub">${item.lien.startsWith('http') ? 'Lien prêt • Cliquer pour ouvrir' : 'Emplacement prêt (coller le lien dans le code)'}</div>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      `).join('');
+    }
+
+    function filterCourses(matiere, btn) {
+      document.querySelectorAll('#cours-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCourses(matiere);
+    }
+
+    // VIDÉOS (20 PAR MATIÈRE)
+    function renderVideos(matiere) {
+      const list = document.getElementById('videos-list');
+      const videos = VIDEOS_PAR_MATIERE[matiere] || [];
+      list.innerHTML = videos.map(v => `
+        <div class="list-card" onclick="ouvrirLien('${escapeStr(v.titre)}', '${escapeStr(v.lien)}', 'Vidéo')">
+          <div class="list-card-left">
+            <div class="list-icon">▶️ ${v.num}</div>
+            <div>
+              <div class="list-title">${v.titre}</div>
+              <div class="list-sub">Durée : ${v.duree} • ${v.lien.startsWith('http') ? 'Lien vidéo actif' : 'Emplacement vidéo prêt'}</div>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      `).join('');
+    }
+
+    function filterVideos(matiere, btn) {
+      document.querySelectorAll('#videos-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderVideos(matiere);
+    }
+
+    // OUVERTURE D'UN LIEN DE COURS OU VIDÉO
+    function ouvrirLien(titre, lien, type) {
+      if (lien && lien.startsWith('http')) {
+        window.open(lien, '_blank', 'noopener');
+      } else {
+        openModal(titre, `
+          <p><strong>Type :</strong> ${type} Série S</p>
+          <p style="margin-top:8px;">Aucun lien externe n'est encore collé pour cet élément.</p>
+          <p style="margin-top:8px; background:#f1f5f9; padding:8px; border-radius:8px; font-size:0.8rem;">
+            Pour l'activer, ouvrez ce fichier HTML et remplacez <code>${lien}</code> par votre lien (Google Drive, YouTube, PDF, etc.).
+          </p>
+        `);
+      }
+    }
+
+    // EXERCICES & SUJETS
+    function renderExercices() {
+      document.getElementById('exercices-list').innerHTML = EXERCICES_DATA.map(ex => `
+        <div class="list-card" onclick="openModal('${escapeStr(ex.title)}', \`${ex.content}\`)">
+          <div class="list-card-left">
+            <div class="list-icon">✍️</div>
+            <div>
+              <div class="list-title">${ex.title}</div>
+              <div class="list-sub">${ex.sub}</div>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSujets(yearFilter) {
+      const filtered = yearFilter === 'all' ? SUJETS_DATA : SUJETS_DATA.filter(s => s.year === yearFilter);
+      document.getElementById('sujets-list').innerHTML = filtered.map(s => `
+        <div class="list-card" onclick="openModal('${escapeStr(s.title)}', '<p><strong>${s.sub}</strong></p><p>Archive officielle Bac Série S Madagascar.</p>')">
+          <div class="list-card-left">
+            <div class="pdf-badge">PDF</div>
+            <div>
+              <div class="list-title">${s.title}</div>
+              <div class="list-sub">${s.sub}</div>
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      `).join('');
+    }
+
+    function filterSujets(year, btn) {
+      document.querySelectorAll('#sujets-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSujets(year);
+    }
+
+    // QCM FILTRABLE PAR MATIÈRE (20 PAR MATIÈRE)
+    function filterQcm(cat, btn) {
+      document.querySelectorAll('#qcm-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeQcmList = (cat === 'all') ? [...QCM_BANK] : QCM_BANK.filter(q => q.cat === cat);
+      currentQcmIndex = 0;
+      loadQuestion(0);
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('qcm-timer').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function loadQuestion(index) {
+      qcmAnswered = false;
+      const q = activeQcmList[index];
+      document.getElementById('qcm-index').textContent = index + 1;
+      document.getElementById('qcm-total').textContent = activeQcmList.length;
+      document.getElementById('qcm-subject').textContent = q.matiere;
+      document.getElementById('qcm-question').textContent = `${index + 1}. ${q.question}`;
+
+      const feedback = document.getElementById('qcm-feedback');
+      const explanation = document.getElementById('qcm-explanation');
+      feedback.classList.add('hidden');
+      explanation.classList.add('hidden');
+      explanation.textContent = q.explanation;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('qcm-options').innerHTML = q.options.map((opt, i) => `
+        <button class="option-btn" onclick="selectOption(${i}, this)">
+          <span class="option-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectOption(selectedIndex, btnEl) {
+      if (qcmAnswered) return;
+      qcmAnswered = true;
+
+      const q = activeQcmList[currentQcmIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('qcm-feedback');
+      feedback.classList.remove('hidden', 'ok', 'ko');
+
+      if (selectedIndex === q.answer) {
+        btnEl.classList.add('correct');
+        feedback.classList.add('ok');
+        feedback.textContent = '✅ Bonne réponse ! C’est bien !';
+        score += 10;
+        localStorage.setItem('bac_s_score', score);
+        updateScoreUI();
+      } else {
+        btnEl.classList.add('wrong');
+        buttons[q.answer].classList.add('correct');
+        feedback.classList.add('ko');
+        feedback.textContent = '❌ Mauvaise réponse. Cliquez sur « Voir l\'explication ».';
+      }
+    }
+
+    function nextQuestion() {
+      currentQcmIndex = (currentQcmIndex + 1) % activeQcmList.length;
+      loadQuestion(currentQcmIndex);
+    }
+
+    function prevQuestion() {
+      currentQcmIndex = (currentQcmIndex - 1 + activeQcmList.length) % activeQcmList.length;
+      loadQuestion(currentQcmIndex);
+    }
+
+    function toggleExplanation() {
+      document.getElementById('qcm-explanation').classList.toggle('hidden');
+    }
+
+    function updateScoreUI() {
+      const savedEl = document.getElementById('saved-score');
+      if (savedEl) savedEl.textContent = score;
+      const pct = Math.min(100, 70 + Math.floor(score / 20));
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      if (pct >= 85) document.getElementById('progress-level').textContent = 'Niveau : Excellent';
+    }
+
+    function resetProgress() {
+      score = 0;
+      localStorage.setItem('bac_s_score', '0');
+      document.getElementById('progress-percent').textContent = '70%';
+      document.getElementById('progress-level').textContent = 'Niveau : Très bon';
+      updateScoreUI();
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      document.getElementById('reader-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+    }
+
+    function escapeStr(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+  </script>
 </body>
 </html>
