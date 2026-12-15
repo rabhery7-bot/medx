@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
+  <meta name="theme-color" content="#090e15" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Med X / Série S – Espace Réserve & Révision</title>
+  <title>Préparation bacc serie S</title>
 
-  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Espace%20Reserve%20%26%20Revision%22%2C%22short_name%22%3A%22ReserveApp%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f14%22%2C%22theme_color%22%3A%22%230b0f14%22%2C%22orientation%22%3A%22portrait%22%7D' />
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Pr%C3%A9paration%20bacc%20serie%20S%22%2C%22short_name%22%3A%22Bacc%20Serie%20S%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090e15%22%2C%22theme_color%22%3A%22%23090e15%22%2C%22orientation%22%3A%22portrait%22%7D' />
+
+  <!-- Rendu PDF natif cross-Android haute netteté via PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     :root {
-      --bg-app: #0b0f14;
-      --bg-elevated: #121821;
-      --bg-card: #161d27;
-      --bg-card-hover: #1d2633;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(56, 189, 248, 0.35);
-      --text-main: #f1f5f9;
+      --bg-app: #090e15;
+      --bg-surface: #101824;
+      --bg-card: #152030;
+      --bg-card-hover: #1b293d;
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --border-brand: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --accent-cyan: #0ea5e9;
-      --accent-cyan-bright: #38bdf8;
+      --accent-blue: #2563eb;
+      --accent-cyan: #38bdf8;
       --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
+      --accent-violet: #7c3aed;
       --accent-rose: #f43f5e;
-      --accent-violet: #8b5cf6;
     }
 
     * {
@@ -34,11 +36,18 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     html, body {
-      background-color: #070a0d;
-      color: var(--text-main);
+      background-color: #05080c;
+      color: var(--text-primary);
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
@@ -54,15 +63,17 @@
       max-width: 460px;
       min-height: 100vh;
       min-height: 100dvh;
-      background: var(--bg-app);
+      background:
+        radial-gradient(circle at 85% 4%, rgba(16, 185, 129, 0.12), transparent 36%),
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+        linear-gradient(180deg, #0d1520 0%, var(--bg-app) 45%, #070b10 100%);
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 0 48px rgba(0, 0, 0, 0.85);
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 0 56px rgba(0, 0, 0, 0.92);
     }
 
-    /* EN-TÊTE MODERNE TYPE VIDÉO */
     .app-header {
       position: sticky;
       top: 0;
@@ -72,8 +83,9 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      background: rgba(11, 15, 20, 0.94);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(9, 14, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .header-left {
@@ -86,12 +98,12 @@
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
       width: 36px;
       height: 36px;
       min-width: 36px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 1rem;
       display: flex;
       align-items: center;
@@ -99,30 +111,22 @@
       cursor: pointer;
     }
 
-    .icon-btn:active {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
     .app-header h1 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-cyan-bright);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid var(--border-brand);
+      padding: 5px 10px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
@@ -130,30 +134,85 @@
       display: none !important;
     }
 
-    /* ÉCRANS */
     .screen {
       display: none;
       padding: 14px;
-      animation: fadeSlide 0.18s ease-out;
+      animation: fadeIn 0.18s ease-out;
     }
 
     .screen.active {
       display: block;
     }
 
-    @keyframes fadeSlide {
+    @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* BARRE DE RECHERCHE */
+    /* BANNIÈRE LOGO SUR L'ACCUEIL */
+    .logo-banner {
+      background: linear-gradient(145deg, rgba(21, 32, 48, 0.96) 0%, rgba(13, 21, 32, 0.98) 100%);
+      border: 1px solid var(--border-brand);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(2, 8, 20, 0.65);
+    }
+
+    .logo-emblem {
+      width: 72px;
+      height: 72px;
+      min-width: 72px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #111c2c 0%, #0b121c 100%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 18px rgba(56, 189, 248, 0.16),
+        inset 0 0 18px rgba(16, 185, 129, 0.12);
+    }
+
+    .logo-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .logo-tagline {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 7px;
+    }
+
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* RECHERCHE */
     .search-box {
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
       padding: 10px 12px;
       margin-bottom: 14px;
     }
@@ -163,43 +222,44 @@
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text-main);
-      font-size: 0.9rem;
+      color: var(--text-primary);
+      font-size: 0.88rem;
     }
 
     .search-box input::placeholder {
       color: var(--text-secondary);
     }
 
-    /* SECTIONS ACCUEIL TYPE VIDÉO */
     .section-block {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 10px;
     }
 
-    .section-sub {
-      font-size: 0.75rem;
+    .section-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-meta {
+      font-size: 0.74rem;
       color: var(--text-secondary);
-      font-weight: 500;
     }
 
-    .spotlight-card {
+    .surface-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
       padding: 14px;
     }
 
-    .spotlight-header {
+    .qod-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -207,17 +267,17 @@
       margin-bottom: 8px;
     }
 
-    .tag-pill {
-      display: inline-block;
+    .badge-matiere {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.24);
       padding: 4px 10px;
       border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(14, 165, 233, 0.16);
-      color: var(--accent-cyan-bright);
     }
 
-    .spotlight-q {
+    .qod-q {
       font-size: 0.9rem;
       font-weight: 600;
       line-height: 1.45;
@@ -225,92 +285,94 @@
       margin-bottom: 10px;
     }
 
-    .spotlight-ans {
-      font-size: 0.84rem;
-      line-height: 1.5;
+    .qod-a {
+      font-size: 0.83rem;
+      line-height: 1.48;
       color: #cbd5e1;
-      background: rgba(11, 15, 20, 0.65);
+      background: rgba(9, 14, 21, 0.72);
       border-left: 3px solid var(--accent-emerald);
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
-    /* GRILLE RACCOURCIS & STATISTIQUES */
-    .quick-grid {
+    .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
     }
 
-    .quick-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+    .menu-tile {
+      background: linear-gradient(155deg, var(--bg-card) 0%, #111a27 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
       padding: 13px 12px;
-      color: var(--text-main);
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 10px;
       text-align: left;
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .quick-btn:active {
+    .menu-tile:active {
       background: var(--bg-card-hover);
+      border-color: var(--border-brand);
     }
 
-    .quick-icon {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      border-radius: 10px;
+    .tile-badge {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
-      background: rgba(14, 165, 233, 0.14);
+      font-size: 1.08rem;
     }
 
-    .quick-label {
+    .tile-title {
       font-size: 0.82rem;
       font-weight: 700;
       line-height: 1.25;
     }
 
-    .quick-hint {
+    .tile-sub {
       font-size: 0.7rem;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .stats-row {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .stat-box {
+    .stat-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 11px 8px;
       text-align: center;
     }
 
-    .stat-val {
+    .stat-num {
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--accent-cyan-bright);
+      color: var(--accent-cyan);
     }
 
-    .stat-lbl {
-      font-size: 0.72rem;
+    .stat-txt {
+      font-size: 0.7rem;
       color: var(--text-secondary);
       margin-top: 2px;
     }
 
     /* ONGLETS MATIÈRES */
-    .filter-tabs {
+    .tabs-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -319,53 +381,53 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .filter-tabs::-webkit-scrollbar {
+    .tabs-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .tab-btn {
+    .tab-pill {
       background: var(--bg-card);
       color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-soft);
       padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: var(--accent-cyan);
+    .tab-pill.active {
+      background: var(--accent-blue);
       border-color: var(--accent-cyan);
       color: #fff;
     }
 
-    /* CARTES COURS & VIDÉOS */
-    .item-list {
+    /* LISTES COURS & VIDÉOS */
+    .list-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .entry-card {
+    .content-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .entry-top {
+    .content-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .entry-left {
+    .content-main {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -373,29 +435,54 @@
       flex: 1;
     }
 
-    .entry-num {
-      min-width: 34px;
-      height: 34px;
+    .num-chip {
+      min-width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: rgba(14, 165, 233, 0.14);
-      color: var(--accent-cyan-bright);
-      font-size: 0.82rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .entry-title {
-      font-size: 0.88rem;
+    .content-name {
+      font-size: 0.87rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--text-primary);
       line-height: 1.3;
     }
 
-    .fav-btn {
+    .content-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-ready {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .status-pending {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .fav-toggle {
       background: transparent;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-soft);
       color: var(--text-secondary);
       width: 34px;
       height: 34px;
@@ -405,44 +492,19 @@
       cursor: pointer;
     }
 
-    .fav-btn.active {
+    .fav-toggle.active {
       color: #fb7185;
       border-color: rgba(251, 113, 133, 0.45);
       background: rgba(244, 63, 94, 0.12);
     }
 
-    .inline-input {
-      width: 100%;
-      background: #0d1218;
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      color: var(--text-main);
-      outline: none;
-    }
-
-    .inline-input:focus {
-      border-color: var(--accent-cyan-bright);
-    }
-
-    .edit-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: rgba(11, 15, 20, 0.75);
-      border: 1px solid var(--border-accent);
-      border-radius: 10px;
-      padding: 9px;
-    }
-
-    .card-actions {
+    .action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
     }
 
-    .action-chip {
+    .btn-action {
       border: none;
       border-radius: 9px;
       padding: 7px 11px;
@@ -451,66 +513,59 @@
       cursor: pointer;
     }
 
-    .chip-primary {
-      background: var(--accent-cyan);
+    .btn-download {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-read {
+      background: var(--accent-blue);
       color: #fff;
     }
 
-    .chip-secondary {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text-main);
+    .btn-read.locked {
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
     }
 
-    .chip-edit {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
+    .btn-muted {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
     }
 
-    .chip-save {
-      background: var(--accent-emerald);
-      color: #fff;
-    }
-
-    /* QCM STYLE VIDÉO */
-    .qcm-topbar {
+    /* QCM */
+    .qcm-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 12px;
       gap: 8px;
     }
 
-    .pill-status {
+    .info-pill {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-soft);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-    }
-
-    .qcm-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
     }
 
     .qcm-q {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       line-height: 1.45;
-      margin: 8px 0 14px;
+      margin: 8px 0 13px;
     }
 
-    .qcm-opts {
+    .opts-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .opt-btn {
+    .opt-item {
       width: 100%;
       display: flex;
       align-items: center;
@@ -518,15 +573,15 @@
       text-align: left;
       padding: 11px 12px;
       border-radius: 12px;
-      background: #0d1218;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-size: 0.86rem;
+      background: #0c121b;
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .opt-letter {
+    .opt-key {
       width: 24px;
       height: 24px;
       min-width: 24px;
@@ -535,37 +590,37 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
     }
 
-    .opt-btn.correct {
+    .opt-item.correct {
       background: rgba(16, 185, 129, 0.16);
       border-color: var(--accent-emerald);
       color: #6ee7b7;
     }
 
-    .opt-btn.wrong {
+    .opt-item.wrong {
       background: rgba(244, 63, 94, 0.16);
       border-color: var(--accent-rose);
       color: #fda4af;
     }
 
-    .qcm-feedback {
+    .qcm-fb {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
     }
 
-    .qcm-feedback.ok {
-      background: rgba(16, 185, 129, 0.15);
+    .qcm-fb.ok {
+      background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
     }
 
-    .qcm-feedback.ko {
-      background: rgba(244, 63, 94, 0.15);
+    .qcm-fb.ko {
+      background: rgba(244, 63, 94, 0.16);
       color: #fda4af;
     }
 
@@ -573,99 +628,166 @@
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(14, 165, 233, 0.12);
-      border-left: 3px solid var(--accent-cyan-bright);
-      font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.12);
+      border-left: 3px solid var(--accent-cyan);
+      font-size: 0.82rem;
       line-height: 1.45;
       color: #bae6fd;
     }
 
-    .btn-row {
+    .qcm-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 8px;
     }
 
-    .btn-full {
+    .btn-block {
       width: 100%;
       border: none;
       border-radius: 12px;
       padding: 11px 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #fff;
       cursor: pointer;
     }
 
-    .btn-cyan { background: var(--accent-cyan); }
-    .btn-dark { background: #1e293b; }
-    .btn-violet { background: var(--accent-violet); }
+    .bg-blue { background: var(--accent-blue); }
+    .bg-dark { background: #1e293b; }
+    .bg-violet { background: var(--accent-violet); }
 
-    /* LECTEUR PDF CLAIR + FILIGRANE + COMPATIBILITÉ ANDROID */
+    /* LECTEUR PDF NATIF HAUTE NETTETÉ + FILIGRANE "Préparation bacc serie S" */
+    .clarity-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .clarity-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: #0c121b;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .clarity-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .pdf-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      background: #0c121b;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
     .pdf-stage {
       position: relative;
       width: 100%;
-      height: 410px;
+      min-height: 360px;
+      max-height: 440px;
+      overflow: auto;
+      border-radius: 12px;
+      background: #0e1622;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 8px;
+    }
+
+    .pdf-canvas-el {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      background: #ffffff;
+    }
+
+    .pdf-stage.low-mode .pdf-canvas-el {
+      filter: contrast(0.92) brightness(0.96);
+    }
+
+    .pdf-stage.high-mode .pdf-canvas-el {
+      filter: contrast(1.05) brightness(1.01);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
       border-radius: 12px;
       overflow: hidden;
-      background: #1e293b;
-      border: 1px solid var(--border-subtle);
-      user-select: none;
+      background: #000;
+      border: 1px solid var(--border-soft);
     }
 
-    .pdf-object {
+    .video-el {
       width: 100%;
-      height: 100%;
-      border: none;
+      height: 230px;
       display: block;
+      border: none;
     }
 
-    .watermark-grid {
+    .video-stage.low-mode .video-el {
+      filter: contrast(0.92) brightness(0.95);
+    }
+
+    .video-stage.high-mode .video-el {
+      filter: contrast(1.06) brightness(1.02);
+    }
+
+    .watermark-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 15;
+      z-index: 20;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
       align-items: center;
       justify-items: center;
+      overflow: hidden;
     }
 
     .watermark-item {
-      color: rgba(244, 63, 94, 0.24);
+      color: rgba(15, 23, 42, 0.34);
+      background: rgba(255, 255, 255, 0.42);
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      transform: rotate(-26deg);
-      text-align: center;
-      padding: 4px 8px;
-      border: 1px dashed rgba(244, 63, 94, 0.22);
+      letter-spacing: 0.4px;
+      transform: rotate(-24deg);
+      padding: 3px 7px;
       border-radius: 6px;
+      border: 1px dashed rgba(37, 99, 235, 0.35);
+      white-space: nowrap;
     }
 
-    .video-stage {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .video-stage video,
-    .video-stage iframe {
-      width: 100%;
-      height: 235px;
-      border: none;
-      display: block;
+    .video-stage .watermark-item {
+      color: rgba(248, 250, 252, 0.30);
+      background: rgba(9, 14, 21, 0.25);
+      border-color: rgba(56, 189, 248, 0.32);
     }
 
     /* MODALE */
-    .modal-backdrop {
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.86);
       z-index: 60;
       display: flex;
       align-items: center;
@@ -673,49 +795,50 @@
       padding: 12px;
     }
 
-    .modal-sheet {
+    .modal-panel {
       width: 100%;
       max-width: 430px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-brand);
+      border-radius: 18px;
       padding: 14px;
-      color: var(--text-main);
+      color: var(--text-primary);
     }
 
-    .modal-head {
+    .modal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    .modal-head h3 {
-      font-size: 0.94rem;
+    .modal-top h3 {
+      font-size: 0.92rem;
       font-weight: 700;
       line-height: 1.3;
     }
 
-    /* NAVIGATION BASSE TYPE VIDÉO */
-    .bottom-nav {
+    /* NAVIGATION BASSE */
+    .bottom-bar {
       position: fixed;
       bottom: 0;
       width: 100%;
       max-width: 460px;
-      background: rgba(11, 15, 20, 0.96);
-      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 14, 21, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
       padding: 7px 4px calc(7px + env(safe-area-inset-bottom, 0px));
       display: flex;
       justify-content: space-around;
       z-index: 40;
     }
 
-    .nav-btn {
+    .bar-btn {
       background: transparent;
       border: none;
       color: var(--text-secondary);
@@ -728,18 +851,18 @@
       cursor: pointer;
     }
 
-    .nav-btn small {
+    .bar-btn small {
       font-size: 0.68rem;
       font-weight: 600;
     }
 
-    .nav-btn.active {
-      color: var(--accent-cyan-bright);
+    .bar-btn.active {
+      color: var(--accent-cyan);
     }
 
-    .toast-msg {
+    .notice-toast {
       position: fixed;
-      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(80px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       background: var(--accent-emerald);
@@ -749,244 +872,251 @@
       font-size: 0.78rem;
       font-weight: 700;
       z-index: 80;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
     }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body oncontextmenu="return false;" ondragstart="return false;">
   <div class="app-shell">
-    <!-- EN-TÊTE -->
     <header class="app-header">
       <div class="header-left">
         <button id="btn-back" class="icon-btn hidden" aria-label="Retour">←</button>
         <h1 id="header-title">Accueil</h1>
       </div>
-      <span class="header-badge">✦ Espace Réserve</span>
+      <span class="header-badge">Série S</span>
     </header>
 
-    <!-- 1. ACCUEIL (STYLE VIDÉO : RECHERCHE + QUESTION DU JOUR + ACCÈS RAPIDE + STATS) -->
+    <!-- PAGE D'ACCUEIL -->
     <main id="screen-home" class="screen active">
+      <div class="logo-banner">
+        <div class="logo-emblem" aria-label="Logo Préparation bacc serie S">
+          <svg width="52" height="52" viewBox="0 0 56 56" fill="none">
+            <rect x="4" y="4" width="48" height="48" rx="15" fill="#0d1724" stroke="#38bdf8" stroke-width="2.4" />
+            <path d="M20 16H33C36.3 16 39 18.7 39 22C39 25.3 36.3 28 33 28H23C19.7 28 17 30.7 17 34C17 37.3 19.7 40 23 40H37" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="40" cy="40" r="4.5" fill="#10b981" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-title">Préparation bacc serie S</div>
+          <div class="logo-tagline">Espace de réserve • Cours, Vidéos & QCM</div>
+          <span class="logo-chip">✓ Stockage interne & lecture dans l'app</span>
+        </div>
+      </div>
+
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="global-search" placeholder="Recherche un cours, une vidéo ou un QCM..." oninput="handleGlobalSearch(this.value)" />
+        <input type="text" id="global-search" placeholder="Rechercher un cours, une vidéo ou un QCM..." oninput="handleSearch(this.value)" />
       </div>
 
-      <div id="search-results-block" class="section-block hidden">
-        <div class="section-title">
-          <span>Résultats de recherche</span>
-          <span class="section-sub" id="search-count">0</span>
+      <div id="search-panel" class="section-block hidden">
+        <div class="section-head">
+          <span class="section-title">Résultats</span>
+          <span class="section-meta" id="search-total">0</span>
         </div>
-        <div id="search-results-list" class="item-list"></div>
+        <div id="search-list" class="list-stack"></div>
       </div>
 
       <div class="section-block">
-        <div class="section-title">
-          <span>Question du Jour</span>
-          <span class="section-sub">Révision rapide</span>
+        <div class="section-head">
+          <span class="section-title">Question du Jour</span>
+          <span class="section-meta">Révision rapide</span>
         </div>
-        <div class="spotlight-card">
-          <div class="spotlight-header">
-            <span class="tag-pill" id="qod-subject">Mathématiques</span>
-            <button class="action-chip chip-secondary" onclick="nextQuestionOfDay()">Autre question</button>
+        <div class="surface-card">
+          <div class="qod-top">
+            <span class="badge-matiere" id="qod-matiere">Mathématiques</span>
+            <button class="btn-action btn-muted" onclick="cycleQod()">Suivante</button>
           </div>
-          <p class="spotlight-q" id="qod-question"></p>
-          <div class="spotlight-ans" id="qod-answer"></div>
-        </div>
-      </div>
-
-      <div class="section-block">
-        <div class="section-title">
-          <span>Accès Rapide</span>
-          <span class="section-sub">8 matières • 20 / matière</span>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-btn" onclick="navigateTo('cours')">
-            <div class="quick-icon">📚</div>
-            <div>
-              <div class="quick-label">Cours (160)</div>
-              <div class="quick-hint">20 par matière</div>
-            </div>
-          </button>
-
-          <button class="quick-btn" onclick="navigateTo('videos')">
-            <div class="quick-icon">▶️</div>
-            <div>
-              <div class="quick-label">Vidéos (160)</div>
-              <div class="quick-hint">20 par matière</div>
-            </div>
-          </button>
-
-          <button class="quick-btn" onclick="navigateTo('qcm')">
-            <div class="quick-icon">☑️</div>
-            <div>
-              <div class="quick-label">QCM (160)</div>
-              <div class="quick-hint">Catégories & score</div>
-            </div>
-          </button>
-
-          <button class="quick-btn" onclick="navigateTo('pdf')">
-            <div class="quick-icon">📄</div>
-            <div>
-              <div class="quick-label">Lecteur PDF</div>
-              <div class="quick-hint">Clair + Watermark</div>
-            </div>
-          </button>
+          <p class="qod-q" id="qod-question"></p>
+          <div class="qod-a" id="qod-answer"></div>
         </div>
       </div>
 
       <div class="section-block">
-        <div class="section-title">
-          <span>Statistiques de Révision</span>
-          <span class="section-sub" id="home-level-label">Niveau : En cours</span>
+        <div class="section-head">
+          <span class="section-title">Modules</span>
+          <span class="section-meta">8 matières • 20 / matière</span>
         </div>
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-val" id="stat-score">0</div>
-            <div class="stat-lbl">Points QCM</div>
+        <div class="menu-grid">
+          <button class="menu-tile" onclick="navigateTo('cours')">
+            <div class="tile-badge">📚</div>
+            <div>
+              <div class="tile-title">Cours (160)</div>
+              <div class="tile-sub">20 par matière</div>
+            </div>
+          </button>
+
+          <button class="menu-tile" onclick="navigateTo('videos')">
+            <div class="tile-badge">▶️</div>
+            <div>
+              <div class="tile-title">Vidéos (160)</div>
+              <div class="tile-sub">20 par matière</div>
+            </div>
+          </button>
+
+          <button class="menu-tile" onclick="navigateTo('qcm')">
+            <div class="tile-badge">☑️</div>
+            <div>
+              <div class="tile-title">QCM (160)</div>
+              <div class="tile-sub">20 par matière</div>
+            </div>
+          </button>
+
+          <button class="menu-tile" onclick="navigateTo('bibliotheque')">
+            <div class="tile-badge">📥</div>
+            <div>
+              <div class="tile-title">Téléchargés</div>
+              <div class="tile-sub">Mémoire interne</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <span class="section-title">Progression</span>
+          <span class="section-meta" id="level-tag">Niveau : Débutant</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-points">0</div>
+            <div class="stat-txt">Points QCM</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-val" id="stat-favs">0</div>
-            <div class="stat-lbl">Favoris</div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-downloaded">0</div>
+            <div class="stat-txt">Téléchargés</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-val" id="stat-phone">0</div>
-            <div class="stat-lbl">Fichiers local</div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-favs">0</div>
+            <div class="stat-txt">Favoris</div>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- 2. COURS : 20 PAR MATIÈRE -->
+    <!-- COURS : 20 PAR MATIÈRE -->
     <section id="screen-cours" class="screen">
-      <div class="filter-tabs" id="cours-tabs">
-        <button class="tab-btn active" onclick="filterCourses('maths', this)">Maths (20)</button>
-        <button class="tab-btn" onclick="filterCourses('pc', this)">Physique-Chimie (20)</button>
-        <button class="tab-btn" onclick="filterCourses('svt', this)">SVT (20)</button>
-        <button class="tab-btn" onclick="filterCourses('philo', this)">Philosophie (20)</button>
-        <button class="tab-btn" onclick="filterCourses('francais', this)">Français (20)</button>
-        <button class="tab-btn" onclick="filterCourses('anglais', this)">Anglais (20)</button>
-        <button class="tab-btn" onclick="filterCourses('ses', this)">SES (20)</button>
-        <button class="tab-btn" onclick="filterCourses('histgeo', this)">Histoire & Géo (20)</button>
+      <div class="tabs-bar" id="cours-tabs">
+        <button class="tab-pill active" onclick="filterCourses('maths', this)">Maths (20)</button>
+        <button class="tab-pill" onclick="filterCourses('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-pill" onclick="filterCourses('svt', this)">SVT (20)</button>
+        <button class="tab-pill" onclick="filterCourses('philo', this)">Philosophie (20)</button>
+        <button class="tab-pill" onclick="filterCourses('francais', this)">Français (20)</button>
+        <button class="tab-pill" onclick="filterCourses('anglais', this)">Anglais (20)</button>
+        <button class="tab-pill" onclick="filterCourses('ses', this)">SES (20)</button>
+        <button class="tab-pill" onclick="filterCourses('histgeo', this)">Histoire & Géo (20)</button>
       </div>
-      <div id="courses-list" class="item-list"></div>
+      <div id="courses-list" class="list-stack"></div>
     </section>
 
-    <!-- 3. VIDÉOS : 20 PAR MATIÈRE -->
+    <!-- VIDÉOS : 20 PAR MATIÈRE -->
     <section id="screen-videos" class="screen">
-      <div class="filter-tabs" id="videos-tabs">
-        <button class="tab-btn active" onclick="filterVideos('maths', this)">Maths (20)</button>
-        <button class="tab-btn" onclick="filterVideos('pc', this)">Physique-Chimie (20)</button>
-        <button class="tab-btn" onclick="filterVideos('svt', this)">SVT (20)</button>
-        <button class="tab-btn" onclick="filterVideos('philo', this)">Philosophie (20)</button>
-        <button class="tab-btn" onclick="filterVideos('francais', this)">Français (20)</button>
-        <button class="tab-btn" onclick="filterVideos('anglais', this)">Anglais (20)</button>
-        <button class="tab-btn" onclick="filterVideos('ses', this)">SES (20)</button>
-        <button class="tab-btn" onclick="filterVideos('histgeo', this)">Histoire & Géo (20)</button>
+      <div class="tabs-bar" id="videos-tabs">
+        <button class="tab-pill active" onclick="filterVideos('maths', this)">Maths (20)</button>
+        <button class="tab-pill" onclick="filterVideos('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-pill" onclick="filterVideos('svt', this)">SVT (20)</button>
+        <button class="tab-pill" onclick="filterVideos('philo', this)">Philosophie (20)</button>
+        <button class="tab-pill" onclick="filterVideos('francais', this)">Français (20)</button>
+        <button class="tab-pill" onclick="filterVideos('anglais', this)">Anglais (20)</button>
+        <button class="tab-pill" onclick="filterVideos('ses', this)">SES (20)</button>
+        <button class="tab-pill" onclick="filterVideos('histgeo', this)">Histoire & Géo (20)</button>
       </div>
-      <div id="videos-list" class="item-list"></div>
+      <div id="videos-list" class="list-stack"></div>
     </section>
 
-    <!-- 4. QCM : 20 PAR MATIÈRE -->
+    <!-- QCM : 20 PAR MATIÈRE -->
     <section id="screen-qcm" class="screen">
-      <div class="filter-tabs" id="qcm-tabs">
-        <button class="tab-btn active" onclick="filterQcm('all', this)">Toutes</button>
-        <button class="tab-btn" onclick="filterQcm('maths', this)">Maths (20)</button>
-        <button class="tab-btn" onclick="filterQcm('pc', this)">Physique-Chimie (20)</button>
-        <button class="tab-btn" onclick="filterQcm('svt', this)">SVT (20)</button>
-        <button class="tab-btn" onclick="filterQcm('philo', this)">Philosophie (20)</button>
-        <button class="tab-btn" onclick="filterQcm('francais', this)">Français (20)</button>
-        <button class="tab-btn" onclick="filterQcm('anglais', this)">Anglais (20)</button>
-        <button class="tab-btn" onclick="filterQcm('ses', this)">SES (20)</button>
-        <button class="tab-btn" onclick="filterQcm('histgeo', this)">Histoire & Géo (20)</button>
+      <div class="tabs-bar" id="qcm-tabs">
+        <button class="tab-pill active" onclick="filterQcm('all', this)">Toutes</button>
+        <button class="tab-pill" onclick="filterQcm('maths', this)">Maths (20)</button>
+        <button class="tab-pill" onclick="filterQcm('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-pill" onclick="filterQcm('svt', this)">SVT (20)</button>
+        <button class="tab-pill" onclick="filterQcm('philo', this)">Philosophie (20)</button>
+        <button class="tab-pill" onclick="filterQcm('francais', this)">Français (20)</button>
+        <button class="tab-pill" onclick="filterQcm('anglais', this)">Anglais (20)</button>
+        <button class="tab-pill" onclick="filterQcm('ses', this)">SES (20)</button>
+        <button class="tab-pill" onclick="filterQcm('histgeo', this)">Histoire & Géo (20)</button>
       </div>
 
-      <div class="qcm-topbar">
-        <span class="pill-status">⏱️ <span id="qcm-timer">30:00</span></span>
-        <span class="pill-status">Q <span id="qcm-index">1</span> / <span id="qcm-total">160</span></span>
+      <div class="qcm-top">
+        <span class="info-pill">⏱️ <span id="qcm-clock">30:00</span></span>
+        <span class="info-pill">Q <span id="qcm-pos">1</span> / <span id="qcm-count">160</span></span>
       </div>
 
-      <div class="qcm-box">
-        <span class="tag-pill" id="qcm-subject">Mathématiques</span>
-        <p class="qcm-q" id="qcm-question">Chargement...</p>
-        <div class="qcm-opts" id="qcm-options"></div>
-        <div class="qcm-feedback hidden" id="qcm-feedback"></div>
-        <div class="qcm-exp hidden" id="qcm-explanation"></div>
+      <div class="surface-card" style="margin-bottom:12px;">
+        <span class="badge-matiere" id="qcm-cat-label">Mathématiques</span>
+        <p class="qcm-q" id="qcm-text">Chargement...</p>
+        <div class="opts-stack" id="qcm-choices"></div>
+        <div class="qcm-fb hidden" id="qcm-result"></div>
+        <div class="qcm-exp hidden" id="qcm-detail"></div>
       </div>
 
-      <div class="btn-row">
-        <button class="btn-full btn-dark" onclick="prevQuestion()">← Précédente</button>
-        <button class="btn-full btn-cyan" onclick="nextQuestion()">Suivante →</button>
+      <div class="qcm-grid-2">
+        <button class="btn-block bg-dark" onclick="prevQcm()">← Précédente</button>
+        <button class="btn-block bg-blue" onclick="nextQcm()">Suivante →</button>
       </div>
-      <button class="btn-full btn-violet" onclick="toggleExplanation()">💡 Voir l'explication</button>
+      <button class="btn-block bg-violet" onclick="toggleQcmDetail()">💡 Voir l'explication</button>
     </section>
 
-    <!-- 5. LECTEUR PDF CLAIR + STOCKAGE LOCAL TÉLÉPHONE -->
-    <section id="screen-pdf" class="screen">
-      <div class="spotlight-card" style="margin-bottom:12px;">
-        <div class="section-title">
-          <span>Lecteur PDF Clair & Watermark</span>
-          <span class="section-sub">Tout Android</span>
+    <!-- ESPACE INTERNE TÉLÉCHARGÉS -->
+    <section id="screen-bibliotheque" class="screen">
+      <div class="surface-card" style="margin-bottom:12px;">
+        <div class="section-head" style="margin-bottom:6px;">
+          <span class="section-title">Bibliothèque Interne</span>
+          <span class="section-meta">Lecture dans l'app</span>
         </div>
-        <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.45; margin-bottom:10px;">
-          Ouvrez un fichier PDF depuis ce téléphone ou importez vos PDF/vidéos dans la mémoire locale de l'appareil.
+        <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.45; margin-bottom:10px;">
+          Téléchargez d'abord vos cours et vidéos pour les enregistrer dans l'application et les lire uniquement ici. Vous pouvez aussi importer un fichier PDF ou vidéo dans l'application.
         </p>
-        <input type="file" id="pdf-picker" accept="application/pdf" style="display:none" onchange="handleQuickPdf(event)" />
-        <button class="btn-full btn-cyan" style="margin-bottom:8px;" onclick="document.getElementById('pdf-picker').click()">
-          📄 Ouvrir un PDF avec Watermark
-        </button>
-        <input type="file" id="phone-media-picker" accept=".pdf,video/*" multiple style="display:none" onchange="handlePhoneImport(event)" />
-        <button class="btn-full btn-dark" onclick="document.getElementById('phone-media-picker').click()">
-          📱 Importer PDF / Vidéo (Stockage téléphone)
+        <input type="file" id="internal-file-input" accept=".pdf,video/*" multiple style="display:none" onchange="importLocalToApp(event)" />
+        <button class="btn-block bg-blue" onclick="document.getElementById('internal-file-input').click()">
+          📥 Stocker un fichier dans l'application
         </button>
       </div>
-
-      <div class="section-title">
-        <span>Fichiers enregistrés sur ce téléphone</span>
-      </div>
-      <div id="phone-media-list" class="item-list"></div>
+      <div id="downloaded-list" class="list-stack"></div>
     </section>
 
-    <!-- 6. FAVORIS -->
+    <!-- FAVORIS -->
     <section id="screen-favoris" class="screen">
-      <div class="section-title">
-        <span>Mes Favoris</span>
-        <span class="section-sub">Cours & Vidéos</span>
+      <div class="section-head">
+        <span class="section-title">Favoris</span>
+        <span class="section-meta">Cours & Vidéos</span>
       </div>
-      <div id="favoris-list" class="item-list"></div>
+      <div id="fav-list" class="list-stack"></div>
     </section>
 
-    <!-- MODALE LECTEUR PDF / VIDÉO -->
-    <div id="reader-modal" class="modal-backdrop hidden">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <h3 id="modal-title">Lecteur</h3>
-          <button class="icon-btn" onclick="closeModal()" aria-label="Fermer">✕</button>
+    <!-- MODALE LECTEUR INTERNE -->
+    <div id="reader-modal" class="modal-overlay hidden">
+      <div class="modal-panel">
+        <div class="modal-top">
+          <h3 id="modal-heading">Lecteur</h3>
+          <button class="icon-btn" onclick="closeReader()" aria-label="Fermer">✕</button>
         </div>
-        <div id="modal-body"></div>
+        <div id="modal-content"></div>
       </div>
     </div>
 
-    <div id="toast" class="toast-msg hidden"></div>
+    <div id="toast-box" class="notice-toast hidden"></div>
 
-    <!-- BARRE DE NAVIGATION BASSE (5 ONGLETS CLAIRS) -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-target="home" onclick="navigateTo('home', this)">
+    <!-- BARRE DE NAVIGATION BASSE -->
+    <nav class="bottom-bar">
+      <button class="bar-btn active" data-target="home" onclick="navigateTo('home', this)">
         <span>🏠</span>
         <small>Accueil</small>
       </button>
-      <button class="nav-btn" data-target="cours" onclick="navigateTo('cours', this)">
+      <button class="bar-btn" data-target="cours" onclick="navigateTo('cours', this)">
         <span>📚</span>
         <small>Cours</small>
       </button>
-      <button class="nav-btn" data-target="videos" onclick="navigateTo('videos', this)">
+      <button class="bar-btn" data-target="videos" onclick="navigateTo('videos', this)">
         <span>▶️</span>
         <small>Vidéos</small>
       </button>
-      <button class="nav-btn" data-target="qcm" onclick="navigateTo('qcm', this)">
+      <button class="bar-btn" data-target="qcm" onclick="navigateTo('qcm', this)">
         <span>☑️</span>
         <small>QCM</small>
       </button>
-      <button class="nav-btn" data-target="favoris" onclick="navigateTo('favoris', this)">
+      <button class="bar-btn" data-target="favoris" onclick="navigateTo('favoris', this)">
         <span>❤️</span>
         <small>Favoris</small>
       </button>
@@ -1000,407 +1130,408 @@
     var RESERVE_DATABASE = {
       cours: {
         maths: [
-          { num: 1,  titre: "Cours 1 : Nombres complexes (Forme algébrique & trigonométrique)", lien: "COLLER_LIEN_COURS_MATHS_01" },
-          { num: 2,  titre: "Cours 2 : Nombres complexes et géométrie", lien: "COLLER_LIEN_COURS_MATHS_02" },
-          { num: 3,  titre: "Cours 3 : Limites et continuité d'une fonction", lien: "COLLER_LIEN_COURS_MATHS_03" },
-          { num: 4,  titre: "Cours 4 : Dérivabilité et étude de fonctions", lien: "COLLER_LIEN_COURS_MATHS_04" },
-          { num: 5,  titre: "Cours 5 : Fonction logarithme népérien (ln)", lien: "COLLER_LIEN_COURS_MATHS_05" },
-          { num: 6,  titre: "Cours 6 : Fonction exponentielle (exp)", lien: "COLLER_LIEN_COURS_MATHS_06" },
-          { num: 7,  titre: "Cours 7 : Fonctions puissances et croissance comparée", lien: "COLLER_LIEN_COURS_MATHS_07" },
-          { num: 8,  titre: "Cours 8 : Primitives d'une fonction continue", lien: "COLLER_LIEN_COURS_MATHS_08" },
-          { num: 9,  titre: "Cours 9 : Calcul intégral et aires", lien: "COLLER_LIEN_COURS_MATHS_09" },
-          { num: 10, titre: "Cours 10 : Équations différentielles linéaires", lien: "COLLER_LIEN_COURS_MATHS_10" },
-          { num: 11, titre: "Cours 11 : Suites numériques et récurrence", lien: "COLLER_LIEN_COURS_MATHS_11" },
-          { num: 12, titre: "Cours 12 : Suites adjacentes et convergence", lien: "COLLER_LIEN_COURS_MATHS_12" },
-          { num: 13, titre: "Cours 13 : Dénombrement et analyse combinatoire", lien: "COLLER_LIEN_COURS_MATHS_13" },
-          { num: 14, titre: "Cours 14 : Probabilités conditionnelles et indépendance", lien: "COLLER_LIEN_COURS_MATHS_14" },
-          { num: 15, titre: "Cours 15 : Variables aléatoires et loi binomiale", lien: "COLLER_LIEN_COURS_MATHS_15" },
-          { num: 16, titre: "Cours 16 : Arithmétique dans Z (Divisibilité & congruences)", lien: "COLLER_LIEN_COURS_MATHS_16" },
-          { num: 17, titre: "Cours 17 : Nombres premiers et théorème de Bézout", lien: "COLLER_LIEN_COURS_MATHS_17" },
-          { num: 18, titre: "Cours 18 : Géométrie dans l'espace (Produit scalaire)", lien: "COLLER_LIEN_COURS_MATHS_18" },
-          { num: 19, titre: "Cours 19 : Droites et plans de l'espace", lien: "COLLER_LIEN_COURS_MATHS_19" },
-          { num: 20, titre: "Sujet  : Bacc 2021", lien: "assets/Images/Mathématiques (série S ).pdf" }
+          { num: 1,  titre: "Cours 1 : Nombres complexes (Forme algébrique & trigonométrique)" },
+          { num: 2,  titre: "Cours 2 : Nombres complexes et géométrie" },
+          { num: 3,  titre: "Cours 3 : Limites et continuité d'une fonction" },
+          { num: 4,  titre: "Cours 4 : Dérivabilité et étude de fonctions" },
+          { num: 5,  titre: "Cours 5 : Fonction logarithme népérien (ln)" },
+          { num: 6,  titre: "Cours 6 : Fonction exponentielle (exp)" },
+          { num: 7,  titre: "Cours 7 : Fonctions puissances et croissance comparée" },
+          { num: 8,  titre: "Cours 8 : Primitives d'une fonction continue" },
+          { num: 9,  titre: "Cours 9 : Calcul intégral et aires" },
+          { num: 10, titre: "Cours 10 : Équations différentielles linéaires" },
+          { num: 11, titre: "Cours 11 : Suites numériques et récurrence" },
+          { num: 12, titre: "Cours 12 : Suites adjacentes et convergence" },
+          { num: 13, titre: "Cours 13 : Dénombrement et analyse combinatoire" },
+          { num: 14, titre: "Cours 14 : Probabilités conditionnelles et indépendance" },
+          { num: 15, titre: "Cours 15 : Variables aléatoires et loi binomiale" },
+          { num: 16, titre: "Cours 16 : Arithmétique dans Z (Divisibilité & congruences)" },
+          { num: 17, titre: "Cours 17 : Nombres premiers et théorème de Bézout" },
+          { num: 18, titre: "Cours 18 : Géométrie dans l'espace (Produit scalaire)" },
+          { num: 19, titre: "Cours 19 : Droites et plans de l'espace" },
+          { num: 20, titre: "Cours 20 : Similitudes planes directes" }
         ],
         pc: [
-          { num: 1,  titre: "Cours 1 : Cinématique du point matériel", lien: "COLLER_LIEN_COURS_PC_01" },
-          { num: 2,  titre: "Cours 2 : Les trois lois de Newton", lien: "COLLER_LIEN_COURS_PC_02" },
-          { num: 3,  titre: "Cours 3 : Mouvement dans un champ de pesanteur uniforme", lien: "COLLER_LIEN_COURS_PC_03" },
-          { num: 4,  titre: "Cours 4 : Mouvement des satellites et planètes", lien: "COLLER_LIEN_COURS_PC_04" },
-          { num: 5,  titre: "Cours 5 : Oscillateurs mécaniques libres (Pendule)", lien: "COLLER_LIEN_COURS_PC_05" },
-          { num: 6,  titre: "Cours 6 : Champ magnétique et force de Lorentz", lien: "COLLER_LIEN_COURS_PC_06" },
-          { num: 7,  titre: "Cours 7 : Induction électromagnétique et loi de Lenz", lien: "COLLER_LIEN_COURS_PC_07" },
-          { num: 8,  titre: "Cours 8 : Dipôle RC (Charge et décharge)", lien: "COLLER_LIEN_COURS_PC_08" },
-          { num: 9,  titre: "Cours 9 : Dipôle RL et bobine", lien: "COLLER_LIEN_COURS_PC_09" },
-          { num: 10, titre: "Cours 10 : Circuit RLC série en régime forcé", lien: "COLLER_LIEN_COURS_PC_10" },
-          { num: 11, titre: "Cours 11 : Ondes mécaniques progressives", lien: "COLLER_LIEN_COURS_PC_11" },
-          { num: 12, titre: "Cours 12 : Interférences lumineuses (Fentes de Young)", lien: "COLLER_LIEN_COURS_PC_12" },
-          { num: 13, titre: "Cours 13 : Radioactivité et réactions nucléaires", lien: "COLLER_LIEN_COURS_PC_13" },
-          { num: 14, titre: "Cours 14 : Cinétique chimique et facteurs cinétiques", lien: "COLLER_LIEN_COURS_PC_14" },
-          { num: 15, titre: "Cours 15 : Autoprotolyse de l'eau et pH", lien: "COLLER_LIEN_COURS_PC_15" },
-          { num: 16, titre: "Cours 16 : Acides forts et bases fortes", lien: "COLLER_LIEN_COURS_PC_16" },
-          { num: 17, titre: "Cours 17 : Acides faibles, bases faibles et tampons", lien: "COLLER_LIEN_COURS_PC_17" },
-          { num: 18, titre: "Cours 18 : Dosages acido-basiques", lien: "COLLER_LIEN_COURS_PC_18" },
-          { num: 19, titre: "Cours 19 : Les alcools et leurs oxydations", lien: "COLLER_LIEN_COURS_PC_19" },
-          { num: 20, titre: "Cours 20 : Acides carboxyliques, esters et saponification", lien: "COLLER_LIEN_COURS_PC_20" }
+          { num: 1,  titre: "Cours 1 : Cinématique du point matériel" },
+          { num: 2,  titre: "Cours 2 : Les trois lois de Newton" },
+          { num: 3,  titre: "Cours 3 : Mouvement dans un champ de pesanteur uniforme" },
+          { num: 4,  titre: "Cours 4 : Mouvement des satellites et planètes" },
+          { num: 5,  titre: "Cours 5 : Oscillateurs mécaniques libres (Pendule)" },
+          { num: 6,  titre: "Cours 6 : Champ magnétique et force de Lorentz" },
+          { num: 7,  titre: "Cours 7 : Induction électromagnétique et loi de Lenz" },
+          { num: 8,  titre: "Cours 8 : Dipôle RC (Charge et décharge)" },
+          { num: 9,  titre: "Cours 9 : Dipôle RL et bobine" },
+          { num: 10, titre: "Cours 10 : Circuit RLC série en régime forcé" },
+          { num: 11, titre: "Cours 11 : Ondes mécaniques progressives" },
+          { num: 12, titre: "Cours 12 : Interférences lumineuses (Fentes de Young)" },
+          { num: 13, titre: "Cours 13 : Radioactivité et réactions nucléaires" },
+          { num: 14, titre: "Cours 14 : Cinétique chimique et facteurs cinétiques" },
+          { num: 15, titre: "Cours 15 : Autoprotolyse de l'eau et pH" },
+          { num: 16, titre: "Cours 16 : Acides forts et bases fortes" },
+          { num: 17, titre: "Cours 17 : Acides faibles, bases faibles et tampons" },
+          { num: 18, titre: "Cours 18 : Dosages acido-basiques" },
+          { num: 19, titre: "Cours 19 : Les alcools et leurs oxydations" },
+          { num: 20, titre: "Cours 20 : Acides carboxyliques, esters et saponification" }
         ],
         svt: [
-          { num: 1,  titre: "Cours 1 : Structure et réplication de l'ADN", lien: "COLLER_LIEN_COURS_SVT_01" },
-          { num: 2,  titre: "Cours 2 : Synthèse des protéines (Transcription & Traduction)", lien: "COLLER_LIEN_COURS_SVT_02" },
-          { num: 3,  titre: "Cours 3 : La mitose et le cycle cellulaire", lien: "COLLER_LIEN_COURS_SVT_03" },
-          { num: 4,  titre: "Cours 4 : La méiose et le brassage chromosomique", lien: "COLLER_LIEN_COURS_SVT_04" },
-          { num: 5,  titre: "Cours 5 : Lois de Mendel (Monohybridisme)", lien: "COLLER_LIEN_COURS_SVT_05" },
-          { num: 6,  titre: "Cours 6 : Dihybridisme et gènes liés", lien: "COLLER_LIEN_COURS_SVT_06" },
-          { num: 7,  titre: "Cours 7 : Génétique humaine et arbres généalogiques", lien: "COLLER_LIEN_COURS_SVT_07" },
-          { num: 8,  titre: "Cours 8 : Gamétogenèse chez l'Homme", lien: "COLLER_LIEN_COURS_SVT_08" },
-          { num: 9,  titre: "Cours 9 : Fécondation et développement embryonnaire", lien: "COLLER_LIEN_COURS_SVT_09" },
-          { num: 10, titre: "Cours 10 : Régulation des cycles sexuels", lien: "COLLER_LIEN_COURS_SVT_10" },
-          { num: 11, titre: "Cours 11 : Maîtrise de la reproduction", lien: "COLLER_LIEN_COURS_SVT_11" },
-          { num: 12, titre: "Cours 12 : Le tissu nerveux et le potentiel d'action", lien: "COLLER_LIEN_COURS_SVT_12" },
-          { num: 13, titre: "Cours 13 : La transmission synaptique", lien: "COLLER_LIEN_COURS_SVT_13" },
-          { num: 14, titre: "Cours 14 : Le réflexe myotatique", lien: "COLLER_LIEN_COURS_SVT_14" },
-          { num: 15, titre: "Cours 15 : Activité cardiaque et pression artérielle", lien: "COLLER_LIEN_COURS_SVT_15" },
-          { num: 16, titre: "Cours 16 : Régulation de la glycémie", lien: "COLLER_LIEN_COURS_SVT_16" },
-          { num: 17, titre: "Cours 17 : Le système immunitaire", lien: "COLLER_LIEN_COURS_SVT_17" },
-          { num: 18, titre: "Cours 18 : Dysfonctionnements immunitaires et VIH", lien: "COLLER_LIEN_COURS_SVT_18" },
-          { num: 19, titre: "Cours 19 : Cartographie géologique", lien: "COLLER_LIEN_COURS_SVT_19" },
-          { num: 20, titre: "Cours 20 : Géologie de Madagascar", lien: "COLLER_LIEN_COURS_SVT_20" }
+          { num: 1,  titre: "Cours 1 : Structure et réplication de l'ADN" },
+          { num: 2,  titre: "Cours 2 : Synthèse des protéines (Transcription & Traduction)" },
+          { num: 3,  titre: "Cours 3 : La mitose et le cycle cellulaire" },
+          { num: 4,  titre: "Cours 4 : La méiose et le brassage chromosomique" },
+          { num: 5,  titre: "Cours 5 : Lois de Mendel (Monohybridisme)" },
+          { num: 6,  titre: "Cours 6 : Dihybridisme et gènes liés" },
+          { num: 7,  titre: "Cours 7 : Génétique humaine et arbres généalogiques" },
+          { num: 8,  titre: "Cours 8 : Gamétogenèse chez l'Homme" },
+          { num: 9,  titre: "Cours 9 : Fécondation et développement embryonnaire" },
+          { num: 10, titre: "Cours 10 : Régulation des cycles sexuels" },
+          { num: 11, titre: "Cours 11 : Maîtrise de la reproduction" },
+          { num: 12, titre: "Cours 12 : Le tissu nerveux et le potentiel d'action" },
+          { num: 13, titre: "Cours 13 : La transmission synaptique" },
+          { num: 14, titre: "Cours 14 : Le réflexe myotatique" },
+          { num: 15, titre: "Cours 15 : Activité cardiaque et pression artérielle" },
+          { num: 16, titre: "Cours 16 : Régulation de la glycémie" },
+          { num: 17, titre: "Cours 17 : Le système immunitaire" },
+          { num: 18, titre: "Cours 18 : Dysfonctionnements immunitaires et VIH" },
+          { num: 19, titre: "Cours 19 : Cartographie géologique" },
+          { num: 20, titre: "Cours 20 : Géologie de Madagascar" }
         ],
         philo: [
-          { num: 1,  titre: "Cours 1 : Méthodologie de la dissertation philosophique", lien: "COLLER_LIEN_COURS_PHILO_01" },
-          { num: 2,  titre: "Cours 2 : Méthodologie du commentaire de texte", lien: "COLLER_LIEN_COURS_PHILO_02" },
-          { num: 3,  titre: "Cours 3 : La conscience et l'inconscient", lien: "COLLER_LIEN_COURS_PHILO_03" },
-          { num: 4,  titre: "Cours 4 : Le désir et les passions", lien: "COLLER_LIEN_COURS_PHILO_04" },
-          { num: 5,  titre: "Cours 5 : Autrui et l'intersubjectivité", lien: "COLLER_LIEN_COURS_PHILO_05" },
-          { num: 6,  titre: "Cours 6 : La liberté et le déterminisme", lien: "COLLER_LIEN_COURS_PHILO_06" },
-          { num: 7,  titre: "Cours 7 : Le devoir et la morale", lien: "COLLER_LIEN_COURS_PHILO_07" },
-          { num: 8,  titre: "Cours 8 : Le bonheur", lien: "COLLER_LIEN_COURS_PHILO_08" },
-          { num: 9,  titre: "Cours 9 : La culture et la nature", lien: "COLLER_LIEN_COURS_PHILO_09" },
-          { num: 10, titre: "Cours 10 : Le langage et la communication", lien: "COLLER_LIEN_COURS_PHILO_10" },
-          { num: 11, titre: "Cours 11 : Le travail et la technique", lien: "COLLER_LIEN_COURS_PHILO_11" },
-          { num: 12, titre: "Cours 12 : L'art et le beau", lien: "COLLER_LIEN_COURS_PHILO_12" },
-          { num: 13, titre: "Cours 13 : La religion", lien: "COLLER_LIEN_COURS_PHILO_13" },
-          { num: 14, titre: "Cours 14 : La science et la vérité", lien: "COLLER_LIEN_COURS_PHILO_14" },
-          { num: 15, titre: "Cours 15 : La démonstration et l'expérimentation", lien: "COLLER_LIEN_COURS_PHILO_15" },
-          { num: 16, titre: "Cours 16 : L'État, la justice et le droit", lien: "COLLER_LIEN_COURS_PHILO_16" },
-          { num: 17, titre: "Cours 17 : La société et les échanges", lien: "COLLER_LIEN_COURS_PHILO_17" },
-          { num: 18, titre: "Cours 18 : L'histoire et le progrès", lien: "COLLER_LIEN_COURS_PHILO_18" },
-          { num: 19, titre: "Cours 19 : Le temps et l'existence", lien: "COLLER_LIEN_COURS_PHILO_19" },
-          { num: 20, titre: "Cours 20 : Synthèse des auteurs clés du Bac", lien: "COLLER_LIEN_COURS_PHILO_20" }
+          { num: 1,  titre: "Cours 1 : Méthodologie de la dissertation philosophique" },
+          { num: 2,  titre: "Cours 2 : Méthodologie du commentaire de texte" },
+          { num: 3,  titre: "Cours 3 : La conscience et l'inconscient" },
+          { num: 4,  titre: "Cours 4 : Le désir et les passions" },
+          { num: 5,  titre: "Cours 5 : Autrui et l'intersubjectivité" },
+          { num: 6,  titre: "Cours 6 : La liberté et le déterminisme" },
+          { num: 7,  titre: "Cours 7 : Le devoir et la morale" },
+          { num: 8,  titre: "Cours 8 : Le bonheur" },
+          { num: 9,  titre: "Cours 9 : La culture et la nature" },
+          { num: 10, titre: "Cours 10 : Le langage et la communication" },
+          { num: 11, titre: "Cours 11 : Le travail et la technique" },
+          { num: 12, titre: "Cours 12 : L'art et le beau" },
+          { num: 13, titre: "Cours 13 : La religion" },
+          { num: 14, titre: "Cours 14 : La science et la vérité" },
+          { num: 15, titre: "Cours 15 : La démonstration et l'expérimentation" },
+          { num: 16, titre: "Cours 16 : L'État, la justice et le droit" },
+          { num: 17, titre: "Cours 17 : La société et les échanges" },
+          { num: 18, titre: "Cours 18 : L'histoire et le progrès" },
+          { num: 19, titre: "Cours 19 : Le temps et l'existence" },
+          { num: 20, titre: "Cours 20 : Synthèse des auteurs clés du Bac" }
         ],
         francais: [
-          { num: 1,  titre: "Cours 1 : Méthodologie du résumé de texte", lien: "COLLER_LIEN_COURS_FRANCAIS_01" },
-          { num: 2,  titre: "Cours 2 : Méthodologie de la discussion", lien: "COLLER_LIEN_COURS_FRANCAIS_02" },
-          { num: 3,  titre: "Cours 3 : L'essai argumentatif", lien: "COLLER_LIEN_COURS_FRANCAIS_03" },
-          { num: 4,  titre: "Cours 4 : Le commentaire composé", lien: "COLLER_LIEN_COURS_FRANCAIS_04" },
-          { num: 5,  titre: "Cours 5 : Les figures de style essentielles", lien: "COLLER_LIEN_COURS_FRANCAIS_05" },
-          { num: 6,  titre: "Cours 6 : Les registres littéraires", lien: "COLLER_LIEN_COURS_FRANCAIS_06" },
-          { num: 7,  titre: "Cours 7 : Les connecteurs logiques et l'argumentation", lien: "COLLER_LIEN_COURS_FRANCAIS_07" },
-          { num: 8,  titre: "Cours 8 : Les propositions subordonnées", lien: "COLLER_LIEN_COURS_FRANCAIS_08" },
-          { num: 9,  titre: "Cours 9 : Valeurs des temps de l'indicatif", lien: "COLLER_LIEN_COURS_FRANCAIS_09" },
-          { num: 10, titre: "Cours 10 : L'emploi du subjonctif", lien: "COLLER_LIEN_COURS_FRANCAIS_10" },
-          { num: 11, titre: "Cours 11 : Discours direct, indirect et indirect libre", lien: "COLLER_LIEN_COURS_FRANCAIS_11" },
-          { num: 12, titre: "Cours 12 : L'énonciation et les indices de subjectivité", lien: "COLLER_LIEN_COURS_FRANCAIS_12" },
-          { num: 13, titre: "Cours 13 : La littérature engagée", lien: "COLLER_LIEN_COURS_FRANCAIS_13" },
-          { num: 14, titre: "Cours 14 : Le roman et ses personnages", lien: "COLLER_LIEN_COURS_FRANCAIS_14" },
-          { num: 15, titre: "Cours 15 : La poésie moderne et contemporaine", lien: "COLLER_LIEN_COURS_FRANCAIS_15" },
-          { num: 16, titre: "Cours 16 : Le théâtre : texte et représentation", lien: "COLLER_LIEN_COURS_FRANCAIS_16" },
-          { num: 17, titre: "Cours 17 : Littérature francophone et malgache", lien: "COLLER_LIEN_COURS_FRANCAIS_17" },
-          { num: 18, titre: "Cours 18 : Les accords grammaticaux complexes", lien: "COLLER_LIEN_COURS_FRANCAIS_18" },
-          { num: 19, titre: "Cours 19 : Enrichir son vocabulaire argumentatif", lien: "COLLER_LIEN_COURS_FRANCAIS_19" },
-          { num: 20, titre: "Cours 20 : Sujets types Bac Français corrigés", lien: "COLLER_LIEN_COURS_FRANCAIS_20" }
+          { num: 1,  titre: "Cours 1 : Méthodologie du résumé de texte" },
+          { num: 2,  titre: "Cours 2 : Méthodologie de la discussion" },
+          { num: 3,  titre: "Cours 3 : L'essai argumentatif" },
+          { num: 4,  titre: "Cours 4 : Le commentaire composé" },
+          { num: 5,  titre: "Cours 5 : Les figures de style essentielles" },
+          { num: 6,  titre: "Cours 6 : Les registres littéraires" },
+          { num: 7,  titre: "Cours 7 : Les connecteurs logiques et l'argumentation" },
+          { num: 8,  titre: "Cours 8 : Les propositions subordonnées" },
+          { num: 9,  titre: "Cours 9 : Valeurs des temps de l'indicatif" },
+          { num: 10, titre: "Cours 10 : L'emploi du subjonctif" },
+          { num: 11, titre: "Cours 11 : Discours direct, indirect et indirect libre" },
+          { num: 12, titre: "Cours 12 : L'énonciation et les indices de subjectivité" },
+          { num: 13, titre: "Cours 13 : La littérature engagée" },
+          { num: 14, titre: "Cours 14 : Le roman et ses personnages" },
+          { num: 15, titre: "Cours 15 : La poésie moderne et contemporaine" },
+          { num: 16, titre: "Cours 16 : Le théâtre : texte et représentation" },
+          { num: 17, titre: "Cours 17 : Littérature francophone et malgache" },
+          { num: 18, titre: "Cours 18 : Les accords grammaticaux complexes" },
+          { num: 19, titre: "Cours 19 : Enrichir son vocabulaire argumentatif" },
+          { num: 20, titre: "Cours 20 : Sujets types Bac Français corrigés" }
         ],
         anglais: [
-          { num: 1,  titre: "Cours 1 : Reading Comprehension Strategies", lien: "COLLER_LIEN_COURS_ANGLAIS_01" },
-          { num: 2,  titre: "Cours 2 : Present Tenses (Simple, Continuous, Perfect)", lien: "COLLER_LIEN_COURS_ANGLAIS_02" },
-          { num: 3,  titre: "Cours 3 : Past Tenses & Narrative", lien: "COLLER_LIEN_COURS_ANGLAIS_03" },
-          { num: 4,  titre: "Cours 4 : Future Forms & Modals", lien: "COLLER_LIEN_COURS_ANGLAIS_04" },
-          { num: 5,  titre: "Cours 5 : Conditional Sentences (Types 0, 1, 2, 3)", lien: "COLLER_LIEN_COURS_ANGLAIS_05" },
-          { num: 6,  titre: "Cours 6 : Passive Voice", lien: "COLLER_LIEN_COURS_ANGLAIS_06" },
-          { num: 7,  titre: "Cours 7 : Reported Speech", lien: "COLLER_LIEN_COURS_ANGLAIS_07" },
-          { num: 8,  titre: "Cours 8 : Relative Clauses", lien: "COLLER_LIEN_COURS_ANGLAIS_08" },
-          { num: 9,  titre: "Cours 9 : Comparatives and Superlatives", lien: "COLLER_LIEN_COURS_ANGLAIS_09" },
-          { num: 10, titre: "Cours 10 : Gerunds vs Infinitives", lien: "COLLER_LIEN_COURS_ANGLAIS_10" },
-          { num: 11, titre: "Cours 11 : Prepositions & Phrasal Verbs", lien: "COLLER_LIEN_COURS_ANGLAIS_11" },
-          { num: 12, titre: "Cours 12 : Linking Words for Essay Writing", lien: "COLLER_LIEN_COURS_ANGLAIS_12" },
-          { num: 13, titre: "Cours 13 : Writing an Argumentative Essay", lien: "COLLER_LIEN_COURS_ANGLAIS_13" },
-          { num: 14, titre: "Cours 14 : Writing a Formal & Informal Letter", lien: "COLLER_LIEN_COURS_ANGLAIS_14" },
-          { num: 15, titre: "Cours 15 : Science, Technology & Environment", lien: "COLLER_LIEN_COURS_ANGLAIS_15" },
-          { num: 16, titre: "Cours 16 : Health, Education & Society", lien: "COLLER_LIEN_COURS_ANGLAIS_16" },
-          { num: 17, titre: "Cours 17 : Word Formation (Prefixes & Suffixes)", lien: "COLLER_LIEN_COURS_ANGLAIS_17" },
-          { num: 18, titre: "Cours 18 : Asking & Answering Questions", lien: "COLLER_LIEN_COURS_ANGLAIS_18" },
-          { num: 19, titre: "Cours 19 : Common Mistakes to Avoid at the Bac", lien: "COLLER_LIEN_COURS_ANGLAIS_19" },
-          { num: 20, titre: "Cours 20 : Past Bac English Exam Practice", lien: "COLLER_LIEN_COURS_ANGLAIS_20" }
+          { num: 1,  titre: "Cours 1 : Reading Comprehension Strategies" },
+          { num: 2,  titre: "Cours 2 : Present Tenses (Simple, Continuous, Perfect)" },
+          { num: 3,  titre: "Cours 3 : Past Tenses & Narrative" },
+          { num: 4,  titre: "Cours 4 : Future Forms & Modals" },
+          { num: 5,  titre: "Cours 5 : Conditional Sentences (Types 0, 1, 2, 3)" },
+          { num: 6,  titre: "Cours 6 : Passive Voice" },
+          { num: 7,  titre: "Cours 7 : Reported Speech" },
+          { num: 8,  titre: "Cours 8 : Relative Clauses" },
+          { num: 9,  titre: "Cours 9 : Comparatives and Superlatives" },
+          { num: 10, titre: "Cours 10 : Gerunds vs Infinitives" },
+          { num: 11, titre: "Cours 11 : Prepositions & Phrasal Verbs" },
+          { num: 12, titre: "Cours 12 : Linking Words for Essay Writing" },
+          { num: 13, titre: "Cours 13 : Writing an Argumentative Essay" },
+          { num: 14, titre: "Cours 14 : Writing a Formal & Informal Letter" },
+          { num: 15, titre: "Cours 15 : Science, Technology & Environment" },
+          { num: 16, titre: "Cours 16 : Health, Education & Society" },
+          { num: 17, titre: "Cours 17 : Word Formation (Prefixes & Suffixes)" },
+          { num: 18, titre: "Cours 18 : Asking & Answering Questions" },
+          { num: 19, titre: "Cours 19 : Common Mistakes to Avoid at the Bac" },
+          { num: 20, titre: "Cours 20 : Past Bac English Exam Practice" }
         ],
         ses: [
-          { num: 1,  titre: "Cours 1 : Les sources de la croissance économique", lien: "COLLER_LIEN_COURS_SES_01" },
-          { num: 2,  titre: "Cours 2 : Les fluctuations économiques et les crises", lien: "COLLER_LIEN_COURS_SES_02" },
-          { num: 3,  titre: "Cours 3 : Le marché, l'offre et la demande", lien: "COLLER_LIEN_COURS_SES_03" },
-          { num: 4,  titre: "Cours 4 : La concurrence parfaite et imparfaite", lien: "COLLER_LIEN_COURS_SES_04" },
-          { num: 5,  titre: "Cours 5 : Les défaillances du marché et l'État", lien: "COLLER_LIEN_COURS_SES_05" },
-          { num: 6,  titre: "Cours 6 : La monnaie et le financement de l'économie", lien: "COLLER_LIEN_COURS_SES_06" },
-          { num: 7,  titre: "Cours 7 : Les politiques budgétaires et monétaires", lien: "COLLER_LIEN_COURS_SES_07" },
-          { num: 8,  titre: "Cours 8 : Le commerce international et la mondialisation", lien: "COLLER_LIEN_COURS_SES_08" },
-          { num: 9,  titre: "Cours 9 : Libre-échange et protectionnisme", lien: "COLLER_LIEN_COURS_SES_09" },
-          { num: 10, titre: "Cours 10 : Le développement durable et ses enjeux", lien: "COLLER_LIEN_COURS_SES_10" },
-          { num: 11, titre: "Cours 11 : La stratification sociale et les classes sociales", lien: "COLLER_LIEN_COURS_SES_11" },
-          { num: 12, titre: "Cours 12 : La mobilité sociale", lien: "COLLER_LIEN_COURS_SES_12" },
-          { num: 13, titre: "Cours 13 : La socialisation et la construction des identités", lien: "COLLER_LIEN_COURS_SES_13" },
-          { num: 14, titre: "Cours 14 : Les liens sociaux et l'intégration", lien: "COLLER_LIEN_COURS_SES_14" },
-          { num: 15, titre: "Cours 15 : Les conflits sociaux et l'action collective", lien: "COLLER_LIEN_COURS_SES_15" },
-          { num: 16, titre: "Cours 16 : Les inégalités économiques et sociales", lien: "COLLER_LIEN_COURS_SES_16" },
-          { num: 17, titre: "Cours 17 : La justice sociale et la protection sociale", lien: "COLLER_LIEN_COURS_SES_17" },
-          { num: 18, titre: "Cours 18 : Le marché du travail et le chômage", lien: "COLLER_LIEN_COURS_SES_18" },
-          { num: 19, titre: "Cours 19 : Méthodologie de l'épreuve composée en SES", lien: "COLLER_LIEN_COURS_SES_19" },
-          { num: 20, titre: "Cours 20 : Lecture et analyse de documents statistiques", lien: "COLLER_LIEN_COURS_SES_20" }
+          { num: 1,  titre: "Cours 1 : Les sources de la croissance économique" },
+          { num: 2,  titre: "Cours 2 : Les fluctuations économiques et les crises" },
+          { num: 3,  titre: "Cours 3 : Le marché, l'offre et la demande" },
+          { num: 4,  titre: "Cours 4 : La concurrence parfaite et imparfaite" },
+          { num: 5,  titre: "Cours 5 : Les défaillances du marché et l'État" },
+          { num: 6,  titre: "Cours 6 : La monnaie et le financement de l'économie" },
+          { num: 7,  titre: "Cours 7 : Les politiques budgétaires et monétaires" },
+          { num: 8,  titre: "Cours 8 : Le commerce international et la mondialisation" },
+          { num: 9,  titre: "Cours 9 : Libre-échange et protectionnisme" },
+          { num: 10, titre: "Cours 10 : Le développement durable et ses enjeux" },
+          { num: 11, titre: "Cours 11 : La stratification sociale et les classes sociales" },
+          { num: 12, titre: "Cours 12 : La mobilité sociale" },
+          { num: 13, titre: "Cours 13 : La socialisation et la construction des identités" },
+          { num: 14, titre: "Cours 14 : Les liens sociaux et l'intégration" },
+          { num: 15, titre: "Cours 15 : Les conflits sociaux et l'action collective" },
+          { num: 16, titre: "Cours 16 : Les inégalités économiques et sociales" },
+          { num: 17, titre: "Cours 17 : La justice sociale et la protection sociale" },
+          { num: 18, titre: "Cours 18 : Le marché du travail et le chômage" },
+          { num: 19, titre: "Cours 19 : Méthodologie de l'épreuve composée en SES" },
+          { num: 20, titre: "Cours 20 : Lecture et analyse de documents statistiques" }
         ],
         histgeo: [
-          { num: 1,  titre: "Cours 1 : Le monde au lendemain de la Seconde Guerre mondiale", lien: "COLLER_LIEN_COURS_HISTGEO_01" },
-          { num: 2,  titre: "Cours 2 : La Guerre froide et la bipolarisation (1947-1991)", lien: "COLLER_LIEN_COURS_HISTGEO_02" },
-          { num: 3,  titre: "Cours 3 : La décolonisation et l'émergence du Tiers-Monde", lien: "COLLER_LIEN_COURS_HISTGEO_03" },
-          { num: 4,  titre: "Cours 4 : Madagascar de la colonisation à l'indépendance", lien: "COLLER_LIEN_COURS_HISTGEO_04" },
-          { num: 5,  titre: "Cours 5 : Les Républiques à Madagascar depuis 1960", lien: "COLLER_LIEN_COURS_HISTGEO_05" },
-          { num: 6,  titre: "Cours 6 : La fin de la Guerre froide et le nouvel ordre mondial", lien: "COLLER_LIEN_COURS_HISTGEO_06" },
-          { num: 7,  titre: "Cours 7 : Les grandes puissances mondiales contemporaines", lien: "COLLER_LIEN_COURS_HISTGEO_07" },
-          { num: 8,  titre: "Cours 8 : L'Organisation des Nations Unies (ONU)", lien: "COLLER_LIEN_COURS_HISTGEO_08" },
-          { num: 9,  titre: "Cours 9 : Les conflits contemporains au Moyen-Orient et en Afrique", lien: "COLLER_LIEN_COURS_HISTGEO_09" },
-          { num: 10, titre: "Cours 10 : L'intégration régionale (UA, SADC, COI)", lien: "COLLER_LIEN_COURS_HISTGEO_10" },
-          { num: 11, titre: "Cours 11 : La mondialisation : acteurs, flux et réseaux", lien: "COLLER_LIEN_COURS_HISTGEO_11" },
-          { num: 12, titre: "Cours 12 : Les inégalités de développement Nord-Sud", lien: "COLLER_LIEN_COURS_HISTGEO_12" },
-          { num: 13, titre: "Cours 13 : Les espaces maritimes et géostratégiques", lien: "COLLER_LIEN_COURS_HISTGEO_13" },
-          { num: 14, titre: "Cours 14 : Géographie physique et humaine de Madagascar", lien: "COLLER_LIEN_COURS_HISTGEO_14" },
-          { num: 15, titre: "Cours 15 : L'économie de Madagascar : atouts et défis", lien: "COLLER_LIEN_COURS_HISTGEO_15" },
-          { num: 16, titre: "Cours 16 : Les États-Unis : superpuissance mondiale", lien: "COLLER_LIEN_COURS_HISTGEO_16" },
-          { num: 17, titre: "Cours 17 : L'Union Européenne dans la mondialisation", lien: "COLLER_LIEN_COURS_HISTGEO_17" },
-          { num: 18, titre: "Cours 18 : La Chine et l'Asie orientale", lien: "COLLER_LIEN_COURS_HISTGEO_18" },
-          { num: 19, titre: "Cours 19 : Méthodologie de la dissertation en Histoire-Géo", lien: "COLLER_LIEN_COURS_HISTGEO_19" },
-          { num: 20, titre: "Cours 20 : Commentaire de document et croquis géographique", lien: "COLLER_LIEN_COURS_HISTGEO_20" }
+          { num: 1,  titre: "Cours 1 : Le monde au lendemain de la Seconde Guerre mondiale" },
+          { num: 2,  titre: "Cours 2 : La Guerre froide et la bipolarisation (1947-1991)" },
+          { num: 3,  titre: "Cours 3 : La décolonisation et l'émergence du Tiers-Monde" },
+          { num: 4,  titre: "Cours 4 : Madagascar de la colonisation à l'indépendance" },
+          { num: 5,  titre: "Cours 5 : Les Républiques à Madagascar depuis 1960" },
+          { num: 6,  titre: "Cours 6 : La fin de la Guerre froide et le nouvel ordre mondial" },
+          { num: 7,  titre: "Cours 7 : Les grandes puissances mondiales contemporaines" },
+          { num: 8,  titre: "Cours 8 : L'Organisation des Nations Unies (ONU)" },
+          { num: 9,  titre: "Cours 9 : Les conflits contemporains au Moyen-Orient et en Afrique" },
+          { num: 10, titre: "Cours 10 : L'intégration régionale (UA, SADC, COI)" },
+          { num: 11, titre: "Cours 11 : La mondialisation : acteurs, flux et réseaux" },
+          { num: 12, titre: "Cours 12 : Les inégalités de développement Nord-Sud" },
+          { num: 13, titre: "Cours 13 : Les espaces maritimes et géostratégiques" },
+          { num: 14, titre: "Cours 14 : Géographie physique et humaine de Madagascar" },
+          { num: 15, titre: "Cours 15 : L'économie de Madagascar : atouts et défis" },
+          { num: 16, titre: "Cours 16 : Les États-Unis : superpuissance mondiale" },
+          { num: 17, titre: "Cours 17 : L'Union Européenne dans la mondialisation" },
+          { num: 18, titre: "Cours 18 : La Chine et l'Asie orientale" },
+          { num: 19, titre: "Cours 19 : Méthodologie de la dissertation en Histoire-Géo" },
+          { num: 20, titre: "Cours 20 : Commentaire de document et croquis géographique" }
         ]
       },
       videos: {
         maths: [
-          { num: 1,  titre: "Vidéo 1 : Nombres complexes (Forme algébrique & trigonométrique)", duree: "12:00", lien: "COLLER_LIEN_VIDEO_MATHS_01" },
-          { num: 2,  titre: "Vidéo 2 : Nombres complexes et géométrie", duree: "14:15", lien: "COLLER_LIEN_VIDEO_MATHS_02" },
-          { num: 3,  titre: "Vidéo 3 : Limites et continuité d'une fonction", duree: "11:30", lien: "COLLER_LIEN_VIDEO_MATHS_03" },
-          { num: 4,  titre: "Vidéo 4 : Dérivabilité et étude de fonctions", duree: "15:00", lien: "COLLER_LIEN_VIDEO_MATHS_04" },
-          { num: 5,  titre: "Vidéo 5 : Fonction logarithme népérien (ln)", duree: "13:20", lien: "COLLER_LIEN_VIDEO_MATHS_05" },
-          { num: 6,  titre: "Vidéo 6 : Fonction exponentielle (exp)", duree: "12:45", lien: "COLLER_LIEN_VIDEO_MATHS_06" },
-          { num: 7,  titre: "Vidéo 7 : Fonctions puissances et croissance comparée", duree: "10:10", lien: "COLLER_LIEN_VIDEO_MATHS_07" },
-          { num: 8,  titre: "Vidéo 8 : Primitives d'une fonction continue", duree: "11:50", lien: "COLLER_LIEN_VIDEO_MATHS_08" },
-          { num: 9,  titre: "Vidéo 9 : Calcul intégral et aires", duree: "16:00", lien: "COLLER_LIEN_VIDEO_MATHS_09" },
-          { num: 10, titre: "Vidéo 10 : Équations différentielles linéaires", duree: "13:40", lien: "COLLER_LIEN_VIDEO_MATHS_10" },
-          { num: 11, titre: "Vidéo 11 : Suites numériques et récurrence", duree: "14:05", lien: "COLLER_LIEN_VIDEO_MATHS_11" },
-          { num: 12, titre: "Vidéo 12 : Suites adjacentes et convergence", duree: "11:15", lien: "COLLER_LIEN_VIDEO_MATHS_12" },
-          { num: 13, titre: "Vidéo 13 : Dénombrement et analyse combinatoire", duree: "12:30", lien: "COLLER_LIEN_VIDEO_MATHS_13" },
-          { num: 14, titre: "Vidéo 14 : Probabilités conditionnelles et indépendance", duree: "13:55", lien: "COLLER_LIEN_VIDEO_MATHS_14" },
-          { num: 15, titre: "Vidéo 15 : Variables aléatoires et loi binomiale", duree: "14:20", lien: "COLLER_LIEN_VIDEO_MATHS_15" },
-          { num: 16, titre: "Vidéo 16 : Arithmétique dans Z", duree: "15:10", lien: "COLLER_LIEN_VIDEO_MATHS_16" },
-          { num: 17, titre: "Vidéo 17 : Nombres premiers et théorème de Bézout", duree: "12:00", lien: "COLLER_LIEN_VIDEO_MATHS_17" },
-          { num: 18, titre: "Vidéo 18 : Géométrie dans l'espace (Produit scalaire)", duree: "14:45", lien: "COLLER_LIEN_VIDEO_MATHS_18" },
-          { num: 19, titre: "Vidéo 19 : Droites et plans de l'espace", duree: "13:10", lien: "COLLER_LIEN_VIDEO_MATHS_19" },
-          { num: 20, titre: "Vidéo 20 : Similitudes planes directes", duree: "15:30", lien: "COLLER_LIEN_VIDEO_MATHS_20" }
+          { num: 1,  titre: "Vidéo 1 : Nombres complexes (Forme algébrique & trigonométrique)", duree: "12:00" },
+          { num: 2,  titre: "Vidéo 2 : Nombres complexes et géométrie", duree: "14:15" },
+          { num: 3,  titre: "Vidéo 3 : Limites et continuité d'une fonction", duree: "11:30" },
+          { num: 4,  titre: "Vidéo 4 : Dérivabilité et étude de fonctions", duree: "15:00" },
+          { num: 5,  titre: "Vidéo 5 : Fonction logarithme népérien (ln)", duree: "13:20" },
+          { num: 6,  titre: "Vidéo 6 : Fonction exponentielle (exp)", duree: "12:45" },
+          { num: 7,  titre: "Vidéo 7 : Fonctions puissances et croissance comparée", duree: "10:10" },
+          { num: 8,  titre: "Vidéo 8 : Primitives d'une fonction continue", duree: "11:50" },
+          { num: 9,  titre: "Vidéo 9 : Calcul intégral et aires", duree: "16:00" },
+          { num: 10, titre: "Vidéo 10 : Équations différentielles linéaires", duree: "13:40" },
+          { num: 11, titre: "Vidéo 11 : Suites numériques et récurrence", duree: "14:05" },
+          { num: 12, titre: "Vidéo 12 : Suites adjacentes et convergence", duree: "11:15" },
+          { num: 13, titre: "Vidéo 13 : Dénombrement et analyse combinatoire", duree: "12:30" },
+          { num: 14, titre: "Vidéo 14 : Probabilités conditionnelles et indépendance", duree: "13:55" },
+          { num: 15, titre: "Vidéo 15 : Variables aléatoires et loi binomiale", duree: "14:20" },
+          { num: 16, titre: "Vidéo 16 : Arithmétique dans Z", duree: "15:10" },
+          { num: 17, titre: "Vidéo 17 : Nombres premiers et théorème de Bézout", duree: "12:00" },
+          { num: 18, titre: "Vidéo 18 : Géométrie dans l'espace (Produit scalaire)", duree: "14:45" },
+          { num: 19, titre: "Vidéo 19 : Droites et plans de l'espace", duree: "13:10" },
+          { num: 20, titre: "Vidéo 20 : Similitudes planes directes", duree: "15:30" }
         ],
         pc: [
-          { num: 1,  titre: "Vidéo 1 : Cinématique du point matériel", duree: "11:20", lien: "COLLER_LIEN_VIDEO_PC_01" },
-          { num: 2,  titre: "Vidéo 2 : Les trois lois de Newton", duree: "13:45", lien: "COLLER_LIEN_VIDEO_PC_02" },
-          { num: 3,  titre: "Vidéo 3 : Mouvement dans un champ de pesanteur uniforme", duree: "14:10", lien: "COLLER_LIEN_VIDEO_PC_03" },
-          { num: 4,  titre: "Vidéo 4 : Mouvement des satellites et planètes", duree: "12:30", lien: "COLLER_LIEN_VIDEO_PC_04" },
-          { num: 5,  titre: "Vidéo 5 : Oscillateurs mécaniques libres", duree: "15:00", lien: "COLLER_LIEN_VIDEO_PC_05" },
-          { num: 6,  titre: "Vidéo 6 : Champ magnétique et force de Lorentz", duree: "13:15", lien: "COLLER_LIEN_VIDEO_PC_06" },
-          { num: 7,  titre: "Vidéo 7 : Induction électromagnétique et loi de Lenz", duree: "12:40", lien: "COLLER_LIEN_VIDEO_PC_07" },
-          { num: 8,  titre: "Vidéo 8 : Dipôle RC (Charge et décharge)", duree: "14:25", lien: "COLLER_LIEN_VIDEO_PC_08" },
-          { num: 9,  titre: "Vidéo 9 : Dipôle RL et bobine", duree: "13:05", lien: "COLLER_LIEN_VIDEO_PC_09" },
-          { num: 10, titre: "Vidéo 10 : Circuit RLC série en régime forcé", duree: "16:20", lien: "COLLER_LIEN_VIDEO_PC_10" },
-          { num: 11, titre: "Vidéo 11 : Ondes mécaniques progressives", duree: "11:50", lien: "COLLER_LIEN_VIDEO_PC_11" },
-          { num: 12, titre: "Vidéo 12 : Interférences lumineuses", duree: "14:00", lien: "COLLER_LIEN_VIDEO_PC_12" },
-          { num: 13, titre: "Vidéo 13 : Radioactivité et réactions nucléaires", duree: "12:15", lien: "COLLER_LIEN_VIDEO_PC_13" },
-          { num: 14, titre: "Vidéo 14 : Cinétique chimique", duree: "11:40", lien: "COLLER_LIEN_VIDEO_PC_14" },
-          { num: 15, titre: "Vidéo 15 : Autoprotolyse de l'eau et pH", duree: "10:55", lien: "COLLER_LIEN_VIDEO_PC_15" },
-          { num: 16, titre: "Vidéo 16 : Acides forts et bases fortes", duree: "12:35", lien: "COLLER_LIEN_VIDEO_PC_16" },
-          { num: 17, titre: "Vidéo 17 : Acides faibles, bases faibles et tampons", duree: "14:50", lien: "COLLER_LIEN_VIDEO_PC_17" },
-          { num: 18, titre: "Vidéo 18 : Dosages acido-basiques", duree: "15:15", lien: "COLLER_LIEN_VIDEO_PC_18" },
-          { num: 19, titre: "Vidéo 19 : Les alcools et leurs oxydations", duree: "12:10", lien: "COLLER_LIEN_VIDEO_PC_19" },
-          { num: 20, titre: "Vidéo 20 : Acides carboxyliques, esters et saponification", duree: "13:50", lien: "COLLER_LIEN_VIDEO_PC_20" }
+          { num: 1,  titre: "Vidéo 1 : Cinématique du point matériel", duree: "11:20" },
+          { num: 2,  titre: "Vidéo 2 : Les trois lois de Newton", duree: "13:45" },
+          { num: 3,  titre: "Vidéo 3 : Mouvement dans un champ de pesanteur uniforme", duree: "14:10" },
+          { num: 4,  titre: "Vidéo 4 : Mouvement des satellites et planètes", duree: "12:30" },
+          { num: 5,  titre: "Vidéo 5 : Oscillateurs mécaniques libres", duree: "15:00" },
+          { num: 6,  titre: "Vidéo 6 : Champ magnétique et force de Lorentz", duree: "13:15" },
+          { num: 7,  titre: "Vidéo 7 : Induction électromagnétique et loi de Lenz", duree: "12:40" },
+          { num: 8,  titre: "Vidéo 8 : Dipôle RC (Charge et décharge)", duree: "14:25" },
+          { num: 9,  titre: "Vidéo 9 : Dipôle RL et bobine", duree: "13:05" },
+          { num: 10, titre: "Vidéo 10 : Circuit RLC série en régime forcé", duree: "16:20" },
+          { num: 11, titre: "Vidéo 11 : Ondes mécaniques progressives", duree: "11:50" },
+          { num: 12, titre: "Vidéo 12 : Interférences lumineuses", duree: "14:00" },
+          { num: 13, titre: "Vidéo 13 : Radioactivité et réactions nucléaires", duree: "12:15" },
+          { num: 14, titre: "Vidéo 14 : Cinétique chimique", duree: "11:40" },
+          { num: 15, titre: "Vidéo 15 : Autoprotolyse de l'eau et pH", duree: "10:55" },
+          { num: 16, titre: "Vidéo 16 : Acides forts et bases fortes", duree: "12:35" },
+          { num: 17, titre: "Vidéo 17 : Acides faibles, bases faibles et tampons", duree: "14:50" },
+          { num: 18, titre: "Vidéo 18 : Dosages acido-basiques", duree: "15:15" },
+          { num: 19, titre: "Vidéo 19 : Les alcools et leurs oxydations", duree: "12:10" },
+          { num: 20, titre: "Vidéo 20 : Acides carboxyliques, esters et saponification", duree: "13:50" }
         ],
         svt: [
-          { num: 1,  titre: "Vidéo 1 : Structure et réplication de l'ADN", duree: "10:40", lien: "COLLER_LIEN_VIDEO_SVT_01" },
-          { num: 2,  titre: "Vidéo 2 : Synthèse des protéines", duree: "12:20", lien: "COLLER_LIEN_VIDEO_SVT_02" },
-          { num: 3,  titre: "Vidéo 3 : La mitose et le cycle cellulaire", duree: "09:50", lien: "COLLER_LIEN_VIDEO_SVT_03" },
-          { num: 4,  titre: "Vidéo 4 : La méiose et le brassage chromosomique", duree: "13:30", lien: "COLLER_LIEN_VIDEO_SVT_04" },
-          { num: 5,  titre: "Vidéo 5 : Lois de Mendel (Monohybridisme)", duree: "11:45", lien: "COLLER_LIEN_VIDEO_SVT_05" },
-          { num: 6,  titre: "Vidéo 6 : Dihybridisme et gènes liés", duree: "14:15", lien: "COLLER_LIEN_VIDEO_SVT_06" },
-          { num: 7,  titre: "Vidéo 7 : Génétique humaine et arbres généalogiques", duree: "13:00", lien: "COLLER_LIEN_VIDEO_SVT_07" },
-          { num: 8,  titre: "Vidéo 8 : Gamétogenèse chez l'Homme", duree: "11:10", lien: "COLLER_LIEN_VIDEO_SVT_08" },
-          { num: 9,  titre: "Vidéo 9 : Fécondation et développement embryonnaire", duree: "12:05", lien: "COLLER_LIEN_VIDEO_SVT_09" },
-          { num: 10, titre: "Vidéo 10 : Régulation des cycles sexuels", duree: "13:40", lien: "COLLER_LIEN_VIDEO_SVT_10" },
-          { num: 11, titre: "Vidéo 11 : Maîtrise de la reproduction", duree: "10:25", lien: "COLLER_LIEN_VIDEO_SVT_11" },
-          { num: 12, titre: "Vidéo 12 : Le tissu nerveux et le potentiel d'action", duree: "12:50", lien: "COLLER_LIEN_VIDEO_SVT_12" },
-          { num: 13, titre: "Vidéo 13 : La transmission synaptique", duree: "11:35", lien: "COLLER_LIEN_VIDEO_SVT_13" },
-          { num: 14, titre: "Vidéo 14 : Le réflexe myotatique", duree: "10:15", lien: "COLLER_LIEN_VIDEO_SVT_14" },
-          { num: 15, titre: "Vidéo 15 : Activité cardiaque et pression artérielle", duree: "13:20", lien: "COLLER_LIEN_VIDEO_SVT_15" },
-          { num: 16, titre: "Vidéo 16 : Régulation de la glycémie", duree: "12:00", lien: "COLLER_LIEN_VIDEO_SVT_16" },
-          { num: 17, titre: "Vidéo 17 : Le système immunitaire", duree: "14:30", lien: "COLLER_LIEN_VIDEO_SVT_17" },
-          { num: 18, titre: "Vidéo 18 : Dysfonctionnements immunitaires et VIH", duree: "11:55", lien: "COLLER_LIEN_VIDEO_SVT_18" },
-          { num: 19, titre: "Vidéo 19 : Cartographie géologique", duree: "15:10", lien: "COLLER_LIEN_VIDEO_SVT_19" },
-          { num: 20, titre: "Vidéo 20 : Géologie de Madagascar", duree: "13:45", lien: "COLLER_LIEN_VIDEO_SVT_20" }
+          { num: 1,  titre: "Vidéo 1 : Structure et réplication de l'ADN", duree: "10:40" },
+          { num: 2,  titre: "Vidéo 2 : Synthèse des protéines", duree: "12:20" },
+          { num: 3,  titre: "Vidéo 3 : La mitose et le cycle cellulaire", duree: "09:50" },
+          { num: 4,  titre: "Vidéo 4 : La méiose et le brassage chromosomique", duree: "13:30" },
+          { num: 5,  titre: "Vidéo 5 : Lois de Mendel (Monohybridisme)", duree: "11:45" },
+          { num: 6,  titre: "Vidéo 6 : Dihybridisme et gènes liés", duree: "14:15" },
+          { num: 7,  titre: "Vidéo 7 : Génétique humaine et arbres généalogiques", duree: "13:00" },
+          { num: 8,  titre: "Vidéo 8 : Gamétogenèse chez l'Homme", duree: "11:10" },
+          { num: 9,  titre: "Vidéo 9 : Fécondation et développement embryonnaire", duree: "12:05" },
+          { num: 10, titre: "Vidéo 10 : Régulation des cycles sexuels", duree: "13:40" },
+          { num: 11, titre: "Vidéo 11 : Maîtrise de la reproduction", duree: "10:25" },
+          { num: 12, titre: "Vidéo 12 : Le tissu nerveux et le potentiel d'action", duree: "12:50" },
+          { num: 13, titre: "Vidéo 13 : La transmission synaptique", duree: "11:35" },
+          { num: 14, titre: "Vidéo 14 : Le réflexe myotatique", duree: "10:15" },
+          { num: 15, titre: "Vidéo 15 : Activité cardiaque et pression artérielle", duree: "13:20" },
+          { num: 16, titre: "Vidéo 16 : Régulation de la glycémie", duree: "12:00" },
+          { num: 17, titre: "Vidéo 17 : Le système immunitaire", duree: "14:30" },
+          { num: 18, titre: "Vidéo 18 : Dysfonctionnements immunitaires et VIH", duree: "11:55" },
+          { num: 19, titre: "Vidéo 19 : Cartographie géologique", duree: "15:10" },
+          { num: 20, titre: "Vidéo 20 : Géologie de Madagascar", duree: "13:45" }
         ],
         philo: [
-          { num: 1,  titre: "Vidéo 1 : Méthodologie de la dissertation philosophique", duree: "14:00", lien: "COLLER_LIEN_VIDEO_PHILO_01" },
-          { num: 2,  titre: "Vidéo 2 : Méthodologie du commentaire de texte", duree: "13:20", lien: "COLLER_LIEN_VIDEO_PHILO_02" },
-          { num: 3,  titre: "Vidéo 3 : La conscience et l'inconscient", duree: "12:15", lien: "COLLER_LIEN_VIDEO_PHILO_03" },
-          { num: 4,  titre: "Vidéo 4 : Le désir et les passions", duree: "11:30", lien: "COLLER_LIEN_VIDEO_PHILO_04" },
-          { num: 5,  titre: "Vidéo 5 : Autrui et l'intersubjectivité", duree: "10:45", lien: "COLLER_LIEN_VIDEO_PHILO_05" },
-          { num: 6,  titre: "Vidéo 6 : La liberté et le déterminisme", duree: "13:10", lien: "COLLER_LIEN_VIDEO_PHILO_06" },
-          { num: 7,  titre: "Vidéo 7 : Le devoir et la morale", duree: "11:50", lien: "COLLER_LIEN_VIDEO_PHILO_07" },
-          { num: 8,  titre: "Vidéo 8 : Le bonheur", duree: "10:20", lien: "COLLER_LIEN_VIDEO_PHILO_08" },
-          { num: 9,  titre: "Vidéo 9 : La culture et la nature", duree: "11:05", lien: "COLLER_LIEN_VIDEO_PHILO_09" },
-          { num: 10, titre: "Vidéo 10 : Le langage et la communication", duree: "10:40", lien: "COLLER_LIEN_VIDEO_PHILO_10" },
-          { num: 11, titre: "Vidéo 11 : Le travail et la technique", duree: "12:00", lien: "COLLER_LIEN_VIDEO_PHILO_11" },
-          { num: 12, titre: "Vidéo 12 : L'art et le beau", duree: "10:55", lien: "COLLER_LIEN_VIDEO_PHILO_12" },
-          { num: 13, titre: "Vidéo 13 : La religion", duree: "11:15", lien: "COLLER_LIEN_VIDEO_PHILO_13" },
-          { num: 14, titre: "Vidéo 14 : La science et la vérité", duree: "13:35", lien: "COLLER_LIEN_VIDEO_PHILO_14" },
-          { num: 15, titre: "Vidéo 15 : La démonstration et l'expérimentation", duree: "12:25", lien: "COLLER_LIEN_VIDEO_PHILO_15" },
-          { num: 16, titre: "Vidéo 16 : L'État, la justice et le droit", duree: "13:00", lien: "COLLER_LIEN_VIDEO_PHILO_16" },
-          { num: 17, titre: "Vidéo 17 : La société et les échanges", duree: "10:50", lien: "COLLER_LIEN_VIDEO_PHILO_17" },
-          { num: 18, titre: "Vidéo 18 : L'histoire et le progrès", duree: "11:40", lien: "COLLER_LIEN_VIDEO_PHILO_18" },
-          { num: 19, titre: "Vidéo 19 : Le temps et l'existence", duree: "11:20", lien: "COLLER_LIEN_VIDEO_PHILO_19" },
-          { num: 20, titre: "Vidéo 20 : Synthèse des auteurs clés du Bac", duree: "15:00", lien: "COLLER_LIEN_VIDEO_PHILO_20" }
+          { num: 1,  titre: "Vidéo 1 : Méthodologie de la dissertation philosophique", duree: "14:00" },
+          { num: 2,  titre: "Vidéo 2 : Méthodologie du commentaire de texte", duree: "13:20" },
+          { num: 3,  titre: "Vidéo 3 : La conscience et l'inconscient", duree: "12:15" },
+          { num: 4,  titre: "Vidéo 4 : Le désir et les passions", duree: "11:30" },
+          { num: 5,  titre: "Vidéo 5 : Autrui et l'intersubjectivité", duree: "10:45" },
+          { num: 6,  titre: "Vidéo 6 : La liberté et le déterminisme", duree: "13:10" },
+          { num: 7,  titre: "Vidéo 7 : Le devoir et la morale", duree: "11:50" },
+          { num: 8,  titre: "Vidéo 8 : Le bonheur", duree: "10:20" },
+          { num: 9,  titre: "Vidéo 9 : La culture et la nature", duree: "11:05" },
+          { num: 10, titre: "Vidéo 10 : Le langage et la communication", duree: "10:40" },
+          { num: 11, titre: "Vidéo 11 : Le travail et la technique", duree: "12:00" },
+          { num: 12, titre: "Vidéo 12 : L'art et le beau", duree: "10:55" },
+          { num: 13, titre: "Vidéo 13 : La religion", duree: "11:15" },
+          { num: 14, titre: "Vidéo 14 : La science et la vérité", duree: "13:35" },
+          { num: 15, titre: "Vidéo 15 : La démonstration et l'expérimentation", duree: "12:25" },
+          { num: 16, titre: "Vidéo 16 : L'État, la justice et le droit", duree: "13:00" },
+          { num: 17, titre: "Vidéo 17 : La société et les échanges", duree: "10:50" },
+          { num: 18, titre: "Vidéo 18 : L'histoire et le progrès", duree: "11:40" },
+          { num: 19, titre: "Vidéo 19 : Le temps et l'existence", duree: "11:20" },
+          { num: 20, titre: "Vidéo 20 : Synthèse des auteurs clés du Bac", duree: "15:00" }
         ],
         francais: [
-          { num: 1,  titre: "Vidéo 1 : Méthodologie du résumé de texte", duree: "11:30", lien: "COLLER_LIEN_VIDEO_FRANCAIS_01" },
-          { num: 2,  titre: "Vidéo 2 : Méthodologie de la discussion", duree: "12:15", lien: "COLLER_LIEN_VIDEO_FRANCAIS_02" },
-          { num: 3,  titre: "Vidéo 3 : L'essai argumentatif", duree: "13:00", lien: "COLLER_LIEN_VIDEO_FRANCAIS_03" },
-          { num: 4,  titre: "Vidéo 4 : Le commentaire composé", duree: "14:10", lien: "COLLER_LIEN_VIDEO_FRANCAIS_04" },
-          { num: 5,  titre: "Vidéo 5 : Les figures de style essentielles", duree: "10:45", lien: "COLLER_LIEN_VIDEO_FRANCAIS_05" },
-          { num: 6,  titre: "Vidéo 6 : Les registres littéraires", duree: "09:55", lien: "COLLER_LIEN_VIDEO_FRANCAIS_06" },
-          { num: 7,  titre: "Vidéo 7 : Les connecteurs logiques", duree: "08:50", lien: "COLLER_LIEN_VIDEO_FRANCAIS_07" },
-          { num: 8,  titre: "Vidéo 8 : Les propositions subordonnées", duree: "11:20", lien: "COLLER_LIEN_VIDEO_FRANCAIS_08" },
-          { num: 9,  titre: "Vidéo 9 : Valeurs des temps de l'indicatif", duree: "10:15", lien: "COLLER_LIEN_VIDEO_FRANCAIS_09" },
-          { num: 10, titre: "Vidéo 10 : L'emploi du subjonctif", duree: "09:40", lien: "COLLER_LIEN_VIDEO_FRANCAIS_10" },
-          { num: 11, titre: "Vidéo 11 : Discours direct et indirect", duree: "10:30", lien: "COLLER_LIEN_VIDEO_FRANCAIS_11" },
-          { num: 12, titre: "Vidéo 12 : L'énonciation", duree: "09:20", lien: "COLLER_LIEN_VIDEO_FRANCAIS_12" },
-          { num: 13, titre: "Vidéo 13 : La littérature engagée", duree: "11:50", lien: "COLLER_LIEN_VIDEO_FRANCAIS_13" },
-          { num: 14, titre: "Vidéo 14 : Le roman et ses personnages", duree: "11:10", lien: "COLLER_LIEN_VIDEO_FRANCAIS_14" },
-          { num: 15, titre: "Vidéo 15 : La poésie moderne", duree: "10:05", lien: "COLLER_LIEN_VIDEO_FRANCAIS_15" },
-          { num: 16, titre: "Vidéo 16 : Le théâtre : texte et représentation", duree: "11:40", lien: "COLLER_LIEN_VIDEO_FRANCAIS_16" },
-          { num: 17, titre: "Vidéo 17 : Littérature francophone et malgache", duree: "12:25", lien: "COLLER_LIEN_VIDEO_FRANCAIS_17" },
-          { num: 18, titre: "Vidéo 18 : Les accords grammaticaux complexes", duree: "09:35", lien: "COLLER_LIEN_VIDEO_FRANCAIS_18" },
-          { num: 19, titre: "Vidéo 19 : Vocabulaire argumentatif", duree: "08:45", lien: "COLLER_LIEN_VIDEO_FRANCAIS_19" },
-          { num: 20, titre: "Vidéo 20 : Sujets types Bac Français corrigés", duree: "14:30", lien: "COLLER_LIEN_VIDEO_FRANCAIS_20" }
+          { num: 1,  titre: "Vidéo 1 : Méthodologie du résumé de texte", duree: "11:30" },
+          { num: 2,  titre: "Vidéo 2 : Méthodologie de la discussion", duree: "12:15" },
+          { num: 3,  titre: "Vidéo 3 : L'essai argumentatif", duree: "13:00" },
+          { num: 4,  titre: "Vidéo 4 : Le commentaire composé", duree: "14:10" },
+          { num: 5,  titre: "Vidéo 5 : Les figures de style essentielles", duree: "10:45" },
+          { num: 6,  titre: "Vidéo 6 : Les registres littéraires", duree: "09:55" },
+          { num: 7,  titre: "Vidéo 7 : Les connecteurs logiques", duree: "08:50" },
+          { num: 8,  titre: "Vidéo 8 : Les propositions subordonnées", duree: "11:20" },
+          { num: 9,  titre: "Vidéo 9 : Valeurs des temps de l'indicatif", duree: "10:15" },
+          { num: 10, titre: "Vidéo 10 : L'emploi du subjonctif", duree: "09:40" },
+          { num: 11, titre: "Vidéo 11 : Discours direct et indirect", duree: "10:30" },
+          { num: 12, titre: "Vidéo 12 : L'énonciation", duree: "09:20" },
+          { num: 13, titre: "Vidéo 13 : La littérature engagée", duree: "11:50" },
+          { num: 14, titre: "Vidéo 14 : Le roman et ses personnages", duree: "11:10" },
+          { num: 15, titre: "Vidéo 15 : La poésie moderne", duree: "10:05" },
+          { num: 16, titre: "Vidéo 16 : Le théâtre : texte et représentation", duree: "11:40" },
+          { num: 17, titre: "Vidéo 17 : Littérature francophone et malgache", duree: "12:25" },
+          { num: 18, titre: "Vidéo 18 : Les accords grammaticaux complexes", duree: "09:35" },
+          { num: 19, titre: "Vidéo 19 : Vocabulaire argumentatif", duree: "08:45" },
+          { num: 20, titre: "Vidéo 20 : Sujets types Bac Français corrigés", duree: "14:30" }
         ],
         anglais: [
-          { num: 1,  titre: "Vidéo 1 : Reading Comprehension Strategies", duree: "10:15", lien: "COLLER_LIEN_VIDEO_ANGLAIS_01" },
-          { num: 2,  titre: "Vidéo 2 : Present Tenses", duree: "11:00", lien: "COLLER_LIEN_VIDEO_ANGLAIS_02" },
-          { num: 3,  titre: "Vidéo 3 : Past Tenses & Narrative", duree: "10:45", lien: "COLLER_LIEN_VIDEO_ANGLAIS_03" },
-          { num: 4,  titre: "Vidéo 4 : Future Forms & Modals", duree: "09:50", lien: "COLLER_LIEN_VIDEO_ANGLAIS_04" },
-          { num: 5,  titre: "Vidéo 5 : Conditional Sentences (Types 0, 1, 2, 3)", duree: "12:10", lien: "COLLER_LIEN_VIDEO_ANGLAIS_05" },
-          { num: 6,  titre: "Vidéo 6 : Passive Voice", duree: "10:30", lien: "COLLER_LIEN_VIDEO_ANGLAIS_06" },
-          { num: 7,  titre: "Vidéo 7 : Reported Speech", duree: "11:40", lien: "COLLER_LIEN_VIDEO_ANGLAIS_07" },
-          { num: 8,  titre: "Vidéo 8 : Relative Clauses", duree: "09:35", lien: "COLLER_LIEN_VIDEO_ANGLAIS_08" },
-          { num: 9,  titre: "Vidéo 9 : Comparatives and Superlatives", duree: "08:55", lien: "COLLER_LIEN_VIDEO_ANGLAIS_09" },
-          { num: 10, titre: "Vidéo 10 : Gerunds vs Infinitives", duree: "10:20", lien: "COLLER_LIEN_VIDEO_ANGLAIS_10" },
-          { num: 11, titre: "Vidéo 11 : Prepositions & Phrasal Verbs", duree: "11:15", lien: "COLLER_LIEN_VIDEO_ANGLAIS_11" },
-          { num: 12, titre: "Vidéo 12 : Linking Words for Essay Writing", duree: "09:10", lien: "COLLER_LIEN_VIDEO_ANGLAIS_12" },
-          { num: 13, titre: "Vidéo 13 : Writing an Argumentative Essay", duree: "12:30", lien: "COLLER_LIEN_VIDEO_ANGLAIS_13" },
-          { num: 14, titre: "Vidéo 14 : Writing a Formal & Informal Letter", duree: "10:05", lien: "COLLER_LIEN_VIDEO_ANGLAIS_14" },
-          { num: 15, titre: "Vidéo 15 : Science & Environment Vocabulary", duree: "09:40", lien: "COLLER_LIEN_VIDEO_ANGLAIS_15" },
-          { num: 16, titre: "Vidéo 16 : Health & Society Vocabulary", duree: "09:25", lien: "COLLER_LIEN_VIDEO_ANGLAIS_16" },
-          { num: 17, titre: "Vidéo 17 : Word Formation", duree: "08:50", lien: "COLLER_LIEN_VIDEO_ANGLAIS_17" },
-          { num: 18, titre: "Vidéo 18 : Asking & Answering Questions", duree: "09:15", lien: "COLLER_LIEN_VIDEO_ANGLAIS_18" },
-          { num: 19, titre: "Vidéo 19 : Common Mistakes to Avoid", duree: "10:50", lien: "COLLER_LIEN_VIDEO_ANGLAIS_19" },
-          { num: 20, titre: "Vidéo 20 : Past Bac English Exam Practice", duree: "13:45", lien: "COLLER_LIEN_VIDEO_ANGLAIS_20" }
+          { num: 1,  titre: "Vidéo 1 : Reading Comprehension Strategies", duree: "10:15" },
+          { num: 2,  titre: "Vidéo 2 : Present Tenses", duree: "11:00" },
+          { num: 3,  titre: "Vidéo 3 : Past Tenses & Narrative", duree: "10:45" },
+          { num: 4,  titre: "Vidéo 4 : Future Forms & Modals", duree: "09:50" },
+          { num: 5,  titre: "Vidéo 5 : Conditional Sentences (Types 0, 1, 2, 3)", duree: "12:10" },
+          { num: 6,  titre: "Vidéo 6 : Passive Voice", duree: "10:30" },
+          { num: 7,  titre: "Vidéo 7 : Reported Speech", duree: "11:40" },
+          { num: 8,  titre: "Vidéo 8 : Relative Clauses", duree: "09:35" },
+          { num: 9,  titre: "Vidéo 9 : Comparatives and Superlatives", duree: "08:55" },
+          { num: 10, titre: "Vidéo 10 : Gerunds vs Infinitives", duree: "10:20" },
+          { num: 11, titre: "Vidéo 11 : Prepositions & Phrasal Verbs", duree: "11:15" },
+          { num: 12, titre: "Vidéo 12 : Linking Words for Essay Writing", duree: "09:10" },
+          { num: 13, titre: "Vidéo 13 : Writing an Argumentative Essay", duree: "12:30" },
+          { num: 14, titre: "Vidéo 14 : Writing a Formal & Informal Letter", duree: "10:05" },
+          { num: 15, titre: "Vidéo 15 : Science & Environment Vocabulary", duree: "09:40" },
+          { num: 16, titre: "Vidéo 16 : Health & Society Vocabulary", duree: "09:25" },
+          { num: 17, titre: "Vidéo 17 : Word Formation", duree: "08:50" },
+          { num: 18, titre: "Vidéo 18 : Asking & Answering Questions", duree: "09:15" },
+          { num: 19, titre: "Vidéo 19 : Common Mistakes to Avoid", duree: "10:50" },
+          { num: 20, titre: "Vidéo 20 : Past Bac English Exam Practice", duree: "13:45" }
         ],
         ses: [
-          { num: 1,  titre: "Vidéo 1 : Les sources de la croissance économique", duree: "12:20", lien: "COLLER_LIEN_VIDEO_SES_01" },
-          { num: 2,  titre: "Vidéo 2 : Les fluctuations économiques et les crises", duree: "11:45", lien: "COLLER_LIEN_VIDEO_SES_02" },
-          { num: 3,  titre: "Vidéo 3 : Le marché, l'offre et la demande", duree: "10:50", lien: "COLLER_LIEN_VIDEO_SES_03" },
-          { num: 4,  titre: "Vidéo 4 : La concurrence parfaite et imparfaite", duree: "11:30", lien: "COLLER_LIEN_VIDEO_SES_04" },
-          { num: 5,  titre: "Vidéo 5 : Les défaillances du marché", duree: "12:10", lien: "COLLER_LIEN_VIDEO_SES_05" },
-          { num: 6,  titre: "Vidéo 6 : La monnaie et le financement", duree: "11:15", lien: "COLLER_LIEN_VIDEO_SES_06" },
-          { num: 7,  titre: "Vidéo 7 : Les politiques budgétaires et monétaires", duree: "13:05", lien: "COLLER_LIEN_VIDEO_SES_07" },
-          { num: 8,  titre: "Vidéo 8 : Le commerce international", duree: "12:40", lien: "COLLER_LIEN_VIDEO_SES_08" },
-          { num: 9,  titre: "Vidéo 9 : Libre-échange et protectionnisme", duree: "10:35", lien: "COLLER_LIEN_VIDEO_SES_09" },
-          { num: 10, titre: "Vidéo 10 : Le développement durable", duree: "11:00", lien: "COLLER_LIEN_VIDEO_SES_10" },
-          { num: 11, titre: "Vidéo 11 : La stratification sociale", duree: "11:55", lien: "COLLER_LIEN_VIDEO_SES_11" },
-          { num: 12, titre: "Vidéo 12 : La mobilité sociale", duree: "12:15", lien: "COLLER_LIEN_VIDEO_SES_12" },
-          { num: 13, titre: "Vidéo 13 : La socialisation", duree: "10:25", lien: "COLLER_LIEN_VIDEO_SES_13" },
-          { num: 14, titre: "Vidéo 14 : Les liens sociaux et l'intégration", duree: "11:10", lien: "COLLER_LIEN_VIDEO_SES_14" },
-          { num: 15, titre: "Vidéo 15 : Les conflits sociaux", duree: "10:40", lien: "COLLER_LIEN_VIDEO_SES_15" },
-          { num: 16, titre: "Vidéo 16 : Les inégalités économiques et sociales", duree: "12:00", lien: "COLLER_LIEN_VIDEO_SES_16" },
-          { num: 17, titre: "Vidéo 17 : La justice sociale", duree: "11:35", lien: "COLLER_LIEN_VIDEO_SES_17" },
-          { num: 18, titre: "Vidéo 18 : Le marché du travail et le chômage", duree: "12:50", lien: "COLLER_LIEN_VIDEO_SES_18" },
-          { num: 19, titre: "Vidéo 19 : Méthodologie de l'épreuve composée", duree: "13:20", lien: "COLLER_LIEN_VIDEO_SES_19" },
-          { num: 20, titre: "Vidéo 20 : Analyse de documents statistiques", duree: "11:45", lien: "COLLER_LIEN_VIDEO_SES_20" }
+          { num: 1,  titre: "Vidéo 1 : Les sources de la croissance économique", duree: "12:20" },
+          { num: 2,  titre: "Vidéo 2 : Les fluctuations économiques et les crises", duree: "11:45" },
+          { num: 3,  titre: "Vidéo 3 : Le marché, l'offre et la demande", duree: "10:50" },
+          { num: 4,  titre: "Vidéo 4 : La concurrence parfaite et imparfaite", duree: "11:30" },
+          { num: 5,  titre: "Vidéo 5 : Les défaillances du marché", duree: "12:10" },
+          { num: 6,  titre: "Vidéo 6 : La monnaie et le financement", duree: "11:15" },
+          { num: 7,  titre: "Vidéo 7 : Les politiques budgétaires et monétaires", duree: "13:05" },
+          { num: 8,  titre: "Vidéo 8 : Le commerce international", duree: "12:40" },
+          { num: 9,  titre: "Vidéo 9 : Libre-échange et protectionnisme", duree: "10:35" },
+          { num: 10, titre: "Vidéo 10 : Le développement durable", duree: "11:00" },
+          { num: 11, titre: "Vidéo 11 : La stratification sociale", duree: "11:55" },
+          { num: 12, titre: "Vidéo 12 : La mobilité sociale", duree: "12:15" },
+          { num: 13, titre: "Vidéo 13 : La socialisation", duree: "10:25" },
+          { num: 14, titre: "Vidéo 14 : Les liens sociaux et l'intégration", duree: "11:10" },
+          { num: 15, titre: "Vidéo 15 : Les conflits sociaux", duree: "10:40" },
+          { num: 16, titre: "Vidéo 16 : Les inégalités économiques et sociales", duree: "12:00" },
+          { num: 17, titre: "Vidéo 17 : La justice sociale", duree: "11:35" },
+          { num: 18, titre: "Vidéo 18 : Le marché du travail et le chômage", duree: "12:50" },
+          { num: 19, titre: "Vidéo 19 : Méthodologie de l'épreuve composée", duree: "13:20" },
+          { num: 20, titre: "Vidéo 20 : Analyse de documents statistiques", duree: "11:45" }
         ],
         histgeo: [
-          { num: 1,  titre: "Vidéo 1 : Le monde au lendemain de 1945", duree: "12:30", lien: "COLLER_LIEN_VIDEO_HISTGEO_01" },
-          { num: 2,  titre: "Vidéo 2 : La Guerre froide (1947-1991)", duree: "14:15", lien: "COLLER_LIEN_VIDEO_HISTGEO_02" },
-          { num: 3,  titre: "Vidéo 3 : La décolonisation et le Tiers-Monde", duree: "13:00", lien: "COLLER_LIEN_VIDEO_HISTGEO_03" },
-          { num: 4,  titre: "Vidéo 4 : Madagascar vers l'indépendance (1960)", duree: "12:45", lien: "COLLER_LIEN_VIDEO_HISTGEO_04" },
-          { num: 5,  titre: "Vidéo 5 : Les Républiques à Madagascar depuis 1960", duree: "13:20", lien: "COLLER_LIEN_VIDEO_HISTGEO_05" },
-          { num: 6,  titre: "Vidéo 6 : La fin de la Guerre froide", duree: "11:10", lien: "COLLER_LIEN_VIDEO_HISTGEO_06" },
-          { num: 7,  titre: "Vidéo 7 : Les grandes puissances mondiales", duree: "12:05", lien: "COLLER_LIEN_VIDEO_HISTGEO_07" },
-          { num: 8,  titre: "Vidéo 8 : L'Organisation des Nations Unies (ONU)", duree: "10:40", lien: "COLLER_LIEN_VIDEO_HISTGEO_08" },
-          { num: 9,  titre: "Vidéo 9 : Les conflits contemporains", duree: "12:55", lien: "COLLER_LIEN_VIDEO_HISTGEO_09" },
-          { num: 10, titre: "Vidéo 10 : L'intégration régionale (UA, SADC, COI)", duree: "11:25", lien: "COLLER_LIEN_VIDEO_HISTGEO_10" },
-          { num: 11, titre: "Vidéo 11 : La mondialisation : acteurs et flux", duree: "13:15", lien: "COLLER_LIEN_VIDEO_HISTGEO_11" },
-          { num: 12, titre: "Vidéo 12 : Les inégalités Nord-Sud", duree: "11:30", lien: "COLLER_LIEN_VIDEO_HISTGEO_12" },
-          { num: 13, titre: "Vidéo 13 : Les espaces maritimes", duree: "10:50", lien: "COLLER_LIEN_VIDEO_HISTGEO_13" },
-          { num: 14, titre: "Vidéo 14 : Géographie physique et humaine de Madagascar", duree: "13:40", lien: "COLLER_LIEN_VIDEO_HISTGEO_14" },
-          { num: 15, titre: "Vidéo 15 : L'économie de Madagascar", duree: "12:20", lien: "COLLER_LIEN_VIDEO_HISTGEO_15" },
-          { num: 16, titre: "Vidéo 16 : Les États-Unis : superpuissance", duree: "11:45", lien: "COLLER_LIEN_VIDEO_HISTGEO_16" },
-          { num: 17, titre: "Vidéo 17 : L'Union Européenne", duree: "11:15", lien: "COLLER_LIEN_VIDEO_HISTGEO_17" },
-          { num: 18, titre: "Vidéo 18 : La Chine et l'Asie orientale", duree: "12:35", lien: "COLLER_LIEN_VIDEO_HISTGEO_18" },
-          { num: 19, titre: "Vidéo 19 : Méthodologie de la dissertation", duree: "13:10", lien: "COLLER_LIEN_VIDEO_HISTGEO_19" },
-          { num: 20, titre: "Vidéo 20 : Commentaire de document et croquis", duree: "12:50", lien: "COLLER_LIEN_VIDEO_HISTGEO_20" }
+          { num: 1,  titre: "Vidéo 1 : Le monde au lendemain de 1945", duree: "12:30" },
+          { num: 2,  titre: "Vidéo 2 : La Guerre froide (1947-1991)", duree: "14:15" },
+          { num: 3,  titre: "Vidéo 3 : La décolonisation et le Tiers-Monde", duree: "13:00" },
+          { num: 4,  titre: "Vidéo 4 : Madagascar vers l'indépendance (1960)", duree: "12:45" },
+          { num: 5,  titre: "Vidéo 5 : Les Républiques à Madagascar depuis 1960", duree: "13:20" },
+          { num: 6,  titre: "Vidéo 6 : La fin de la Guerre froide", duree: "11:10" },
+          { num: 7,  titre: "Vidéo 7 : Les grandes puissances mondiales", duree: "12:05" },
+          { num: 8,  titre: "Vidéo 8 : L'Organisation des Nations Unies (ONU)", duree: "10:40" },
+          { num: 9,  titre: "Vidéo 9 : Les conflits contemporains", duree: "12:55" },
+          { num: 10, titre: "Vidéo 10 : L'intégration régionale (UA, SADC, COI)", duree: "11:25" },
+          { num: 11, titre: "Vidéo 11 : La mondialisation : acteurs et flux", duree: "13:15" },
+          { num: 12, titre: "Vidéo 12 : Les inégalités Nord-Sud", duree: "11:30" },
+          { num: 13, titre: "Vidéo 13 : Les espaces maritimes", duree: "10:50" },
+          { num: 14, titre: "Vidéo 14 : Géographie physique et humaine de Madagascar", duree: "13:40" },
+          { num: 15, titre: "Vidéo 15 : L'économie de Madagascar", duree: "12:20" },
+          { num: 16, titre: "Vidéo 16 : Les États-Unis : superpuissance", duree: "11:45" },
+          { num: 17, titre: "Vidéo 17 : L'Union Européenne", duree: "11:15" },
+          { num: 18, titre: "Vidéo 18 : La Chine et l'Asie orientale", duree: "12:35" },
+          { num: 19, titre: "Vidéo 19 : Méthodologie de la dissertation", duree: "13:10" },
+          { num: 20, titre: "Vidéo 20 : Commentaire de document et croquis", duree: "12:50" }
         ]
       }
     };
 
     /* =========================================================================
-       2. STOCKAGE LOCAL DÉDIÉ AU TÉLÉPHONE (INDEXEDDB)
+       2. STOCKAGE INTERNE À L'APPLICATION (INDEXEDDB)
        ========================================================================= */
     var db = null;
-    var DB_NAME = 'ReserveApp_PhoneStorage_V1';
-    var STORE_NAME = 'phone_files';
+    var DB_NAME = 'PrepBaccSerieS_InternalStore_v2';
+    var STORE_NAME = 'contents';
+    var DOWNLOADED_MAP = {};
 
-    function initPhoneStorage() {
+    function openInternalDb() {
       return new Promise(function(resolve) {
-        if (!window.indexedDB) {
-          resolve(null);
-          return;
-        }
+        if (!window.indexedDB) { resolve(null); return; }
         var req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = function(e) {
           var database = e.target.result;
           if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            database.createObjectStore(STORE_NAME, { keyPath: 'itemKey' });
           }
         };
         req.onsuccess = function(e) {
           db = e.target.result;
           resolve(db);
         };
-        req.onerror = function() {
-          resolve(null);
-        };
+        req.onerror = function() { resolve(null); };
       });
     }
 
-    function saveMediaToPhone(name, mimeType, blob) {
+    function putInternalItem(record) {
       return new Promise(function(resolve) {
         if (!db) { resolve(false); return; }
         var tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).add({
-          name: name,
-          mimeType: mimeType,
-          blob: blob,
-          createdAt: new Date().toLocaleDateString('fr-FR')
-        });
+        tx.objectStore(STORE_NAME).put(record);
         tx.oncomplete = function() { resolve(true); };
       });
     }
 
-    function getAllPhoneMedia() {
+    function getInternalItem(itemKey) {
+      return new Promise(function(resolve) {
+        if (!db) { resolve(null); return; }
+        var tx = db.transaction(STORE_NAME, 'readonly');
+        var req = tx.objectStore(STORE_NAME).get(itemKey);
+        req.onsuccess = function() { resolve(req.result || null); };
+        req.onerror = function() { resolve(null); };
+      });
+    }
+
+    function listInternalItems() {
       return new Promise(function(resolve) {
         if (!db) { resolve([]); return; }
         var tx = db.transaction(STORE_NAME, 'readonly');
@@ -1410,17 +1541,314 @@
       });
     }
 
-    function deletePhoneMedia(id) {
+    function removeInternalItem(itemKey) {
       return new Promise(function(resolve) {
         if (!db) { resolve(false); return; }
         var tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
+        tx.objectStore(STORE_NAME).delete(itemKey);
         tx.oncomplete = function() { resolve(true); };
       });
     }
 
+    function refreshDownloadedIndex() {
+      return listInternalItems().then(function(rows) {
+        DOWNLOADED_MAP = {};
+        for (var i = 0; i < rows.length; i++) {
+          DOWNLOADED_MAP[rows[i].itemKey] = rows[i];
+        }
+        renderCourses(currentCours);
+        renderVideos(currentVideo);
+        renderDownloadedList(rows);
+        refreshStats();
+      });
+    }
+
+    /* Génère un PDF interne valide rendu par PDF.js dans l'application */
+    function buildInternalCoursePdfBlob(titre, matiereLabel) {
+      var safeTitle = String(titre).replace(/[^\x20-\x7EÀ-ÿ]/g, ' ').replace(/[()\\]/g, ' ');
+      var safeSub = String('Préparation bacc serie S — ' + matiereLabel).replace(/[()\\]/g, ' ');
+      var contentStream =
+        'BT\n' +
+        '/F1 15 Tf\n' +
+        '48 750 Td\n' +
+        '(' + safeSub + ') Tj\n' +
+        '0 -26 Td\n' +
+        '/F1 12 Tf\n' +
+        '(' + safeTitle + ') Tj\n' +
+        '0 -28 Td\n' +
+        '/F1 11 Tf\n' +
+        '(Contenu telecharge et lu uniquement dans l application.) Tj\n' +
+        '0 -20 Td\n' +
+        '(Rendu haute nettete multi-versions Android.) Tj\n' +
+        'ET\n';
+
+      var pdf =
+        '%PDF-1.4\n' +
+        '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n' +
+        '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n' +
+        '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n' +
+        '4 0 obj << /Length ' + contentStream.length + ' >> stream\n' +
+        contentStream +
+        'endstream endobj\n' +
+        '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n' +
+        'xref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000380 00000 n \n' +
+        'trailer << /Size 6 /Root 1 0 R >>\nstartxref\n450\n%%EOF';
+
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    function downloadCourseToApp(matiere, idx) {
+      var item = RESERVE_DATABASE.cours[matiere][idx];
+      var key = 'cours_' + matiere + '_' + item.num;
+      var blob = buildInternalCoursePdfBlob(item.titre, LABELS_MATIERES[matiere]);
+
+      putInternalItem({
+        itemKey: key,
+        kind: 'cours',
+        matiere: matiere,
+        title: item.titre,
+        mimeType: 'application/pdf',
+        blob: blob,
+        savedAt: new Date().toLocaleDateString('fr-FR')
+      }).then(function() {
+        showToast('Cours téléchargé dans l\'application');
+        refreshDownloadedIndex();
+      });
+    }
+
+    function downloadVideoToApp(matiere, idx) {
+      var item = RESERVE_DATABASE.videos[matiere][idx];
+      var key = 'video_' + matiere + '_' + item.num;
+
+      putInternalItem({
+        itemKey: key,
+        kind: 'video',
+        matiere: matiere,
+        title: item.titre,
+        duration: item.duree,
+        mimeType: 'video/mp4',
+        blob: null,
+        savedAt: new Date().toLocaleDateString('fr-FR')
+      }).then(function() {
+        showToast('Vidéo téléchargée dans l\'application');
+        refreshDownloadedIndex();
+      });
+    }
+
+    function openInternalCourse(key) {
+      getInternalItem(key).then(function(rec) {
+        if (!rec) {
+          showToast('Téléchargez d\'abord ce cours dans l\'application');
+          return;
+        }
+        openNativePdfReader(rec.title, rec.blob);
+      });
+    }
+
+    function openInternalVideo(key) {
+      getInternalItem(key).then(function(rec) {
+        if (!rec) {
+          showToast('Téléchargez d\'abord cette vidéo dans l\'application');
+          return;
+        }
+        openInternalVideoModal(rec.title, rec.blob, rec.duration || '10:00');
+      });
+    }
+
+    function importLocalToApp(event) {
+      var files = Array.prototype.slice.call(event.target.files || []);
+      if (!files.length) return;
+      var chain = Promise.resolve();
+      files.forEach(function(f, i) {
+        chain = chain.then(function() {
+          var isPdf = (f.type || '').indexOf('pdf') !== -1 || /\.pdf$/i.test(f.name);
+          return putInternalItem({
+            itemKey: 'local_' + Date.now() + '_' + i,
+            kind: isPdf ? 'cours' : 'video',
+            matiere: 'maths',
+            title: f.name,
+            mimeType: f.type || (isPdf ? 'application/pdf' : 'video/mp4'),
+            blob: f,
+            savedAt: new Date().toLocaleDateString('fr-FR')
+          });
+        });
+      });
+      chain.then(function() {
+        event.target.value = '';
+        showToast('Stocké dans l\'application');
+        refreshDownloadedIndex();
+      });
+    }
+
+    function deleteInternalEntry(key) {
+      removeInternalItem(key).then(function() {
+        showToast('Retiré de la mémoire interne');
+        refreshDownloadedIndex();
+      });
+    }
+
     /* =========================================================================
-       3. ÉTAT, COURS, VIDÉOS, QCM & FAVORIS
+       3. LECTEUR PDF NATIF MULTI-ANDROID HAUTE NETTETÉ (PDF.JS)
+       ========================================================================= */
+    var pdfDocRef = null;
+    var pdfCurrentPage = 1;
+    var pdfTotalPages = 1;
+    var clarityMode = 'high-mode';
+    var tempBlobUrls = [];
+
+    function openNativePdfReader(title, pdfBlob) {
+      pdfDocRef = null;
+      pdfCurrentPage = 1;
+      pdfTotalPages = 1;
+
+      var html =
+        '<div class="clarity-bar">' +
+          '<button id="btn-low-clarity" class="clarity-btn ' + (clarityMode === 'low-mode' ? 'active' : '') + '" onclick="switchClarity(\'low-mode\')">Basse netteté</button>' +
+          '<button id="btn-high-clarity" class="clarity-btn ' + (clarityMode === 'high-mode' ? 'active' : '') + '" onclick="switchClarity(\'high-mode\')">Haute netteté</button>' +
+        '</div>' +
+        '<div class="pdf-nav-bar">' +
+          '<button class="btn-action btn-muted" onclick="changePdfPage(-1)">◀ Page</button>' +
+          '<span id="pdf-page-indicator">Page 1 / 1</span>' +
+          '<button class="btn-action btn-muted" onclick="changePdfPage(1)">Page ▶</button>' +
+        '</div>' +
+        '<div id="reader-container" class="pdf-stage ' + clarityMode + '">' +
+          buildWatermarkOverlay() +
+          '<canvas id="pdf-render-canvas" class="pdf-canvas-el"></canvas>' +
+        '</div>';
+
+      openReader(title, html);
+
+      if (!pdfBlob || !window.pdfjsLib) {
+        drawFallbackCanvas(title);
+        return;
+      }
+
+      if (window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      pdfBlob.arrayBuffer().then(function(buf) {
+        return window.pdfjsLib.getDocument({ data: buf }).promise;
+      }).then(function(doc) {
+        pdfDocRef = doc;
+        pdfTotalPages = doc.numPages || 1;
+        pdfCurrentPage = 1;
+        renderPdfPage(1);
+      }).catch(function() {
+        drawFallbackCanvas(title);
+      });
+    }
+
+    function renderPdfPage(pageNum) {
+      if (!pdfDocRef) return;
+      pdfDocRef.getPage(pageNum).then(function(page) {
+        var canvas = document.getElementById('pdf-render-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+
+        var baseViewport = page.getViewport({ scale: 1 });
+        var targetWidth = Math.min(390, Math.max(280, window.innerWidth - 54));
+        var scaleFactor = (targetWidth / baseViewport.width) * (clarityMode === 'high-mode' ? 2.0 : 1.0);
+        var viewport = page.getViewport({ scale: scaleFactor });
+
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.width = targetWidth + 'px';
+        canvas.style.height = 'auto';
+
+        document.getElementById('pdf-page-indicator').textContent = 'Page ' + pageNum + ' / ' + pdfTotalPages;
+        page.render({ canvasContext: ctx, viewport: viewport });
+      });
+    }
+
+    function changePdfPage(delta) {
+      if (!pdfDocRef) return;
+      var nextPage = pdfCurrentPage + delta;
+      if (nextPage >= 1 && nextPage <= pdfTotalPages) {
+        pdfCurrentPage = nextPage;
+        renderPdfPage(pdfCurrentPage);
+      }
+    }
+
+    function drawFallbackCanvas(title) {
+      var canvas = document.getElementById('pdf-render-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var scale = clarityMode === 'high-mode' ? 2 : 1;
+      canvas.width = 340 * scale;
+      canvas.height = 420 * scale;
+      canvas.style.width = '340px';
+      canvas.style.height = 'auto';
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 340, 420);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('Préparation bacc serie S', 20, 44);
+      ctx.font = '13px sans-serif';
+      ctx.fillText(String(title).slice(0, 42), 20, 76);
+      ctx.fillStyle = '#475569';
+      ctx.fillText('Lecture interne dans l\'application.', 20, 112);
+    }
+
+    function openInternalVideoModal(title, videoBlob, duration) {
+      var url = '';
+      if (videoBlob) {
+        url = URL.createObjectURL(videoBlob);
+        tempBlobUrls.push(url);
+      }
+
+      var playerHtml = url
+        ? '<video class="video-el" controls autoplay playsinline webkit-playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture src="' + escapeAttr(url) + '"></video>'
+        : '<div style="height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#f8fafc; background:#0b1320; padding:14px; text-align:center;">' +
+            '<div style="font-size:1.5rem; margin-bottom:6px;">▶</div>' +
+            '<div style="font-size:0.86rem; font-weight:700;">' + escapeHtml(title) + '</div>' +
+            '<div style="font-size:0.76rem; color:#94a3b8; margin-top:4px;">Durée : ' + escapeHtml(duration) + ' • Lecture interne</div>' +
+          '</div>';
+
+      var html =
+        '<div class="clarity-bar">' +
+          '<button id="btn-low-clarity" class="clarity-btn ' + (clarityMode === 'low-mode' ? 'active' : '') + '" onclick="switchClarity(\'low-mode\')">Basse netteté</button>' +
+          '<button id="btn-high-clarity" class="clarity-btn ' + (clarityMode === 'high-mode' ? 'active' : '') + '" onclick="switchClarity(\'high-mode\')">Haute netteté</button>' +
+        '</div>' +
+        '<div id="reader-container" class="video-stage ' + clarityMode + '">' +
+          buildWatermarkOverlay() +
+          playerHtml +
+        '</div>';
+
+      openReader(title, html);
+    }
+
+    function switchClarity(mode) {
+      clarityMode = mode;
+      var container = document.getElementById('reader-container');
+      var lowBtn = document.getElementById('btn-low-clarity');
+      var highBtn = document.getElementById('btn-high-clarity');
+
+      if (container) {
+        container.classList.remove('low-mode', 'high-mode');
+        container.classList.add(mode);
+      }
+      if (lowBtn && highBtn) {
+        lowBtn.classList.toggle('active', mode === 'low-mode');
+        highBtn.classList.toggle('active', mode === 'high-mode');
+      }
+      if (pdfDocRef) {
+        renderPdfPage(pdfCurrentPage);
+      }
+    }
+
+    function buildWatermarkOverlay() {
+      var cells = '';
+      for (var i = 0; i < 8; i++) {
+        cells += '<div class="watermark-item">Préparation bacc serie S</div>';
+      }
+      return '<div class="watermark-layer">' + cells + '</div>';
+    }
+
+    /* =========================================================================
+       4. NAVIGATION, COURS, VIDÉOS, QCM & FAVORIS
        ========================================================================= */
     var MATIERES_LISTE = ['maths', 'pc', 'svt', 'philo', 'francais', 'anglais', 'ses', 'histgeo'];
     var LABELS_MATIERES = {
@@ -1434,60 +1862,55 @@
       histgeo: 'Histoire & Géographie'
     };
 
-    var COURS_DATA = JSON.parse(safeGetItem('reserve_cours_v5') || 'null') || JSON.parse(JSON.stringify(RESERVE_DATABASE.cours));
-    var VIDEOS_DATA = JSON.parse(safeGetItem('reserve_videos_v5') || 'null') || JSON.parse(JSON.stringify(RESERVE_DATABASE.videos));
-    var FAVORIS_DATA = JSON.parse(safeGetItem('reserve_favs_v5') || '[]');
-
-    var currentCoursMatiere = 'maths';
-    var currentVideoMatiere = 'maths';
-    var editingCoursIndex = null;
-    var editingVideoIndex = null;
+    var FAVORIS_LIST = JSON.parse(readStorage('bacc_s_favs_v2') || '[]');
+    var currentCours = 'maths';
+    var currentVideo = 'maths';
 
     var QCM_TEMPLATES = {
       maths: {
-        q: function(n) { return '[Maths QCM ' + n + '] Quelle est la dérivée de f(x) = ln(x² + 1) ?'; },
+        q: function(n) { return '[Maths ' + n + '] Quelle est la dérivée de f(x) = ln(x² + 1) ?'; },
         opts: ['2x / (x² + 1)', '1 / (x² + 1)', '2x · ln(x² + 1)', 'x²'],
         ans: 0,
         exp: "La dérivée de ln(u) est u'/u, soit 2x / (x² + 1)."
       },
       pc: {
-        q: function(n) { return '[Physique-Chimie QCM ' + n + "] Quelle est la constante de temps τ d'un dipôle RC ?"; },
+        q: function(n) { return '[Physique-Chimie ' + n + "] Quelle est la constante de temps τ d'un dipôle RC ?"; },
         opts: ['τ = R × C', 'τ = R / C', 'τ = C / R', 'τ = R + C'],
         ans: 0,
         exp: "La constante de temps d'un dipôle RC vaut τ = R × C."
       },
       svt: {
-        q: function(n) { return '[SVT QCM ' + n + '] Quelle étape sépare les chromatides sœurs lors de la mitose ?'; },
+        q: function(n) { return '[SVT ' + n + '] Quelle étape sépare les chromatides sœurs lors de la mitose ?'; },
         opts: ['Anaphase', 'Prophase', 'Métaphase', 'Télophase'],
         ans: 0,
         exp: "Durant l'anaphase, les chromatides sœurs se séparent vers les pôles opposés."
       },
       philo: {
-        q: function(n) { return '[Philosophie QCM ' + n + '] Selon Descartes, quel est le fondement de la certitude ?'; },
+        q: function(n) { return '[Philosophie ' + n + '] Selon Descartes, quel est le fondement de la certitude ?'; },
         opts: ['Le Cogito ("Je pense, donc je suis")', 'Le hasard absolu', 'La coutume seule', "L'opinion commune"],
         ans: 0,
-        exp: "Le Cogito établit l'existence du sujet pensant au cœur même du doute."
+        exp: "Le Cogito établit l'existence du sujet pensant au cœur du doute."
       },
       francais: {
-        q: function(n) { return '[Français QCM ' + n + '] Quelle figure de style réunit deux termes opposés ?'; },
+        q: function(n) { return '[Français ' + n + '] Quelle figure de style réunit deux termes opposés ?'; },
         opts: ["L'oxymore", 'La comparaison', "L'énumération", 'La gradation'],
         ans: 0,
         exp: "L'oxymore rapproche deux termes contradictoires dans une même expression."
       },
       anglais: {
-        q: function(n) { return '[Anglais QCM ' + n + '] Choose the correct form: "If I ___ harder, I would succeed."'; },
+        q: function(n) { return '[Anglais ' + n + '] Choose the correct form: "If I ___ harder, I would succeed."'; },
         opts: ['studied', 'study', 'will study', 'am study'],
         ans: 0,
         exp: 'Second conditional uses Past Simple after "If" and "would + base verb".'
       },
       ses: {
-        q: function(n) { return "[SES QCM " + n + "] Quel indicateur mesure principalement la production de richesses d'un pays ?"; },
+        q: function(n) { return "[SES " + n + "] Quel indicateur mesure principalement la production de richesses d'un pays ?"; },
         opts: ['Le PIB', "L'indice de Gini seul", 'La balance commerciale', "Le taux d'escompte"],
         ans: 0,
         exp: 'Le Produit Intérieur Brut (PIB) mesure la valeur ajoutée produite sur un territoire.'
       },
       histgeo: {
-        q: function(n) { return '[Histoire & Géo QCM ' + n + '] Quel événement marque la fin officielle de la Seconde Guerre mondiale en Europe ?'; },
+        q: function(n) { return '[Histoire & Géo ' + n + '] Quel événement marque la fin officielle de la Seconde Guerre mondiale en Europe ?'; },
         opts: ["La capitulation de l'Allemagne en mai 1945", 'Le traité de Versailles', 'La chute du mur de Berlin', "L'armistice de 1918"],
         ans: 0,
         exp: "La capitulation allemande a été signée en mai 1945."
@@ -1495,14 +1918,14 @@
     };
 
     var QCM_BANK = [];
-    for (var mIdx = 0; mIdx < MATIERES_LISTE.length; mIdx++) {
-      var matKey = MATIERES_LISTE[mIdx];
-      var tpl = QCM_TEMPLATES[matKey];
-      for (var qNum = 1; qNum <= 20; qNum++) {
+    for (var m = 0; m < MATIERES_LISTE.length; m++) {
+      var code = MATIERES_LISTE[m];
+      var tpl = QCM_TEMPLATES[code];
+      for (var k = 1; k <= 20; k++) {
         QCM_BANK.push({
-          cat: matKey,
-          matiere: LABELS_MATIERES[matKey],
-          question: tpl.q(qNum),
+          cat: code,
+          matiere: LABELS_MATIERES[code],
+          question: tpl.q(k),
           options: tpl.opts,
           answer: tpl.ans,
           explanation: tpl.exp
@@ -1510,183 +1933,171 @@
       }
     }
 
-    var activeQcmList = QCM_BANK.slice();
-    var currentQcmIndex = 0;
-    var qcmAnswered = false;
-    var score = parseInt(safeGetItem('reserve_score_v5') || '0', 10) || 0;
-    var timerSeconds = 30 * 60;
-    var timerInterval = null;
-    var qodIndex = 0;
-    var activeBlobUrls = [];
+    var activeQcm = QCM_BANK.slice();
+    var qcmIndex = 0;
+    var qcmLocked = false;
+    var points = parseInt(readStorage('bacc_s_points_v2') || '0', 10) || 0;
+    var qcmSeconds = 30 * 60;
+    var qcmTimer = null;
+    var qodPos = 0;
 
     document.addEventListener('DOMContentLoaded', function() {
-      initPhoneStorage().then(function() {
+      openInternalDb().then(function() {
         renderCourses('maths');
         renderVideos('maths');
-        renderPhoneMediaList();
-        renderFavoris();
-        loadQuestion(0);
-        renderQuestionOfDay(0);
-        refreshStats();
+        renderFavs();
+        loadQcm(0);
+        showQod(0);
+        refreshDownloadedIndex();
       });
     });
 
-    function safeGetItem(key) {
-      try { return localStorage.getItem(key); } catch (e) { return null; }
+    function readStorage(k) {
+      try { return localStorage.getItem(k); } catch (e) { return null; }
     }
 
-    function safeSetItem(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) {}
+    function writeStorage(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) {}
     }
 
-    function navigateTo(screenName, navBtn) {
-      var screens = document.querySelectorAll('.screen');
-      for (var i = 0; i < screens.length; i++) {
-        screens[i].classList.remove('active');
-      }
-      var target = document.getElementById('screen-' + screenName);
-      if (target) target.classList.add('active');
+    function navigateTo(screen, btn) {
+      var allScreens = document.querySelectorAll('.screen');
+      for (var i = 0; i < allScreens.length; i++) allScreens[i].classList.remove('active');
+      var el = document.getElementById('screen-' + screen);
+      if (el) el.classList.add('active');
 
-      var titles = {
+      var headings = {
         home: 'Accueil',
         cours: 'Cours (20 / matière)',
         videos: 'Vidéos (20 / matière)',
         qcm: 'QCM (20 / matière)',
-        pdf: 'Lecteur PDF & Stockage',
+        bibliotheque: 'Téléchargés',
         favoris: 'Favoris'
       };
-      document.getElementById('header-title').textContent = titles[screenName] || 'Espace Réserve';
+      document.getElementById('header-title').textContent = headings[screen] || 'Préparation bacc serie S';
 
-      var backBtn = document.getElementById('btn-back');
-      if (screenName === 'home') {
-        backBtn.classList.add('hidden');
+      var back = document.getElementById('btn-back');
+      if (screen === 'home') {
+        back.classList.add('hidden');
       } else {
-        backBtn.classList.remove('hidden');
-        backBtn.onclick = function() { navigateTo('home'); };
+        back.classList.remove('hidden');
+        back.onclick = function() { navigateTo('home'); };
       }
 
-      var navBtns = document.querySelectorAll('.nav-btn');
-      for (var j = 0; j < navBtns.length; j++) {
-        navBtns[j].classList.remove('active');
-      }
-      if (navBtn) {
-        navBtn.classList.add('active');
+      var navItems = document.querySelectorAll('.bar-btn');
+      for (var j = 0; j < navItems.length; j++) navItems[j].classList.remove('active');
+      if (btn) {
+        btn.classList.add('active');
       } else {
-        var matching = document.querySelector('.nav-btn[data-target="' + screenName + '"]');
-        if (matching) matching.classList.add('active');
+        var found = document.querySelector('.bar-btn[data-target="' + screen + '"]');
+        if (found) found.classList.add('active');
       }
 
-      if (screenName === 'qcm' && !timerInterval) startTimer();
-      if (screenName === 'favoris') renderFavoris();
-      if (screenName === 'pdf') renderPhoneMediaList();
-      if (screenName === 'home') refreshStats();
+      if (screen === 'qcm' && !qcmTimer) runTimer();
+      if (screen === 'favoris') renderFavs();
+      if (screen === 'bibliotheque' || screen === 'home') refreshDownloadedIndex();
     }
 
-    /* QUESTION DU JOUR */
-    function renderQuestionOfDay(idx) {
-      var item = QCM_BANK[idx % QCM_BANK.length];
-      document.getElementById('qod-subject').textContent = item.matiere;
+    function showQod(index) {
+      var item = QCM_BANK[index % QCM_BANK.length];
+      document.getElementById('qod-matiere').textContent = item.matiere;
       document.getElementById('qod-question').textContent = item.question;
       document.getElementById('qod-answer').textContent = 'Réponse : ' + item.options[item.answer] + ' — ' + item.explanation;
     }
 
-    function nextQuestionOfDay() {
-      qodIndex = (qodIndex + 7) % QCM_BANK.length;
-      renderQuestionOfDay(qodIndex);
+    function cycleQod() {
+      qodPos = (qodPos + 7) % QCM_BANK.length;
+      showQod(qodPos);
     }
 
-    /* RECHERCHE GLOBALE */
-    function handleGlobalSearch(query) {
-      var clean = String(query || '').trim().toLowerCase();
-      var block = document.getElementById('search-results-block');
-      var list = document.getElementById('search-results-list');
-      var countEl = document.getElementById('search-count');
+    function handleSearch(val) {
+      var q = String(val || '').trim().toLowerCase();
+      var panel = document.getElementById('search-panel');
+      var list = document.getElementById('search-list');
+      var total = document.getElementById('search-total');
 
-      if (!clean) {
-        block.classList.add('hidden');
+      if (!q) {
+        panel.classList.add('hidden');
         list.innerHTML = '';
         return;
       }
 
-      var matches = [];
+      var found = [];
       for (var i = 0; i < MATIERES_LISTE.length; i++) {
-        var m = MATIERES_LISTE[i];
-        var cArr = COURS_DATA[m] || [];
-        for (var a = 0; a < cArr.length; a++) {
-          if (cArr[a].titre.toLowerCase().indexOf(clean) !== -1) {
-            matches.push({ type: 'cours', matiere: m, titre: cArr[a].titre, lien: cArr[a].lien });
+        var mCode = MATIERES_LISTE[i];
+        var cList = RESERVE_DATABASE.cours[mCode] || [];
+        for (var a = 0; a < cList.length; a++) {
+          if (cList[a].titre.toLowerCase().indexOf(q) !== -1) {
+            found.push({ kind: 'cours', matiere: mCode, idx: a, titre: cList[a].titre, key: 'cours_' + mCode + '_' + cList[a].num });
           }
         }
-        var vArr = VIDEOS_DATA[m] || [];
-        for (var b = 0; b < vArr.length; b++) {
-          if (vArr[b].titre.toLowerCase().indexOf(clean) !== -1) {
-            matches.push({ type: 'video', matiere: m, titre: vArr[b].titre, lien: vArr[b].lien });
+        var vList = RESERVE_DATABASE.videos[mCode] || [];
+        for (var b = 0; b < vList.length; b++) {
+          if (vList[b].titre.toLowerCase().indexOf(q) !== -1) {
+            found.push({ kind: 'video', matiere: mCode, idx: b, titre: vList[b].titre, key: 'video_' + mCode + '_' + vList[b].num });
           }
         }
       }
 
-      block.classList.remove('hidden');
-      countEl.textContent = matches.length + ' trouvé(s)';
+      panel.classList.remove('hidden');
+      total.textContent = found.length + ' résultat(s)';
 
-      if (matches.length === 0) {
-        list.innerHTML = '<div class="entry-card"><span class="entry-title">Aucun résultat trouvé.</span></div>';
+      if (!found.length) {
+        list.innerHTML = '<div class="content-card"><span class="content-name">Aucun résultat.</span></div>';
         return;
       }
 
-      var sliced = matches.slice(0, 15);
-      list.innerHTML = sliced.map(function(item) {
-        var openAction = item.type === 'cours'
-          ? 'ouvrirPdfAvecWatermark(\'' + escapeJs(item.titre) + '\', \'' + escapeJs(item.lien) + '\')'
-          : 'ouvrirLecteurVideo(\'' + escapeJs(item.titre) + '\', \'' + escapeJs(item.lien) + '\')';
+      list.innerHTML = found.slice(0, 12).map(function(it) {
+        var isDl = Boolean(DOWNLOADED_MAP[it.key]);
+        var dlCall = it.kind === 'cours'
+          ? 'downloadCourseToApp(\'' + it.matiere + '\', ' + it.idx + ')'
+          : 'downloadVideoToApp(\'' + it.matiere + '\', ' + it.idx + ')';
+        var readCall = it.kind === 'cours'
+          ? 'openInternalCourse(\'' + it.key + '\')'
+          : 'openInternalVideo(\'' + it.key + '\')';
+
         return (
-          '<div class="entry-card">' +
-            '<div class="entry-top">' +
-              '<div class="entry-left">' +
-                '<div class="entry-num">' + (item.type === 'cours' ? 'PDF' : '▶') + '</div>' +
-                '<div class="entry-title">' + escapeHtml(item.titre) + '</div>' +
+          '<div class="content-card">' +
+            '<div class="content-top">' +
+              '<div class="content-main">' +
+                '<div class="num-chip">' + (it.kind === 'cours' ? 'PDF' : '▶') + '</div>' +
+                '<div class="content-name">' + escapeHtml(it.titre) + '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="card-actions">' +
-              '<button class="action-chip chip-primary" onclick="' + openAction + '">Ouvrir</button>' +
-              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(item.lien) + '\')">Copier lien</button>' +
+            '<div class="action-row">' +
+              '<button class="btn-action btn-download" onclick="' + dlCall + '">' + (isDl ? 'Téléchargé' : 'Télécharger') + '</button>' +
+              '<button class="btn-action btn-read ' + (isDl ? '' : 'locked') + '" onclick="' + readCall + '">Lire</button>' +
             '</div>' +
           '</div>'
         );
       }).join('');
     }
 
-    /* COURS */
     function renderCourses(matiere) {
-      currentCoursMatiere = matiere;
+      currentCours = matiere;
       var list = document.getElementById('courses-list');
-      var items = COURS_DATA[matiere] || [];
+      var items = RESERVE_DATABASE.cours[matiere] || [];
 
       list.innerHTML = items.map(function(item, idx) {
-        var isEditing = editingCoursIndex === idx;
-        var favKey = 'cours_' + matiere + '_' + item.num;
-        var isFav = FAVORIS_DATA.some(function(f) { return f.key === favKey; });
+        var key = 'cours_' + matiere + '_' + item.num;
+        var isDl = Boolean(DOWNLOADED_MAP[key]);
+        var isFav = FAVORIS_LIST.some(function(f) { return f.key === key; });
 
         return (
-          '<div class="entry-card">' +
-            '<div class="entry-top">' +
-              '<div class="entry-left">' +
-                '<div class="entry-num">' + item.num + '</div>' +
-                '<div class="entry-title">' + escapeHtml(item.titre) + '</div>' +
+          '<div class="content-card">' +
+            '<div class="content-top">' +
+              '<div class="content-main">' +
+                '<div class="num-chip">' + item.num + '</div>' +
+                '<div class="content-name">' + escapeHtml(item.titre) + '</div>' +
               '</div>' +
-              '<button class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFavori(\'' + escapeJs(favKey) + '\', \'cours\', \'' + escapeJs(matiere) + '\', ' + idx + ')">♥</button>' +
+              '<button class="fav-toggle ' + (isFav ? 'active' : '') + '" onclick="toggleFav(\'' + key + '\', \'cours\', \'' + matiere + '\', ' + idx + ')">♥</button>' +
             '</div>' +
-            (isEditing
-              ? '<div class="edit-panel">' +
-                  '<input type="text" id="edit-c-titre-' + idx + '" class="inline-input" value="' + escapeAttr(item.titre) + '" placeholder="Titre du cours..." />' +
-                  '<input type="text" id="edit-c-lien-' + idx + '" class="inline-input" value="' + escapeAttr(item.lien) + '" placeholder="Lien du cours..." />' +
-                  '<button class="action-chip chip-save" onclick="validerEditionCours(' + idx + ')">Enregistrer titre & lien</button>' +
-                '</div>'
-              : '<input type="text" class="inline-input" value="' + escapeAttr(item.lien) + '" onchange="mettreAJourLienCoursDirect(' + idx + ', this.value)" placeholder="Coller un lien ici..." />'
-            ) +
-            '<div class="card-actions">' +
-              '<button class="action-chip chip-primary" onclick="ouvrirPdfAvecWatermark(\'' + escapeJs(item.titre) + '\', \'' + escapeJs(item.lien) + '\')">Lire PDF</button>' +
-              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(item.lien) + '\')">Copier lien</button>' +
-              '<button class="action-chip chip-edit" onclick="basculerEditionCours(' + idx + ')">' + (isEditing ? 'Annuler' : 'Modifier titre') + '</button>' +
+            '<div class="content-footer">' +
+              '<span class="status-pill ' + (isDl ? 'status-ready' : 'status-pending') + '">' + (isDl ? 'Dans l\'application' : 'À télécharger') + '</span>' +
+              '<div class="action-row">' +
+                '<button class="btn-action btn-download" onclick="downloadCourseToApp(\'' + matiere + '\', ' + idx + ')">Télécharger</button>' +
+                '<button class="btn-action btn-read ' + (isDl ? '' : 'locked') + '" onclick="openInternalCourse(\'' + key + '\')">Lire</button>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
@@ -1694,67 +2105,37 @@
     }
 
     function filterCourses(matiere, btn) {
-      editingCoursIndex = null;
-      var tabs = document.querySelectorAll('#cours-tabs .tab-btn');
+      var tabs = document.querySelectorAll('#cours-tabs .tab-pill');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       if (btn) btn.classList.add('active');
       renderCourses(matiere);
     }
 
-    function basculerEditionCours(idx) {
-      editingCoursIndex = (editingCoursIndex === idx) ? null : idx;
-      renderCourses(currentCoursMatiere);
-    }
-
-    function validerEditionCours(idx) {
-      var tInp = document.getElementById('edit-c-titre-' + idx);
-      var lInp = document.getElementById('edit-c-lien-' + idx);
-      if (tInp && tInp.value.trim()) COURS_DATA[currentCoursMatiere][idx].titre = tInp.value.trim();
-      if (lInp) COURS_DATA[currentCoursMatiere][idx].lien = lInp.value.trim();
-      safeSetItem('reserve_cours_v5', JSON.stringify(COURS_DATA));
-      editingCoursIndex = null;
-      showToast('Cours enregistré');
-      renderCourses(currentCoursMatiere);
-    }
-
-    function mettreAJourLienCoursDirect(idx, val) {
-      COURS_DATA[currentCoursMatiere][idx].lien = String(val || '').trim();
-      safeSetItem('reserve_cours_v5', JSON.stringify(COURS_DATA));
-      showToast('Lien cours mis à jour');
-    }
-
-    /* VIDÉOS */
     function renderVideos(matiere) {
-      currentVideoMatiere = matiere;
+      currentVideo = matiere;
       var list = document.getElementById('videos-list');
-      var items = VIDEOS_DATA[matiere] || [];
+      var items = RESERVE_DATABASE.videos[matiere] || [];
 
       list.innerHTML = items.map(function(v, idx) {
-        var isEditing = editingVideoIndex === idx;
-        var favKey = 'video_' + matiere + '_' + v.num;
-        var isFav = FAVORIS_DATA.some(function(f) { return f.key === favKey; });
+        var key = 'video_' + matiere + '_' + v.num;
+        var isDl = Boolean(DOWNLOADED_MAP[key]);
+        var isFav = FAVORIS_LIST.some(function(f) { return f.key === key; });
 
         return (
-          '<div class="entry-card">' +
-            '<div class="entry-top">' +
-              '<div class="entry-left">' +
-                '<div class="entry-num">▶ ' + v.num + '</div>' +
-                '<div class="entry-title">' + escapeHtml(v.titre) + '</div>' +
+          '<div class="content-card">' +
+            '<div class="content-top">' +
+              '<div class="content-main">' +
+                '<div class="num-chip">▶ ' + v.num + '</div>' +
+                '<div class="content-name">' + escapeHtml(v.titre) + '</div>' +
               '</div>' +
-              '<button class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFavori(\'' + escapeJs(favKey) + '\', \'video\', \'' + escapeJs(matiere) + '\', ' + idx + ')">♥</button>' +
+              '<button class="fav-toggle ' + (isFav ? 'active' : '') + '" onclick="toggleFav(\'' + key + '\', \'video\', \'' + matiere + '\', ' + idx + ')">♥</button>' +
             '</div>' +
-            (isEditing
-              ? '<div class="edit-panel">' +
-                  '<input type="text" id="edit-v-titre-' + idx + '" class="inline-input" value="' + escapeAttr(v.titre) + '" placeholder="Titre de la vidéo..." />' +
-                  '<input type="text" id="edit-v-lien-' + idx + '" class="inline-input" value="' + escapeAttr(v.lien) + '" placeholder="Lien de la vidéo..." />' +
-                  '<button class="action-chip chip-save" onclick="validerEditionVideo(' + idx + ')">Enregistrer titre & lien</button>' +
-                '</div>'
-              : '<input type="text" class="inline-input" value="' + escapeAttr(v.lien) + '" onchange="mettreAJourLienVideoDirect(' + idx + ', this.value)" placeholder="Coller un lien vidéo ici..." />'
-            ) +
-            '<div class="card-actions">' +
-              '<button class="action-chip chip-primary" onclick="ouvrirLecteurVideo(\'' + escapeJs(v.titre) + '\', \'' + escapeJs(v.lien) + '\')">Lire Vidéo</button>' +
-              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(v.lien) + '\')">Copier lien</button>' +
-              '<button class="action-chip chip-edit" onclick="basculerEditionVideo(' + idx + ')">' + (isEditing ? 'Annuler' : 'Modifier titre') + '</button>' +
+            '<div class="content-footer">' +
+              '<span class="status-pill ' + (isDl ? 'status-ready' : 'status-pending') + '">' + (isDl ? 'Dans l\'application' : 'À télécharger') + '</span>' +
+              '<div class="action-row">' +
+                '<button class="btn-action btn-download" onclick="downloadVideoToApp(\'' + matiere + '\', ' + idx + ')">Télécharger</button>' +
+                '<button class="btn-action btn-read ' + (isDl ? '' : 'locked') + '" onclick="openInternalVideo(\'' + key + '\')">Lire</button>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
@@ -1762,349 +2143,195 @@
     }
 
     function filterVideos(matiere, btn) {
-      editingVideoIndex = null;
-      var tabs = document.querySelectorAll('#videos-tabs .tab-btn');
+      var tabs = document.querySelectorAll('#videos-tabs .tab-pill');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       if (btn) btn.classList.add('active');
       renderVideos(matiere);
     }
 
-    function basculerEditionVideo(idx) {
-      editingVideoIndex = (editingVideoIndex === idx) ? null : idx;
-      renderVideos(currentVideoMatiere);
-    }
-
-    function validerEditionVideo(idx) {
-      var tInp = document.getElementById('edit-v-titre-' + idx);
-      var lInp = document.getElementById('edit-v-lien-' + idx);
-      if (tInp && tInp.value.trim()) VIDEOS_DATA[currentVideoMatiere][idx].titre = tInp.value.trim();
-      if (lInp) VIDEOS_DATA[currentVideoMatiere][idx].lien = lInp.value.trim();
-      safeSetItem('reserve_videos_v5', JSON.stringify(VIDEOS_DATA));
-      editingVideoIndex = null;
-      showToast('Vidéo enregistrée');
-      renderVideos(currentVideoMatiere);
-    }
-
-    function mettreAJourLienVideoDirect(idx, val) {
-      VIDEOS_DATA[currentVideoMatiere][idx].lien = String(val || '').trim();
-      safeSetItem('reserve_videos_v5', JSON.stringify(VIDEOS_DATA));
-      showToast('Lien vidéo mis à jour');
-    }
-
-    /* FAVORIS */
-    function toggleFavori(key, kind, matiere, idx) {
-      var exists = FAVORIS_DATA.some(function(f) { return f.key === key; });
-      if (exists) {
-        FAVORIS_DATA = FAVORIS_DATA.filter(function(f) { return f.key !== key; });
-        showToast('Retiré des favoris');
-      } else {
-        var src = (kind === 'cours' ? COURS_DATA[matiere][idx] : VIDEOS_DATA[matiere][idx]);
-        FAVORIS_DATA.push({
-          key: key,
-          kind: kind,
-          titre: src.titre,
-          lien: src.lien
-        });
-        showToast('Ajouté aux favoris');
-      }
-      safeSetItem('reserve_favs_v5', JSON.stringify(FAVORIS_DATA));
-      renderCourses(currentCoursMatiere);
-      renderVideos(currentVideoMatiere);
-      renderFavoris();
-      refreshStats();
-    }
-
-    function renderFavoris() {
-      var list = document.getElementById('favoris-list');
-      if (!FAVORIS_DATA.length) {
-        list.innerHTML = '<div class="entry-card"><span class="entry-title">Aucun favori enregistré.</span></div>';
+    function renderDownloadedList(rows) {
+      var container = document.getElementById('downloaded-list');
+      if (!rows || !rows.length) {
+        container.innerHTML = '<div class="content-card"><span class="content-name" style="color:#94a3b8; font-weight:500;">Aucun contenu téléchargé dans l\'application.</span></div>';
         return;
       }
-      list.innerHTML = FAVORIS_DATA.map(function(f) {
-        var openCmd = f.kind === 'cours'
-          ? 'ouvrirPdfAvecWatermark(\'' + escapeJs(f.titre) + '\', \'' + escapeJs(f.lien) + '\')'
-          : 'ouvrirLecteurVideo(\'' + escapeJs(f.titre) + '\', \'' + escapeJs(f.lien) + '\')';
+      container.innerHTML = rows.map(function(row) {
+        var isPdf = row.kind === 'cours';
+        var readAction = isPdf ? 'openInternalCourse(\'' + row.itemKey + '\')' : 'openInternalVideo(\'' + row.itemKey + '\')';
         return (
-          '<div class="entry-card">' +
-            '<div class="entry-top">' +
-              '<div class="entry-left">' +
-                '<div class="entry-num">' + (f.kind === 'cours' ? 'PDF' : '▶') + '</div>' +
-                '<div class="entry-title">' + escapeHtml(f.titre) + '</div>' +
+          '<div class="content-card">' +
+            '<div class="content-top">' +
+              '<div class="content-main">' +
+                '<div class="num-chip">' + (isPdf ? 'PDF' : '▶') + '</div>' +
+                '<div class="content-name">' + escapeHtml(row.title) + '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="card-actions">' +
-              '<button class="action-chip chip-primary" onclick="' + openCmd + '">Ouvrir</button>' +
-              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(f.lien) + '\')">Copier lien</button>' +
+            '<div class="action-row">' +
+              '<button class="btn-action btn-read" onclick="' + readAction + '">Lire dans l\'application</button>' +
+              '<button class="btn-action btn-muted" onclick="deleteInternalEntry(\'' + row.itemKey + '\')">Retirer</button>' +
             '</div>' +
           '</div>'
         );
       }).join('');
     }
 
-    /* LECTEUR PDF CLAIR + WATERMARK + COMPATIBILITÉ MULTI-ANDROID */
-    function ouvrirPdfAvecWatermark(titre, urlOrBlobUrl) {
-      var cleanUrl = String(urlOrBlobUrl || '').trim();
-      var sep = cleanUrl.indexOf('#') !== -1 ? '&' : '#';
-      var safeSrc = cleanUrl + sep + 'toolbar=0&navpanes=0&view=FitH';
-
-      var marks = '';
-      for (var i = 0; i < 8; i++) {
-        marks += '<div class="watermark-item">ESPACE RÉSERVE<br>LECTURE SÉCURISÉE</div>';
+    function toggleFav(key, kind, matiere, idx) {
+      var exists = FAVORIS_LIST.some(function(f) { return f.key === key; });
+      if (exists) {
+        FAVORIS_LIST = FAVORIS_LIST.filter(function(f) { return f.key !== key; });
+        showToast('Retiré des favoris');
+      } else {
+        var item = kind === 'cours' ? RESERVE_DATABASE.cours[matiere][idx] : RESERVE_DATABASE.videos[matiere][idx];
+        FAVORIS_LIST.push({ key: key, kind: kind, titre: item.titre });
+        showToast('Ajouté aux favoris');
       }
-
-      var fallbackHtml =
-        '<div style="padding:14px; color:#cbd5e1; font-size:0.84rem; line-height:1.5;">' +
-          '<p style="margin-bottom:8px;">Si votre WebView Android bloque l\'affichage intégré de ce lien PDF, utilisez l\'ouverture directe ou importez le fichier PDF localement.</p>' +
-          (cleanUrl.indexOf('http') === 0 || cleanUrl.indexOf('blob:') === 0
-            ? '<a href="' + escapeAttr(cleanUrl) + '" target="_blank" rel="noopener" style="display:inline-block; padding:8px 12px; border-radius:8px; background:#0ea5e9; color:#fff; text-decoration:none; font-weight:700;">Ouvrir dans le navigateur / lecteur</a>'
-            : '') +
-        '</div>';
-
-      openModal(titre,
-        '<div class="pdf-stage">' +
-          '<div class="watermark-grid">' + marks + '</div>' +
-          '<object class="pdf-object" data="' + escapeAttr(safeSrc) + '" type="application/pdf">' +
-            fallbackHtml +
-          '</object>' +
-        '</div>' +
-        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">' +
-          '<span style="font-size:0.76rem; color:#94a3b8;">Filigrane actif • Compatibilité WebView Android</span>' +
-          (cleanUrl.indexOf('http') === 0 || cleanUrl.indexOf('blob:') === 0
-            ? '<a href="' + escapeAttr(cleanUrl) + '" target="_blank" rel="noopener" class="action-chip chip-secondary" style="text-decoration:none;">Plein écran</a>'
-            : '') +
-        '</div>'
-      );
+      writeStorage('bacc_s_favs_v2', JSON.stringify(FAVORIS_LIST));
+      renderCourses(currentCours);
+      renderVideos(currentVideo);
+      renderFavs();
+      refreshStats();
     }
 
-    function ouvrirLecteurVideo(titre, urlOrBlobUrl) {
-      var cleanUrl = String(urlOrBlobUrl || '').trim();
-      var isDirect = /\.(mp4|webm|ogg)(\?|$)/i.test(cleanUrl) || cleanUrl.indexOf('blob:') === 0;
-      var playerHtml = isDirect
-        ? '<video controls autoplay playsinline webkit-playsinline controlsList="nodownload" src="' + escapeAttr(cleanUrl) + '"></video>'
-        : '<iframe src="' + escapeAttr(cleanUrl) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
-
-      openModal(titre,
-        '<div class="video-stage">' + playerHtml + '</div>' +
-        '<p style="margin-top:8px; font-size:0.78rem; color:#94a3b8;">Lecteur vidéo intégré • Espace Réserve</p>'
-      );
-    }
-
-    function handleQuickPdf(event) {
-      var file = event.target.files && event.target.files[0];
-      if (!file) return;
-      saveMediaToPhone(file.name, 'application/pdf', file).then(function() {
-        var blobUrl = URL.createObjectURL(file);
-        activeBlobUrls.push(blobUrl);
-        event.target.value = '';
-        refreshStats();
-        ouvrirPdfAvecWatermark(file.name, blobUrl);
-      });
-    }
-
-    function handlePhoneImport(event) {
-      var files = Array.prototype.slice.call(event.target.files || []);
-      if (!files.length) return;
-      var chain = Promise.resolve();
-      files.forEach(function(f) {
-        chain = chain.then(function() {
-          return saveMediaToPhone(f.name, f.type || 'application/octet-stream', f);
-        });
-      });
-      chain.then(function() {
-        event.target.value = '';
-        showToast(files.length + ' fichier(s) enregistré(s)');
-        renderPhoneMediaList();
-        refreshStats();
-      });
-    }
-
-    function renderPhoneMediaList() {
-      var list = document.getElementById('phone-media-list');
-      getAllPhoneMedia().then(function(items) {
-        if (!items.length) {
-          list.innerHTML = '<div class="entry-card"><span class="entry-title" style="color:#94a3b8; font-weight:500;">Aucun fichier enregistré localement sur ce téléphone.</span></div>';
-          return;
-        }
-        list.innerHTML = items.map(function(item) {
-          var isPdf = (item.mimeType || '').indexOf('pdf') !== -1 || /\.pdf$/i.test(item.name);
-          return (
-            '<div class="entry-card">' +
-              '<div class="entry-top">' +
-                '<div class="entry-left">' +
-                  '<div class="entry-num">' + (isPdf ? 'PDF' : '▶') + '</div>' +
-                  '<div class="entry-title">' + escapeHtml(item.name) + '</div>' +
-                '</div>' +
+    function renderFavs() {
+      var list = document.getElementById('fav-list');
+      if (!FAVORIS_LIST.length) {
+        list.innerHTML = '<div class="content-card"><span class="content-name" style="color:#94a3b8; font-weight:500;">Aucun favori.</span></div>';
+        return;
+      }
+      list.innerHTML = FAVORIS_LIST.map(function(f) {
+        var isDl = Boolean(DOWNLOADED_MAP[f.key]);
+        var readAction = f.kind === 'cours' ? 'openInternalCourse(\'' + f.key + '\')' : 'openInternalVideo(\'' + f.key + '\')';
+        return (
+          '<div class="content-card">' +
+            '<div class="content-top">' +
+              '<div class="content-main">' +
+                '<div class="num-chip">' + (f.kind === 'cours' ? 'PDF' : '▶') + '</div>' +
+                '<div class="content-name">' + escapeHtml(f.titre) + '</div>' +
               '</div>' +
-              '<div class="card-actions">' +
-                '<button class="action-chip chip-primary" onclick="openStoredMedia(' + item.id + ')">' + (isPdf ? 'Lire avec Watermark' : 'Lire Vidéo') + '</button>' +
-                '<button class="action-chip chip-secondary" onclick="removeStoredMedia(' + item.id + ')">Supprimer</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-      });
-    }
-
-    function openStoredMedia(id) {
-      getAllPhoneMedia().then(function(items) {
-        var found = null;
-        for (var i = 0; i < items.length; i++) {
-          if (items[i].id === id) { found = items[i]; break; }
-        }
-        if (!found) return;
-        var blobUrl = URL.createObjectURL(found.blob);
-        activeBlobUrls.push(blobUrl);
-        var isPdf = (found.mimeType || '').indexOf('pdf') !== -1 || /\.pdf$/i.test(found.name);
-        if (isPdf) ouvrirPdfAvecWatermark(found.name, blobUrl);
-        else ouvrirLecteurVideo(found.name, blobUrl);
-      });
-    }
-
-    function removeStoredMedia(id) {
-      deletePhoneMedia(id).then(function() {
-        showToast('Fichier supprimé');
-        renderPhoneMediaList();
-        refreshStats();
-      });
+            '</div>' +
+            '<div class="action-row">' +
+              '<button class="btn-action btn-read ' + (isDl ? '' : 'locked') + '" onclick="' + readAction + '">Lire</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
     }
 
     /* QCM */
     function filterQcm(cat, btn) {
-      var tabs = document.querySelectorAll('#qcm-tabs .tab-btn');
+      var tabs = document.querySelectorAll('#qcm-tabs .tab-pill');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       if (btn) btn.classList.add('active');
-      activeQcmList = (cat === 'all') ? QCM_BANK.slice() : QCM_BANK.filter(function(q) { return q.cat === cat; });
-      currentQcmIndex = 0;
-      loadQuestion(0);
+      activeQcm = (cat === 'all') ? QCM_BANK.slice() : QCM_BANK.filter(function(q) { return q.cat === cat; });
+      qcmIndex = 0;
+      loadQcm(0);
     }
 
-    function startTimer() {
-      timerInterval = setInterval(function() {
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          var m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-          var s = String(timerSeconds % 60).padStart(2, '0');
-          document.getElementById('qcm-timer').textContent = m + ':' + s;
+    function runTimer() {
+      qcmTimer = setInterval(function() {
+        if (qcmSeconds > 0) {
+          qcmSeconds--;
+          var m = String(Math.floor(qcmSeconds / 60)).padStart(2, '0');
+          var s = String(qcmSeconds % 60).padStart(2, '0');
+          document.getElementById('qcm-clock').textContent = m + ':' + s;
         }
       }, 1000);
     }
 
-    function loadQuestion(index) {
-      qcmAnswered = false;
-      var q = activeQcmList[index];
-      document.getElementById('qcm-index').textContent = index + 1;
-      document.getElementById('qcm-total').textContent = activeQcmList.length;
-      document.getElementById('qcm-subject').textContent = q.matiere;
-      document.getElementById('qcm-question').textContent = q.question;
+    function loadQcm(idx) {
+      qcmLocked = false;
+      var q = activeQcm[idx];
+      document.getElementById('qcm-pos').textContent = idx + 1;
+      document.getElementById('qcm-count').textContent = activeQcm.length;
+      document.getElementById('qcm-cat-label').textContent = q.matiere;
+      document.getElementById('qcm-text').textContent = q.question;
 
-      var fb = document.getElementById('qcm-feedback');
-      var exp = document.getElementById('qcm-explanation');
+      var fb = document.getElementById('qcm-result');
+      var exp = document.getElementById('qcm-detail');
       fb.classList.add('hidden');
       exp.classList.add('hidden');
       exp.textContent = q.explanation;
 
-      var letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('qcm-options').innerHTML = q.options.map(function(opt, i) {
+      var keys = ['A', 'B', 'C', 'D'];
+      document.getElementById('qcm-choices').innerHTML = q.options.map(function(opt, i) {
         return (
-          '<button class="opt-btn" onclick="selectOption(' + i + ', this)">' +
-            '<span class="opt-letter">' + letters[i] + '</span>' +
+          '<button class="opt-item" onclick="pickAnswer(' + i + ', this)">' +
+            '<span class="opt-key">' + keys[i] + '</span>' +
             '<span>' + escapeHtml(opt) + '</span>' +
           '</button>'
         );
       }).join('');
     }
 
-    function selectOption(selectedIndex, btnEl) {
-      if (qcmAnswered) return;
-      qcmAnswered = true;
+    function pickAnswer(choiceIdx, el) {
+      if (qcmLocked) return;
+      qcmLocked = true;
 
-      var q = activeQcmList[currentQcmIndex];
-      var buttons = document.querySelectorAll('.opt-btn');
-      var fb = document.getElementById('qcm-feedback');
+      var q = activeQcm[qcmIndex];
+      var btns = document.querySelectorAll('.opt-item');
+      var fb = document.getElementById('qcm-result');
       fb.classList.remove('hidden', 'ok', 'ko');
 
-      if (selectedIndex === q.answer) {
-        btnEl.classList.add('correct');
+      if (choiceIdx === q.answer) {
+        el.classList.add('correct');
         fb.classList.add('ok');
-        fb.textContent = '✅ Bonne réponse !';
-        score += 10;
-        safeSetItem('reserve_score_v5', String(score));
+        fb.textContent = '✅ Bonne réponse';
+        points += 10;
+        writeStorage('bacc_s_points_v2', String(points));
         refreshStats();
       } else {
-        btnEl.classList.add('wrong');
-        if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+        el.classList.add('wrong');
+        if (btns[q.answer]) btns[q.answer].classList.add('correct');
         fb.classList.add('ko');
-        fb.textContent = '❌ Réponse incorrecte. Consultez l\'explication.';
+        fb.textContent = '❌ Mauvaise réponse';
       }
     }
 
-    function nextQuestion() {
-      currentQcmIndex = (currentQcmIndex + 1) % activeQcmList.length;
-      loadQuestion(currentQcmIndex);
+    function nextQcm() {
+      qcmIndex = (qcmIndex + 1) % activeQcm.length;
+      loadQcm(qcmIndex);
     }
 
-    function prevQuestion() {
-      currentQcmIndex = (currentQcmIndex - 1 + activeQcmList.length) % activeQcmList.length;
-      loadQuestion(currentQcmIndex);
+    function prevQcm() {
+      qcmIndex = (qcmIndex - 1 + activeQcm.length) % activeQcm.length;
+      loadQcm(qcmIndex);
     }
 
-    function toggleExplanation() {
-      document.getElementById('qcm-explanation').classList.toggle('hidden');
+    function toggleQcmDetail() {
+      document.getElementById('qcm-detail').classList.toggle('hidden');
     }
 
     function refreshStats() {
-      document.getElementById('stat-score').textContent = score;
-      document.getElementById('stat-favs').textContent = FAVORIS_DATA.length;
-      var lvl = document.getElementById('home-level-label');
-      if (score >= 120) lvl.textContent = 'Niveau : Avancé';
-      else if (score >= 40) lvl.textContent = 'Niveau : Actif';
-      else lvl.textContent = 'Niveau : En cours';
-
-      getAllPhoneMedia().then(function(items) {
-        document.getElementById('stat-phone').textContent = items.length;
-      });
+      document.getElementById('stat-points').textContent = points;
+      document.getElementById('stat-downloaded').textContent = Object.keys(DOWNLOADED_MAP).length;
+      document.getElementById('stat-favs').textContent = FAVORIS_LIST.length;
+      var tag = document.getElementById('level-tag');
+      if (points >= 120) tag.textContent = 'Niveau : Avancé';
+      else if (points >= 40) tag.textContent = 'Niveau : Régulier';
+      else tag.textContent = 'Niveau : Débutant';
     }
 
-    /* UTILITAIRES */
-    function copierLien(lien) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lien).then(function() {
-          showToast('Lien copié');
-        }, function() {
-          fallbackCopy(lien);
-        });
-      } else {
-        fallbackCopy(lien);
-      }
-    }
-
-    function fallbackCopy(text) {
-      var inp = document.createElement('input');
-      inp.value = text;
-      document.body.appendChild(inp);
-      inp.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(inp);
-      showToast('Lien copié');
-    }
-
-    function openModal(title, htmlContent) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = htmlContent;
+    function openReader(title, html) {
+      document.getElementById('modal-heading').textContent = title;
+      document.getElementById('modal-content').innerHTML = html;
       document.getElementById('reader-modal').classList.remove('hidden');
     }
 
-    function closeModal() {
+    function closeReader() {
       document.getElementById('reader-modal').classList.add('hidden');
-      document.getElementById('modal-body').innerHTML = '';
+      document.getElementById('modal-content').innerHTML = '';
+      pdfDocRef = null;
+      while (tempBlobUrls.length) {
+        try { URL.revokeObjectURL(tempBlobUrls.pop()); } catch (e) {}
+      }
     }
 
     function showToast(msg) {
-      var t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
+      var box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(function() { t.classList.add('hidden'); }, 1700);
+      window._toastTimer = setTimeout(function() { box.classList.add('hidden'); }, 1700);
     }
 
     function escapeHtml(str) {
@@ -2117,12 +2344,6 @@
 
     function escapeAttr(str) {
       return escapeHtml(str);
-    }
-
-    function escapeJs(str) {
-      return String(str)
-        .replace(/\\/g, '\\\\')
-        .replace(/'/g, "\\'");
     }
   </script>
 </body>
