@@ -2,643 +2,861 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f97316" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>S – Meilleur des Meilleurs | Bac Madagascar</title>
+  <title>Med X / Série S – Espace Réserve & Révision</title>
 
-  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22S%20-%20Meilleur%20des%20Meilleurs%22%2C%22short_name%22%3A%22Bac%20S%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2318100c%22%2C%22theme_color%22%3A%22%23f97316%22%2C%22orientation%22%3A%22portrait%22%7D' />
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Espace%20Reserve%20%26%20Revision%22%2C%22short_name%22%3A%22ReserveApp%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f14%22%2C%22theme_color%22%3A%22%230b0f14%22%2C%22orientation%22%3A%22portrait%22%7D' />
 
   <style>
     :root {
-      --bg-dark: #18100c;
-      --text-dark: #1e293b;
-      --text-muted: #64748b;
-      --accent-orange: #f97316;
-      --accent-gold: #eab308;
+      --bg-app: #0b0f14;
+      --bg-elevated: #121821;
+      --bg-card: #161d27;
+      --bg-card-hover: #1d2633;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-main: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #0ea5e9;
+      --accent-cyan-bright: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-violet: #8b5cf6;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      background-color: #070a0d;
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
     body {
-      background: #0f0a07;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       min-height: 100vh;
-      background: linear-gradient(180deg, #3b1c0a 0%, #1d1410 38%, #141118 100%);
-      color: #fff;
+      min-height: 100dvh;
+      background: var(--bg-app);
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 78px;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.85);
     }
 
+    /* EN-TÊTE MODERNE TYPE VIDÉO */
     .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
-      background: rgba(24, 14, 8, 0.92);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(11, 15, 20, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .app-header h1 {
-      font-size: 0.96rem;
-      font-weight: 700;
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: none;
-      color: #fff;
-      width: 34px;
-      height: 34px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
       border-radius: 10px;
-      font-size: 1.1rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
-    .hidden { display: none !important; }
-
-    .mada-flag {
-      display: flex;
-      width: 26px;
-      height: 18px;
-      border-radius: 3px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.16);
     }
-    .flag-white { width: 34%; background: #ffffff; }
-    .flag-right { width: 66%; display: flex; flex-direction: column; }
-    .flag-red { height: 50%; background: #fc3d32; }
-    .flag-green { height: 50%; background: #007e3a; }
 
+    .app-header h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan-bright);
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ÉCRANS */
     .screen {
       display: none;
-      padding: 14px 16px;
-      animation: fadeIn 0.2s ease;
+      padding: 14px;
+      animation: fadeSlide 0.18s ease-out;
     }
-    .screen.active { display: block; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-banner {
-      background: radial-gradient(circle at top, #fbbf24 0%, #ea580c 55%, #7c2d12 100%);
-      border-radius: 20px;
-      padding: 18px 16px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .hero-badge { font-size: 1.8rem; margin-bottom: -6px; }
-    .hero-letter {
-      font-size: 3.4rem;
-      font-weight: 900;
-      line-height: 1;
-      color: #fff;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-    .hero-slogan {
-      font-size: 1.05rem;
-      font-weight: 700;
-      font-style: italic;
-      margin-top: 6px;
-      color: #fef08a;
-    }
-    .hero-sub {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.75rem;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 4px 10px;
-      border-radius: 99px;
+    /* BARRE DE RECHERCHE */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
     }
 
-    .dashboard-grid {
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    /* SECTIONS ACCUEIL TYPE VIDÉO */
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .spotlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .spotlight-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--accent-cyan-bright);
+    }
+
+    .spotlight-q {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-ans {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: rgba(11, 15, 20, 0.65);
+      border-left: 3px solid var(--accent-emerald);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    /* GRILLE RACCOURCIS & STATISTIQUES */
+    .quick-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
 
-    .tile {
-      border: none;
-      border-radius: 16px;
-      padding: 14px 8px;
-      color: #fff;
+    .quick-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px 12px;
+      color: var(--text-main);
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quick-btn:active {
+      background: var(--bg-card-hover);
+    }
+
+    .quick-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 10px;
+      display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 1.1rem;
+      background: rgba(14, 165, 233, 0.14);
+    }
+
+    .quick-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .quick-hint {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-      transition: transform 0.15s ease;
     }
-    .tile:active { transform: scale(0.95); }
-    .tile-icon { font-size: 1.6rem; }
-    .tile-label { font-size: 0.78rem; font-weight: 700; line-height: 1.2; text-align: center; }
 
-    .tile-orange { background: linear-gradient(145deg, #f97316, #c2410c); }
-    .tile-cyan   { background: linear-gradient(145deg, #06b6d4, #0369a1); }
-    .tile-purple { background: linear-gradient(145deg, #8b5cf6, #5b21b6); }
-    .tile-green  { background: linear-gradient(145deg, #22c55e, #15803d); }
-    .tile-pink   { background: linear-gradient(145deg, #ec4899, #be185d); }
-    .tile-amber  { background: linear-gradient(145deg, #eab308, #b45309); }
-
-    .progress-card {
-      background: linear-gradient(135deg, #291d18, #3b261c);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 16px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
     }
-    .progress-info { display: flex; align-items: center; gap: 12px; }
-    .progress-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 4px solid #f97316;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    .stat-val {
+      font-size: 1.05rem;
       font-weight: 800;
-      font-size: 0.9rem;
-      color: #fde047;
+      color: var(--accent-cyan-bright);
     }
-    .progress-title { font-size: 0.85rem; color: #cbd5e1; }
-    .progress-level { font-size: 0.95rem; font-weight: 700; color: #fff; }
-    .trophy { font-size: 1.8rem; }
 
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ONGLETS MATIÈRES */
     .filter-tabs {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 10px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
     }
-    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
 
     .tab-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: none;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
       padding: 8px 13px;
-      border-radius: 99px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
+
     .tab-btn.active {
-      background: #f97316;
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
       color: #fff;
     }
 
+    /* CARTES COURS & VIDÉOS */
     .item-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 16px;
     }
 
-    .course-card {
-      background: #ffffff;
-      color: var(--text-dark);
+    .entry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+      gap: 9px;
     }
 
-    .course-header {
+    .entry-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .course-num {
-      min-width: 32px;
-      height: 32px;
-      border-radius: 8px;
+    .entry-left {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 800;
-      background: #fff7ed;
-      color: #ea580c;
-    }
-
-    .course-title-text {
-      font-weight: 700;
-      font-size: 0.88rem;
-      line-height: 1.25;
-      color: #0f172a;
+      gap: 10px;
+      min-width: 0;
       flex: 1;
     }
 
-    .inline-edit-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: #f8fafc;
-      padding: 8px;
+    .entry-num {
+      min-width: 34px;
+      height: 34px;
       border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent-cyan-bright);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .entry-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .fav-btn.active {
+      color: #fb7185;
+      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(244, 63, 94, 0.12);
     }
 
     .inline-input {
       width: 100%;
-      padding: 6px 8px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.78rem;
-      color: #0f172a;
-      background: #fff;
+      background: #0d1218;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .inline-input:focus {
+      border-color: var(--accent-cyan-bright);
+    }
+
+    .edit-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: rgba(11, 15, 20, 0.75);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      padding: 9px;
     }
 
     .card-actions {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .mini-btn {
+    .action-chip {
       border: none;
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.72rem;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-open { background: #ea580c; color: #fff; }
-    .btn-copy { background: #e2e8f0; color: #1e293b; }
-    .btn-edit { background: #fef3c7; color: #92400e; }
-    .btn-save { background: #16a34a; color: #fff; }
 
-    /* QCM */
+    .chip-primary {
+      background: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .chip-secondary {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .chip-edit {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
+    .chip-save {
+      background: var(--accent-emerald);
+      color: #fff;
+    }
+
+    /* QCM STYLE VIDÉO */
     .qcm-topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .pill-status {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .qcm-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px;
       margin-bottom: 12px;
     }
-    .timer-pill {
-      background: #16a34a;
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .qcm-counter {
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 0.85rem;
-    }
-    .qcm-card {
-      background: #ffffff;
-      color: var(--text-dark);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .qcm-subject-tag {
-      display: inline-block;
-      background: #ffedd5;
-      color: #c2410c;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 8px;
-    }
-    .qcm-question {
-      font-size: 0.98rem;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-    .qcm-options { display: flex; flex-direction: column; gap: 8px; }
 
-    .option-btn {
+    .qcm-q {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 8px 0 14px;
+    }
+
+    .qcm-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 100%;
       text-align: left;
       padding: 11px 12px;
       border-radius: 12px;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      font-size: 0.88rem;
+      background: #0d1218;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.86rem;
       font-weight: 600;
-      color: var(--text-dark);
       cursor: pointer;
     }
-    .option-letter {
-      min-width: 26px;
-      height: 26px;
+
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
       border-radius: 50%;
-      background: #e2e8f0;
+      background: rgba(255, 255, 255, 0.09);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
     }
-    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-    .option-btn.correct .option-letter { background: #16a34a; color: #fff; }
-    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .option-btn.wrong .option-letter { background: #dc2626; color: #fff; }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: var(--accent-rose);
+      color: #fda4af;
+    }
 
     .qcm-feedback {
       margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
       font-weight: 700;
-      font-size: 0.88rem;
     }
-    .qcm-feedback.ok { background: #dcfce7; color: #166534; }
-    .qcm-feedback.ko { background: #fee2e2; color: #991b1b; }
 
-    .qcm-explanation {
+    .qcm-feedback.ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .qcm-feedback.ko {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+    }
+
+    .qcm-exp {
       margin-top: 10px;
       padding: 10px 12px;
-      background: #eff6ff;
-      border-left: 4px solid #2563eb;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      color: #1e3a8a;
-      line-height: 1.4;
+      border-radius: 10px;
+      background: rgba(14, 165, 233, 0.12);
+      border-left: 3px solid var(--accent-cyan-bright);
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: #bae6fd;
     }
 
-    .qcm-actions { display: flex; flex-direction: column; gap: 8px; }
-    .qcm-nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
 
-    .cta-btn {
+    .btn-full {
       width: 100%;
       border: none;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 0.88rem;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #fff;
       cursor: pointer;
     }
-    .cta-orange { background: linear-gradient(90deg, #f97316, #ea580c); }
-    .cta-blue   { background: linear-gradient(90deg, #2563eb, #1d4ed8); }
-    .cta-purple { background: linear-gradient(90deg, #7c3aed, #5b21b6); }
-    .cta-dark   { background: #334155; }
 
-    .sim-card {
-      background: #fff;
-      color: var(--text-dark);
-      padding: 16px;
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .btn-cyan { background: var(--accent-cyan); }
+    .btn-dark { background: #1e293b; }
+    .btn-violet { background: var(--accent-violet); }
 
-    /* LECTEUR PDF AVEC WATERMARK */
-    .pdf-viewer-box {
+    /* LECTEUR PDF CLAIR + FILIGRANE + COMPATIBILITÉ ANDROID */
+    .pdf-stage {
       position: relative;
       width: 100%;
-      height: 390px;
+      height: 410px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #cbd5e1;
       background: #1e293b;
+      border: 1px solid var(--border-subtle);
       user-select: none;
     }
-    .pdf-frame {
+
+    .pdf-object {
       width: 100%;
       height: 100%;
       border: none;
+      display: block;
     }
-    .watermark-layer {
+
+    .watermark-grid {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 10;
+      z-index: 15;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
       align-items: center;
       justify-items: center;
-      overflow: hidden;
     }
-    .watermark-tag {
-      color: rgba(220, 38, 38, 0.25);
-      font-size: 0.76rem;
-      font-weight: 900;
-      letter-spacing: 0.8px;
+
+    .watermark-item {
+      color: rgba(244, 63, 94, 0.24);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      transform: rotate(-28deg);
+      transform: rotate(-26deg);
       text-align: center;
-      padding: 6px;
-      border: 1.5px dashed rgba(220, 38, 38, 0.22);
+      padding: 4px 8px;
+      border: 1px dashed rgba(244, 63, 94, 0.22);
       border-radius: 6px;
     }
 
-    .video-player-box {
+    .video-stage {
       width: 100%;
       border-radius: 12px;
       overflow: hidden;
       background: #000;
     }
-    .video-player-box video,
-    .video-player-box iframe {
+
+    .video-stage video,
+    .video-stage iframe {
       width: 100%;
-      height: 230px;
+      height: 235px;
       border: none;
       display: block;
     }
 
-    .modal {
+    /* MODALE */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      padding: 12px;
     }
-    .modal-content {
-      background: #fff;
-      color: var(--text-dark);
+
+    .modal-sheet {
       width: 100%;
-      max-width: 410px;
-      border-radius: 18px;
-      padding: 16px;
-      max-height: 86vh;
+      max-width: 430px;
+      max-height: 88vh;
       overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      color: var(--text-main);
     }
-    .modal-header {
+
+    .modal-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #e2e8f0;
+      justify-content: space-between;
+      gap: 10px;
       padding-bottom: 10px;
       margin-bottom: 12px;
-      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .modal-header h3 { font-size: 0.95rem; }
-    .close-btn {
-      background: #f1f5f9;
-      border: none;
-      min-width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal-body { font-size: 0.88rem; line-height: 1.5; }
 
+    .modal-head h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* NAVIGATION BASSE TYPE VIDÉO */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       width: 100%;
-      max-width: 440px;
-      background: #18110e;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 460px;
+      background: rgba(11, 15, 20, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      padding: 7px 4px calc(7px + env(safe-area-inset-bottom, 0px));
       display: flex;
       justify-content: space-around;
-      padding: 8px 0;
-      z-index: 30;
+      z-index: 40;
     }
-    .nav-item {
-      background: none;
+
+    .nav-btn {
+      background: transparent;
       border: none;
-      color: #94a3b8;
+      color: var(--text-secondary);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      font-size: 1.15rem;
+      gap: 3px;
+      font-size: 1.08rem;
+      padding: 3px 8px;
       cursor: pointer;
     }
-    .nav-item small { font-size: 0.7rem; font-weight: 600; }
-    .nav-item.active { color: #fbbf24; }
 
-    .toast {
+    .nav-btn small {
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-cyan-bright);
+    }
+
+    .toast-msg {
       position: fixed;
-      bottom: 84px;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
-      background: #16a34a;
+      background: var(--accent-emerald);
       color: #fff;
       padding: 8px 14px;
-      border-radius: 99px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      z-index: 70;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      z-index: 80;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
 <body oncontextmenu="return false;">
   <div class="app-shell">
+    <!-- EN-TÊTE -->
     <header class="app-header">
-      <button id="btn-back" class="icon-btn hidden" aria-label="Retour">←</button>
-      <h1 id="header-title">S – Meilleur des Meilleurs</h1>
-      <div class="mada-flag" title="Madagascar">
-        <span class="flag-white"></span>
-        <div class="flag-right">
-          <span class="flag-red"></span>
-          <span class="flag-green"></span>
-        </div>
+      <div class="header-left">
+        <button id="btn-back" class="icon-btn hidden" aria-label="Retour">←</button>
+        <h1 id="header-title">Accueil</h1>
       </div>
+      <span class="header-badge">✦ Espace Réserve</span>
     </header>
 
-    <!-- ACCUEIL -->
+    <!-- 1. ACCUEIL (STYLE VIDÉO : RECHERCHE + QUESTION DU JOUR + ACCÈS RAPIDE + STATS) -->
     <main id="screen-home" class="screen active">
-      <div class="hero-banner">
-        <div class="hero-badge">🎓</div>
-        <div class="hero-letter">S</div>
-        <p class="hero-slogan">Réussir, c'est possible !</p>
-        <span class="hero-sub">Préparation Bac Madagascar • Série S</span>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="global-search" placeholder="Recherche un cours, une vidéo ou un QCM..." oninput="handleGlobalSearch(this.value)" />
       </div>
 
-      <div class="dashboard-grid">
-        <button class="tile tile-orange" onclick="navigateTo('cours')">
-          <span class="tile-icon">📖</span>
-          <span class="tile-label">Cours<br>Série S</span>
-        </button>
-
-        <button class="tile tile-cyan" onclick="navigateTo('exercices')">
-          <span class="tile-icon">📱</span>
-          <span class="tile-label">Stockage<br>Téléphone</span>
-        </button>
-
-        <button class="tile tile-purple" onclick="navigateTo('qcm')">
-          <span class="tile-icon">☑️</span>
-          <span class="tile-label">QCM<br>Série S</span>
-        </button>
-
-        <button class="tile tile-green" onclick="navigateTo('videos')">
-          <span class="tile-icon">▶️</span>
-          <span class="tile-label">Vidéos<br>Pédagogiques</span>
-        </button>
-
-        <button class="tile tile-pink" onclick="navigateTo('sujets')">
-          <span class="tile-icon">📄</span>
-          <span class="tile-label">Lecteur PDF<br>Watermark</span>
-        </button>
-
-        <button class="tile tile-amber" onclick="navigateTo('simulations')">
-          <span class="tile-icon">⏱️</span>
-          <span class="tile-label">Simulations<br>d'examens</span>
-        </button>
+      <div id="search-results-block" class="section-block hidden">
+        <div class="section-title">
+          <span>Résultats de recherche</span>
+          <span class="section-sub" id="search-count">0</span>
+        </div>
+        <div id="search-results-list" class="item-list"></div>
       </div>
 
-      <div class="progress-card" onclick="navigateTo('revisions')">
-        <div class="progress-info">
-          <div class="progress-circle">
-            <span id="progress-percent">70%</span>
+      <div class="section-block">
+        <div class="section-title">
+          <span>Question du Jour</span>
+          <span class="section-sub">Révision rapide</span>
+        </div>
+        <div class="spotlight-card">
+          <div class="spotlight-header">
+            <span class="tag-pill" id="qod-subject">Mathématiques</span>
+            <button class="action-chip chip-secondary" onclick="nextQuestionOfDay()">Autre question</button>
           </div>
-          <div>
-            <div class="progress-title">Ma progression</div>
-            <div class="progress-level" id="progress-level">Niveau : Très bon</div>
+          <p class="spotlight-q" id="qod-question"></p>
+          <div class="spotlight-ans" id="qod-answer"></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>Accès Rapide</span>
+          <span class="section-sub">8 matières • 20 / matière</span>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="navigateTo('cours')">
+            <div class="quick-icon">📚</div>
+            <div>
+              <div class="quick-label">Cours (160)</div>
+              <div class="quick-hint">20 par matière</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="navigateTo('videos')">
+            <div class="quick-icon">▶️</div>
+            <div>
+              <div class="quick-label">Vidéos (160)</div>
+              <div class="quick-hint">20 par matière</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="navigateTo('qcm')">
+            <div class="quick-icon">☑️</div>
+            <div>
+              <div class="quick-label">QCM (160)</div>
+              <div class="quick-hint">Catégories & score</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="navigateTo('pdf')">
+            <div class="quick-icon">📄</div>
+            <div>
+              <div class="quick-label">Lecteur PDF</div>
+              <div class="quick-hint">Clair + Watermark</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>Statistiques de Révision</span>
+          <span class="section-sub" id="home-level-label">Niveau : En cours</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-score">0</div>
+            <div class="stat-lbl">Points QCM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-favs">0</div>
+            <div class="stat-lbl">Favoris</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-phone">0</div>
+            <div class="stat-lbl">Fichiers local</div>
           </div>
         </div>
-        <div class="trophy">🏆</div>
       </div>
     </main>
 
-    <!-- COURS : 20 PAR MATIÈRE -->
+    <!-- 2. COURS : 20 PAR MATIÈRE -->
     <section id="screen-cours" class="screen">
       <div class="filter-tabs" id="cours-tabs">
         <button class="tab-btn active" onclick="filterCourses('maths', this)">Maths (20)</button>
@@ -650,24 +868,25 @@
         <button class="tab-btn" onclick="filterCourses('ses', this)">SES (20)</button>
         <button class="tab-btn" onclick="filterCourses('histgeo', this)">Histoire & Géo (20)</button>
       </div>
-
       <div id="courses-list" class="item-list"></div>
     </section>
 
-    <!-- STOCKAGE LOCAL DANS LE TÉLÉPHONE -->
-    <section id="screen-exercices" class="screen">
-      <div class="sim-card">
-        <h3>📱 Stockage Réservé à ce Téléphone</h3>
-        <p>Importez vos fichiers PDF ou vidéos depuis ce téléphone : ils restent stockés uniquement sur cet appareil.</p>
-        <input type="file" id="local-file-input" accept=".pdf,video/*" multiple style="display:none" onchange="importerFichiersTelephone(event)" />
-        <button class="cta-btn cta-blue" onclick="document.getElementById('local-file-input').click()">
-          📥 Importer PDF / Vidéo dans ce téléphone
-        </button>
+    <!-- 3. VIDÉOS : 20 PAR MATIÈRE -->
+    <section id="screen-videos" class="screen">
+      <div class="filter-tabs" id="videos-tabs">
+        <button class="tab-btn active" onclick="filterVideos('maths', this)">Maths (20)</button>
+        <button class="tab-btn" onclick="filterVideos('pc', this)">Physique-Chimie (20)</button>
+        <button class="tab-btn" onclick="filterVideos('svt', this)">SVT (20)</button>
+        <button class="tab-btn" onclick="filterVideos('philo', this)">Philosophie (20)</button>
+        <button class="tab-btn" onclick="filterVideos('francais', this)">Français (20)</button>
+        <button class="tab-btn" onclick="filterVideos('anglais', this)">Anglais (20)</button>
+        <button class="tab-btn" onclick="filterVideos('ses', this)">SES (20)</button>
+        <button class="tab-btn" onclick="filterVideos('histgeo', this)">Histoire & Géo (20)</button>
       </div>
-      <div id="local-files-list" class="item-list"></div>
+      <div id="videos-list" class="item-list"></div>
     </section>
 
-    <!-- QCM : 20 PAR MATIÈRE -->
+    <!-- 4. QCM : 20 PAR MATIÈRE -->
     <section id="screen-qcm" class="screen">
       <div class="filter-tabs" id="qcm-tabs">
         <button class="tab-btn active" onclick="filterQcm('all', this)">Toutes</button>
@@ -682,118 +901,103 @@
       </div>
 
       <div class="qcm-topbar">
-        <div class="timer-pill">⏱️ <span id="qcm-timer">30:00</span></div>
-        <div class="qcm-counter">Question <span id="qcm-index">1</span> / <span id="qcm-total">20</span></div>
+        <span class="pill-status">⏱️ <span id="qcm-timer">30:00</span></span>
+        <span class="pill-status">Q <span id="qcm-index">1</span> / <span id="qcm-total">160</span></span>
       </div>
 
-      <div class="qcm-card">
-        <span class="qcm-subject-tag" id="qcm-subject">Mathématiques</span>
-        <h2 id="qcm-question" class="qcm-question">Chargement...</h2>
-        <div id="qcm-options" class="qcm-options"></div>
-
-        <div id="qcm-feedback" class="qcm-feedback hidden"></div>
-        <div id="qcm-explanation" class="qcm-explanation hidden"></div>
+      <div class="qcm-box">
+        <span class="tag-pill" id="qcm-subject">Mathématiques</span>
+        <p class="qcm-q" id="qcm-question">Chargement...</p>
+        <div class="qcm-opts" id="qcm-options"></div>
+        <div class="qcm-feedback hidden" id="qcm-feedback"></div>
+        <div class="qcm-exp hidden" id="qcm-explanation"></div>
       </div>
 
-      <div class="qcm-actions">
-        <div class="qcm-nav-row">
-          <button class="cta-btn cta-dark" onclick="prevQuestion()">⬅️ Précédente</button>
-          <button class="cta-btn cta-blue" onclick="nextQuestion()">Suivante ➡️</button>
+      <div class="btn-row">
+        <button class="btn-full btn-dark" onclick="prevQuestion()">← Précédente</button>
+        <button class="btn-full btn-cyan" onclick="nextQuestion()">Suivante →</button>
+      </div>
+      <button class="btn-full btn-violet" onclick="toggleExplanation()">💡 Voir l'explication</button>
+    </section>
+
+    <!-- 5. LECTEUR PDF CLAIR + STOCKAGE LOCAL TÉLÉPHONE -->
+    <section id="screen-pdf" class="screen">
+      <div class="spotlight-card" style="margin-bottom:12px;">
+        <div class="section-title">
+          <span>Lecteur PDF Clair & Watermark</span>
+          <span class="section-sub">Tout Android</span>
         </div>
-        <button class="cta-btn cta-purple" onclick="toggleExplanation()">💡 Voir l'explication</button>
-      </div>
-    </section>
-
-    <!-- VIDÉOS : 20 PAR MATIÈRE -->
-    <section id="screen-videos" class="screen">
-      <div class="filter-tabs" id="videos-tabs">
-        <button class="tab-btn active" onclick="filterVideos('maths', this)">Maths (20)</button>
-        <button class="tab-btn" onclick="filterVideos('pc', this)">Physique-Chimie (20)</button>
-        <button class="tab-btn" onclick="filterVideos('svt', this)">SVT (20)</button>
-        <button class="tab-btn" onclick="filterVideos('philo', this)">Philosophie (20)</button>
-        <button class="tab-btn" onclick="filterVideos('francais', this)">Français (20)</button>
-        <button class="tab-btn" onclick="filterVideos('anglais', this)">Anglais (20)</button>
-        <button class="tab-btn" onclick="filterVideos('ses', this)">SES (20)</button>
-        <button class="tab-btn" onclick="filterVideos('histgeo', this)">Histoire & Géo (20)</button>
-      </div>
-
-      <div id="videos-list" class="item-list"></div>
-    </section>
-
-    <!-- LECTEUR PDF AVEC FILIGRANE -->
-    <section id="screen-sujets" class="screen">
-      <div class="sim-card">
-        <h3>🛡️ Lecteur PDF Sécurisé avec Watermark</h3>
-        <p>Choisissez un fichier PDF depuis ce téléphone pour l'ouvrir dans le lecteur protégé par filigrane :</p>
-        <input type="file" id="quick-pdf-input" accept="application/pdf" style="display:none" onchange="ouvrirPdfFichierLocal(event)" />
-        <button class="cta-btn cta-orange" onclick="document.getElementById('quick-pdf-input').click()">
+        <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.45; margin-bottom:10px;">
+          Ouvrez un fichier PDF depuis ce téléphone ou importez vos PDF/vidéos dans la mémoire locale de l'appareil.
+        </p>
+        <input type="file" id="pdf-picker" accept="application/pdf" style="display:none" onchange="handleQuickPdf(event)" />
+        <button class="btn-full btn-cyan" style="margin-bottom:8px;" onclick="document.getElementById('pdf-picker').click()">
           📄 Ouvrir un PDF avec Watermark
         </button>
-      </div>
-    </section>
-
-    <!-- SIMULATIONS -->
-    <section id="screen-simulations" class="screen">
-      <div class="sim-card">
-        <h3>🎯 Examen Blanc Bac Série S</h3>
-        <p>Entraînez-vous matière par matière avec 20 QCM dédiés dans chacune des 8 matières.</p>
-        <button class="cta-btn cta-orange" onclick="navigateTo('qcm')">
-          🚀 Aller aux QCM Série S
+        <input type="file" id="phone-media-picker" accept=".pdf,video/*" multiple style="display:none" onchange="handlePhoneImport(event)" />
+        <button class="btn-full btn-dark" onclick="document.getElementById('phone-media-picker').click()">
+          📱 Importer PDF / Vidéo (Stockage téléphone)
         </button>
       </div>
-    </section>
 
-    <!-- PROFIL -->
-    <section id="screen-revisions" class="screen">
-      <div class="sim-card">
-        <h3>📊 Suivi de Révision Série S</h3>
-        <p>Score QCM enregistré : <strong id="saved-score">0</strong> pts</p>
-        <p>Stockage : <strong>Local (Téléphone uniquement)</strong></p>
-        <button class="cta-btn cta-blue" onclick="resetProgress()">Réinitialiser ma progression</button>
+      <div class="section-title">
+        <span>Fichiers enregistrés sur ce téléphone</span>
       </div>
+      <div id="phone-media-list" class="item-list"></div>
     </section>
 
-    <!-- MODALE LECTEUR -->
-    <div id="reader-modal" class="modal hidden">
-      <div class="modal-content">
-        <div class="modal-header">
+    <!-- 6. FAVORIS -->
+    <section id="screen-favoris" class="screen">
+      <div class="section-title">
+        <span>Mes Favoris</span>
+        <span class="section-sub">Cours & Vidéos</span>
+      </div>
+      <div id="favoris-list" class="item-list"></div>
+    </section>
+
+    <!-- MODALE LECTEUR PDF / VIDÉO -->
+    <div id="reader-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
           <h3 id="modal-title">Lecteur</h3>
-          <button onclick="closeModal()" class="close-btn">✕</button>
+          <button class="icon-btn" onclick="closeModal()" aria-label="Fermer">✕</button>
         </div>
-        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-body"></div>
       </div>
     </div>
 
-    <div id="toast" class="toast hidden"></div>
+    <div id="toast" class="toast-msg hidden"></div>
 
-    <!-- NAVIGATION BAS -->
+    <!-- BARRE DE NAVIGATION BASSE (5 ONGLETS CLAIRS) -->
     <nav class="bottom-nav">
-      <button class="nav-item active" data-target="home" onclick="navigateTo('home', this)">
+      <button class="nav-btn active" data-target="home" onclick="navigateTo('home', this)">
         <span>🏠</span>
         <small>Accueil</small>
       </button>
-      <button class="nav-item" data-target="cours" onclick="navigateTo('cours', this)">
+      <button class="nav-btn" data-target="cours" onclick="navigateTo('cours', this)">
         <span>📚</span>
         <small>Cours</small>
       </button>
-      <button class="nav-item" data-target="qcm" onclick="navigateTo('qcm', this)">
-        <span>🏆</span>
-        <small>QCM</small>
-      </button>
-      <button class="nav-item" data-target="videos" onclick="navigateTo('videos', this)">
+      <button class="nav-btn" data-target="videos" onclick="navigateTo('videos', this)">
         <span>▶️</span>
         <small>Vidéos</small>
+      </button>
+      <button class="nav-btn" data-target="qcm" onclick="navigateTo('qcm', this)">
+        <span>☑️</span>
+        <small>QCM</small>
+      </button>
+      <button class="nav-btn" data-target="favoris" onclick="navigateTo('favoris', this)">
+        <span>❤️</span>
+        <small>Favoris</small>
       </button>
     </nav>
   </div>
 
   <script>
     /* =========================================================================
-       1. ESPACE DE RÉSERVE COMPLET (BASE DE DONNÉES DE CHAQUE MATIÈRE)
-          -> 20 COURS PAR MATIÈRE (8 MATIÈRES = 160 COURS)
-          -> 20 VIDÉOS PAR MATIÈRE (8 MATIÈRES = 160 VIDÉOS)
+       1. BASE DE RÉSERVE : 20 COURS ET 20 VIDÉOS PAR MATIÈRE (8 MATIÈRES)
        ========================================================================= */
-    const RESERVE_DATABASE = {
+    var RESERVE_DATABASE = {
       cours: {
         maths: [
           { num: 1,  titre: "Cours 1 : Nombres complexes (Forme algébrique & trigonométrique)", lien: "COLLER_LIEN_COURS_MATHS_01" },
@@ -815,7 +1019,7 @@
           { num: 17, titre: "Cours 17 : Nombres premiers et théorème de Bézout", lien: "COLLER_LIEN_COURS_MATHS_17" },
           { num: 18, titre: "Cours 18 : Géométrie dans l'espace (Produit scalaire)", lien: "COLLER_LIEN_COURS_MATHS_18" },
           { num: 19, titre: "Cours 19 : Droites et plans de l'espace", lien: "COLLER_LIEN_COURS_MATHS_19" },
-          { num: 20, titre: "Sujet : Bacc 2021 ", lien: "assets/Images/Mathématiques (série S ).pdf" }
+          { num: 20, titre: "Cours 20 : Similitudes planes directes", lien: "COLLER_LIEN_COURS_MATHS_20" }
         ],
         pc: [
           { num: 1,  titre: "Cours 1 : Cinématique du point matériel", lien: "COLLER_LIEN_COURS_PC_01" },
@@ -900,7 +1104,7 @@
           { num: 14, titre: "Cours 14 : Le roman et ses personnages", lien: "COLLER_LIEN_COURS_FRANCAIS_14" },
           { num: 15, titre: "Cours 15 : La poésie moderne et contemporaine", lien: "COLLER_LIEN_COURS_FRANCAIS_15" },
           { num: 16, titre: "Cours 16 : Le théâtre : texte et représentation", lien: "COLLER_LIEN_COURS_FRANCAIS_16" },
-          { num: 17, titre: "Cours 17 : Littérature francophone et malgache d'expression française", lien: "COLLER_LIEN_COURS_FRANCAIS_17" },
+          { num: 17, titre: "Cours 17 : Littérature francophone et malgache", lien: "COLLER_LIEN_COURS_FRANCAIS_17" },
           { num: 18, titre: "Cours 18 : Les accords grammaticaux complexes", lien: "COLLER_LIEN_COURS_FRANCAIS_18" },
           { num: 19, titre: "Cours 19 : Enrichir son vocabulaire argumentatif", lien: "COLLER_LIEN_COURS_FRANCAIS_19" },
           { num: 20, titre: "Cours 20 : Sujets types Bac Français corrigés", lien: "COLLER_LIEN_COURS_FRANCAIS_20" }
@@ -913,15 +1117,15 @@
           { num: 5,  titre: "Cours 5 : Conditional Sentences (Types 0, 1, 2, 3)", lien: "COLLER_LIEN_COURS_ANGLAIS_05" },
           { num: 6,  titre: "Cours 6 : Passive Voice", lien: "COLLER_LIEN_COURS_ANGLAIS_06" },
           { num: 7,  titre: "Cours 7 : Reported Speech", lien: "COLLER_LIEN_COURS_ANGLAIS_07" },
-          { num: 8,  titre: "Cours 8 : Relative Clauses (Who, Which, That, Whose)", lien: "COLLER_LIEN_COURS_ANGLAIS_08" },
+          { num: 8,  titre: "Cours 8 : Relative Clauses", lien: "COLLER_LIEN_COURS_ANGLAIS_08" },
           { num: 9,  titre: "Cours 9 : Comparatives and Superlatives", lien: "COLLER_LIEN_COURS_ANGLAIS_09" },
           { num: 10, titre: "Cours 10 : Gerunds vs Infinitives", lien: "COLLER_LIEN_COURS_ANGLAIS_10" },
           { num: 11, titre: "Cours 11 : Prepositions & Phrasal Verbs", lien: "COLLER_LIEN_COURS_ANGLAIS_11" },
           { num: 12, titre: "Cours 12 : Linking Words for Essay Writing", lien: "COLLER_LIEN_COURS_ANGLAIS_12" },
           { num: 13, titre: "Cours 13 : Writing an Argumentative Essay", lien: "COLLER_LIEN_COURS_ANGLAIS_13" },
           { num: 14, titre: "Cours 14 : Writing a Formal & Informal Letter", lien: "COLLER_LIEN_COURS_ANGLAIS_14" },
-          { num: 15, titre: "Cours 15 : Science, Technology & Environment Vocabulary", lien: "COLLER_LIEN_COURS_ANGLAIS_15" },
-          { num: 16, titre: "Cours 16 : Health, Education & Society Vocabulary", lien: "COLLER_LIEN_COURS_ANGLAIS_16" },
+          { num: 15, titre: "Cours 15 : Science, Technology & Environment", lien: "COLLER_LIEN_COURS_ANGLAIS_15" },
+          { num: 16, titre: "Cours 16 : Health, Education & Society", lien: "COLLER_LIEN_COURS_ANGLAIS_16" },
           { num: 17, titre: "Cours 17 : Word Formation (Prefixes & Suffixes)", lien: "COLLER_LIEN_COURS_ANGLAIS_17" },
           { num: 18, titre: "Cours 18 : Asking & Answering Questions", lien: "COLLER_LIEN_COURS_ANGLAIS_18" },
           { num: 19, titre: "Cours 19 : Common Mistakes to Avoid at the Bac", lien: "COLLER_LIEN_COURS_ANGLAIS_19" },
@@ -932,7 +1136,7 @@
           { num: 2,  titre: "Cours 2 : Les fluctuations économiques et les crises", lien: "COLLER_LIEN_COURS_SES_02" },
           { num: 3,  titre: "Cours 3 : Le marché, l'offre et la demande", lien: "COLLER_LIEN_COURS_SES_03" },
           { num: 4,  titre: "Cours 4 : La concurrence parfaite et imparfaite", lien: "COLLER_LIEN_COURS_SES_04" },
-          { num: 5,  titre: "Cours 5 : Les défaillances du marché et l'intervention de l'État", lien: "COLLER_LIEN_COURS_SES_05" },
+          { num: 5,  titre: "Cours 5 : Les défaillances du marché et l'État", lien: "COLLER_LIEN_COURS_SES_05" },
           { num: 6,  titre: "Cours 6 : La monnaie et le financement de l'économie", lien: "COLLER_LIEN_COURS_SES_06" },
           { num: 7,  titre: "Cours 7 : Les politiques budgétaires et monétaires", lien: "COLLER_LIEN_COURS_SES_07" },
           { num: 8,  titre: "Cours 8 : Le commerce international et la mondialisation", lien: "COLLER_LIEN_COURS_SES_08" },
@@ -953,7 +1157,7 @@
           { num: 1,  titre: "Cours 1 : Le monde au lendemain de la Seconde Guerre mondiale", lien: "COLLER_LIEN_COURS_HISTGEO_01" },
           { num: 2,  titre: "Cours 2 : La Guerre froide et la bipolarisation (1947-1991)", lien: "COLLER_LIEN_COURS_HISTGEO_02" },
           { num: 3,  titre: "Cours 3 : La décolonisation et l'émergence du Tiers-Monde", lien: "COLLER_LIEN_COURS_HISTGEO_03" },
-          { num: 4,  titre: "Cours 4 : Madagascar de la colonisation à l'indépendance (1960)", lien: "COLLER_LIEN_COURS_HISTGEO_04" },
+          { num: 4,  titre: "Cours 4 : Madagascar de la colonisation à l'indépendance", lien: "COLLER_LIEN_COURS_HISTGEO_04" },
           { num: 5,  titre: "Cours 5 : Les Républiques à Madagascar depuis 1960", lien: "COLLER_LIEN_COURS_HISTGEO_05" },
           { num: 6,  titre: "Cours 6 : La fin de la Guerre froide et le nouvel ordre mondial", lien: "COLLER_LIEN_COURS_HISTGEO_06" },
           { num: 7,  titre: "Cours 7 : Les grandes puissances mondiales contemporaines", lien: "COLLER_LIEN_COURS_HISTGEO_07" },
@@ -1155,86 +1359,71 @@
     /* =========================================================================
        2. STOCKAGE LOCAL DÉDIÉ AU TÉLÉPHONE (INDEXEDDB)
        ========================================================================= */
-    let db = null;
-    const DB_NAME = 'BacSerieS_PhoneStorage_DB';
-    const STORE_NAME = 'phone_media';
+    var db = null;
+    var DB_NAME = 'ReserveApp_PhoneStorage_V1';
+    var STORE_NAME = 'phone_files';
 
     function initPhoneStorage() {
-      return new Promise((resolve) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
+      return new Promise(function(resolve) {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        var req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function(e) {
+          var database = e.target.result;
           if (!database.objectStoreNames.contains(STORE_NAME)) {
             database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
           }
         };
-        req.onsuccess = (e) => {
+        req.onsuccess = function(e) {
           db = e.target.result;
           resolve(db);
         };
-        req.onerror = () => resolve(null);
+        req.onerror = function() {
+          resolve(null);
+        };
       });
     }
 
-    async function saveMediaToPhone(name, mimeType, blob) {
-      if (!db) await initPhoneStorage();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
+    function saveMediaToPhone(name, mimeType, blob) {
+      return new Promise(function(resolve) {
+        if (!db) { resolve(false); return; }
+        var tx = db.transaction(STORE_NAME, 'readwrite');
         tx.objectStore(STORE_NAME).add({
-          name,
-          mimeType,
-          blob,
-          deviceBound: true,
+          name: name,
+          mimeType: mimeType,
+          blob: blob,
           createdAt: new Date().toLocaleDateString('fr-FR')
         });
-        tx.oncomplete = () => resolve(true);
+        tx.oncomplete = function() { resolve(true); };
       });
     }
 
-    async function getAllPhoneMedia() {
-      if (!db) await initPhoneStorage();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => resolve(req.result || []);
+    function getAllPhoneMedia() {
+      return new Promise(function(resolve) {
+        if (!db) { resolve([]); return; }
+        var tx = db.transaction(STORE_NAME, 'readonly');
+        var req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = function() { resolve(req.result || []); };
+        req.onerror = function() { resolve([]); };
       });
     }
 
-    async function deletePhoneMedia(id) {
-      if (!db) await initPhoneStorage();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
+    function deletePhoneMedia(id) {
+      return new Promise(function(resolve) {
+        if (!db) { resolve(false); return; }
+        var tx = db.transaction(STORE_NAME, 'readwrite');
         tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve(true);
+        tx.oncomplete = function() { resolve(true); };
       });
     }
 
     /* =========================================================================
-       3. ÉTAT COURS / VIDÉOS (CHARGÉ DEPUIS RESERVE_DATABASE)
+       3. ÉTAT, COURS, VIDÉOS, QCM & FAVORIS
        ========================================================================= */
-    const MATIERES_LISTE = ['maths', 'pc', 'svt', 'philo', 'francais', 'anglais', 'ses', 'histgeo'];
-    const STORAGE_COURS_KEY = 'bac_s_reserve_cours_v4';
-    const STORAGE_VIDEOS_KEY = 'bac_s_reserve_videos_v4';
-
-    let COURS_DATA = JSON.parse(localStorage.getItem(STORAGE_COURS_KEY) || 'null') || JSON.parse(JSON.stringify(RESERVE_DATABASE.cours));
-    let VIDEOS_DATA = JSON.parse(localStorage.getItem(STORAGE_VIDEOS_KEY) || 'null') || JSON.parse(JSON.stringify(RESERVE_DATABASE.videos));
-    let currentCoursMatiere = 'maths';
-    let currentVideoMatiere = 'maths';
-    let editingCoursIndex = null;
-    let editingVideoIndex = null;
-
-    function saveCoursState() {
-      localStorage.setItem(STORAGE_COURS_KEY, JSON.stringify(COURS_DATA));
-    }
-
-    function saveVideosState() {
-      localStorage.setItem(STORAGE_VIDEOS_KEY, JSON.stringify(VIDEOS_DATA));
-    }
-
-    /* =========================================================================
-       4. 20 QCM PAR MATIÈRE (8 MATIÈRES = 160 QUESTIONS)
-       ========================================================================= */
-    const LABELS_MATIERES = {
+    var MATIERES_LISTE = ['maths', 'pc', 'svt', 'philo', 'francais', 'anglais', 'ses', 'histgeo'];
+    var LABELS_MATIERES = {
       maths: 'Mathématiques',
       pc: 'Physique-Chimie',
       svt: 'SVT',
@@ -1245,167 +1434,270 @@
       histgeo: 'Histoire & Géographie'
     };
 
-    const QCM_TEMPLATES = {
+    var COURS_DATA = JSON.parse(safeGetItem('reserve_cours_v5') || 'null') || JSON.parse(JSON.stringify(RESERVE_DATABASE.cours));
+    var VIDEOS_DATA = JSON.parse(safeGetItem('reserve_videos_v5') || 'null') || JSON.parse(JSON.stringify(RESERVE_DATABASE.videos));
+    var FAVORIS_DATA = JSON.parse(safeGetItem('reserve_favs_v5') || '[]');
+
+    var currentCoursMatiere = 'maths';
+    var currentVideoMatiere = 'maths';
+    var editingCoursIndex = null;
+    var editingVideoIndex = null;
+
+    var QCM_TEMPLATES = {
       maths: {
-        q: (n) => `[Maths QCM ${n}] Quelle est la dérivée de f(x) = ln(x² + 1) ?`,
+        q: function(n) { return '[Maths QCM ' + n + '] Quelle est la dérivée de f(x) = ln(x² + 1) ?'; },
         opts: ['2x / (x² + 1)', '1 / (x² + 1)', '2x · ln(x² + 1)', 'x²'],
         ans: 0,
-        exp: 'La dérivée de ln(u) est u\'/u, soit 2x / (x² + 1).'
+        exp: "La dérivée de ln(u) est u'/u, soit 2x / (x² + 1)."
       },
       pc: {
-        q: (n) => `[Physique-Chimie QCM ${n}] Quelle est la constante de temps τ d'un dipôle RC ?`,
+        q: function(n) { return '[Physique-Chimie QCM ' + n + "] Quelle est la constante de temps τ d'un dipôle RC ?"; },
         opts: ['τ = R × C', 'τ = R / C', 'τ = C / R', 'τ = R + C'],
         ans: 0,
-        exp: 'La constante de temps d\'un circuit RC vaut τ = R × C.'
+        exp: "La constante de temps d'un dipôle RC vaut τ = R × C."
       },
       svt: {
-        q: (n) => `[SVT QCM ${n}] Quelle étape sépare les chromatides sœurs lors de la mitose ?`,
+        q: function(n) { return '[SVT QCM ' + n + '] Quelle étape sépare les chromatides sœurs lors de la mitose ?'; },
         opts: ['Anaphase', 'Prophase', 'Métaphase', 'Télophase'],
         ans: 0,
-        exp: 'Durant l\'anaphase, les chromatides sœurs se séparent et migrent vers les pôles.'
+        exp: "Durant l'anaphase, les chromatides sœurs se séparent vers les pôles opposés."
       },
       philo: {
-        q: (n) => `[Philosophie QCM ${n}] Selon Descartes, quel est le fondement de la certitude ?`,
-        opts: ['Le Cogito ("Je pense, donc je suis")', 'Le hasard absolu', 'La coutume seule', 'L\'opinion commune'],
+        q: function(n) { return '[Philosophie QCM ' + n + '] Selon Descartes, quel est le fondement de la certitude ?'; },
+        opts: ['Le Cogito ("Je pense, donc je suis")', 'Le hasard absolu', 'La coutume seule', "L'opinion commune"],
         ans: 0,
-        exp: 'Le Cogito cartésien établit l\'existence du sujet pensant au cœur du doute.'
+        exp: "Le Cogito établit l'existence du sujet pensant au cœur même du doute."
       },
       francais: {
-        q: (n) => `[Français QCM ${n}] Quelle figure de style réunit deux termes opposés ?`,
-        opts: ['L\'oxymore', 'La comparaison', 'L\'énumération', 'La gradation'],
+        q: function(n) { return '[Français QCM ' + n + '] Quelle figure de style réunit deux termes opposés ?'; },
+        opts: ["L'oxymore", 'La comparaison', "L'énumération", 'La gradation'],
         ans: 0,
-        exp: 'L\'oxymore rapproche deux mots de sens contradictoire dans une même expression.'
+        exp: "L'oxymore rapproche deux termes contradictoires dans une même expression."
       },
       anglais: {
-        q: (n) => `[Anglais QCM ${n}] Choose the correct form: "If I ___ harder, I would succeed."`,
+        q: function(n) { return '[Anglais QCM ' + n + '] Choose the correct form: "If I ___ harder, I would succeed."'; },
         opts: ['studied', 'study', 'will study', 'am study'],
         ans: 0,
         exp: 'Second conditional uses Past Simple after "If" and "would + base verb".'
       },
       ses: {
-        q: (n) => `[SES QCM ${n}] Quel indicateur mesure principalement la production de richesses d'un pays ?`,
-        opts: ['Le PIB', 'L\'indice de Gini seul', 'La balance commerciale', 'Le taux d\'escompte'],
+        q: function(n) { return "[SES QCM " + n + "] Quel indicateur mesure principalement la production de richesses d'un pays ?"; },
+        opts: ['Le PIB', "L'indice de Gini seul", 'La balance commerciale', "Le taux d'escompte"],
         ans: 0,
         exp: 'Le Produit Intérieur Brut (PIB) mesure la valeur ajoutée produite sur un territoire.'
       },
       histgeo: {
-        q: (n) => `[Histoire & Géo QCM ${n}] Quel événement marque la fin officielle de la Seconde Guerre mondiale en Europe ?`,
-        opts: ['La capitulation de l\'Allemagne en mai 1945', 'Le traité de Versailles', 'La chute du mur de Berlin', 'L\'armistice de 1918'],
+        q: function(n) { return '[Histoire & Géo QCM ' + n + '] Quel événement marque la fin officielle de la Seconde Guerre mondiale en Europe ?'; },
+        opts: ["La capitulation de l'Allemagne en mai 1945", 'Le traité de Versailles', 'La chute du mur de Berlin', "L'armistice de 1918"],
         ans: 0,
-        exp: 'La capitulation allemande a été signée en mai 1945.'
+        exp: "La capitulation allemande a été signée en mai 1945."
       }
     };
 
-    const QCM_BANK = MATIERES_LISTE.flatMap((mat) =>
-      Array.from({ length: 20 }, (_, i) => {
-        const num = i + 1;
-        const tpl = QCM_TEMPLATES[mat];
-        return {
-          cat: mat,
-          matiere: LABELS_MATIERES[mat],
-          question: tpl.q(num),
+    var QCM_BANK = [];
+    for (var mIdx = 0; mIdx < MATIERES_LISTE.length; mIdx++) {
+      var matKey = MATIERES_LISTE[mIdx];
+      var tpl = QCM_TEMPLATES[matKey];
+      for (var qNum = 1; qNum <= 20; qNum++) {
+        QCM_BANK.push({
+          cat: matKey,
+          matiere: LABELS_MATIERES[matKey],
+          question: tpl.q(qNum),
           options: tpl.opts,
           answer: tpl.ans,
           explanation: tpl.exp
-        };
-      })
-    );
+        });
+      }
+    }
 
-    /* =========================================================================
-       5. ÉTAT & FONCTIONS PRINCIPALES
-       ========================================================================= */
-    let activeQcmList = [...QCM_BANK];
-    let currentQcmIndex = 0;
-    let qcmAnswered = false;
-    let score = parseInt(localStorage.getItem('bac_s_score') || '0', 10);
-    let timerSeconds = 30 * 60;
-    let timerInterval = null;
-    let activeBlobUrls = [];
+    var activeQcmList = QCM_BANK.slice();
+    var currentQcmIndex = 0;
+    var qcmAnswered = false;
+    var score = parseInt(safeGetItem('reserve_score_v5') || '0', 10) || 0;
+    var timerSeconds = 30 * 60;
+    var timerInterval = null;
+    var qodIndex = 0;
+    var activeBlobUrls = [];
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      await initPhoneStorage();
-      renderCourses('maths');
-      renderVideos('maths');
-      renderPhoneMediaList();
-      loadQuestion(0);
-      updateScoreUI();
+    document.addEventListener('DOMContentLoaded', function() {
+      initPhoneStorage().then(function() {
+        renderCourses('maths');
+        renderVideos('maths');
+        renderPhoneMediaList();
+        renderFavoris();
+        loadQuestion(0);
+        renderQuestionOfDay(0);
+        refreshStats();
+      });
     });
 
-    function navigateTo(screenName, navBtn = null) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(`screen-${screenName}`);
+    function safeGetItem(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeSetItem(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function navigateTo(screenName, navBtn) {
+      var screens = document.querySelectorAll('.screen');
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].classList.remove('active');
+      }
+      var target = document.getElementById('screen-' + screenName);
       if (target) target.classList.add('active');
 
-      const titles = {
-        home: 'S – Meilleur des Meilleurs',
-        cours: 'Cours Série S (20 / matière)',
-        exercices: 'Stockage Téléphone',
-        qcm: 'QCM Série S (20 / matière)',
-        videos: 'Vidéos Série S (20 / matière)',
-        sujets: 'Lecteur PDF Watermark',
-        simulations: 'Simulations d\'examens',
-        revisions: 'Profil & Révisions'
+      var titles = {
+        home: 'Accueil',
+        cours: 'Cours (20 / matière)',
+        videos: 'Vidéos (20 / matière)',
+        qcm: 'QCM (20 / matière)',
+        pdf: 'Lecteur PDF & Stockage',
+        favoris: 'Favoris'
       };
-      document.getElementById('header-title').textContent = titles[screenName] || 'Série S';
+      document.getElementById('header-title').textContent = titles[screenName] || 'Espace Réserve';
 
-      const backBtn = document.getElementById('btn-back');
+      var backBtn = document.getElementById('btn-back');
       if (screenName === 'home') {
         backBtn.classList.add('hidden');
       } else {
         backBtn.classList.remove('hidden');
-        backBtn.onclick = () => navigateTo('home');
+        backBtn.onclick = function() { navigateTo('home'); };
       }
 
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      var navBtns = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < navBtns.length; j++) {
+        navBtns[j].classList.remove('active');
+      }
       if (navBtn) {
         navBtn.classList.add('active');
       } else {
-        const matchingNav = document.querySelector(`.nav-item[data-target="${screenName}"]`);
-        if (matchingNav) matchingNav.classList.add('active');
+        var matching = document.querySelector('.nav-btn[data-target="' + screenName + '"]');
+        if (matching) matching.classList.add('active');
       }
 
       if (screenName === 'qcm' && !timerInterval) startTimer();
-      if (screenName === 'exercices') renderPhoneMediaList();
+      if (screenName === 'favoris') renderFavoris();
+      if (screenName === 'pdf') renderPhoneMediaList();
+      if (screenName === 'home') refreshStats();
     }
 
+    /* QUESTION DU JOUR */
+    function renderQuestionOfDay(idx) {
+      var item = QCM_BANK[idx % QCM_BANK.length];
+      document.getElementById('qod-subject').textContent = item.matiere;
+      document.getElementById('qod-question').textContent = item.question;
+      document.getElementById('qod-answer').textContent = 'Réponse : ' + item.options[item.answer] + ' — ' + item.explanation;
+    }
+
+    function nextQuestionOfDay() {
+      qodIndex = (qodIndex + 7) % QCM_BANK.length;
+      renderQuestionOfDay(qodIndex);
+    }
+
+    /* RECHERCHE GLOBALE */
+    function handleGlobalSearch(query) {
+      var clean = String(query || '').trim().toLowerCase();
+      var block = document.getElementById('search-results-block');
+      var list = document.getElementById('search-results-list');
+      var countEl = document.getElementById('search-count');
+
+      if (!clean) {
+        block.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      var matches = [];
+      for (var i = 0; i < MATIERES_LISTE.length; i++) {
+        var m = MATIERES_LISTE[i];
+        var cArr = COURS_DATA[m] || [];
+        for (var a = 0; a < cArr.length; a++) {
+          if (cArr[a].titre.toLowerCase().indexOf(clean) !== -1) {
+            matches.push({ type: 'cours', matiere: m, titre: cArr[a].titre, lien: cArr[a].lien });
+          }
+        }
+        var vArr = VIDEOS_DATA[m] || [];
+        for (var b = 0; b < vArr.length; b++) {
+          if (vArr[b].titre.toLowerCase().indexOf(clean) !== -1) {
+            matches.push({ type: 'video', matiere: m, titre: vArr[b].titre, lien: vArr[b].lien });
+          }
+        }
+      }
+
+      block.classList.remove('hidden');
+      countEl.textContent = matches.length + ' trouvé(s)';
+
+      if (matches.length === 0) {
+        list.innerHTML = '<div class="entry-card"><span class="entry-title">Aucun résultat trouvé.</span></div>';
+        return;
+      }
+
+      var sliced = matches.slice(0, 15);
+      list.innerHTML = sliced.map(function(item) {
+        var openAction = item.type === 'cours'
+          ? 'ouvrirPdfAvecWatermark(\'' + escapeJs(item.titre) + '\', \'' + escapeJs(item.lien) + '\')'
+          : 'ouvrirLecteurVideo(\'' + escapeJs(item.titre) + '\', \'' + escapeJs(item.lien) + '\')';
+        return (
+          '<div class="entry-card">' +
+            '<div class="entry-top">' +
+              '<div class="entry-left">' +
+                '<div class="entry-num">' + (item.type === 'cours' ? 'PDF' : '▶') + '</div>' +
+                '<div class="entry-title">' + escapeHtml(item.titre) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              '<button class="action-chip chip-primary" onclick="' + openAction + '">Ouvrir</button>' +
+              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(item.lien) + '\')">Copier lien</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    /* COURS */
     function renderCourses(matiere) {
       currentCoursMatiere = matiere;
-      const list = document.getElementById('courses-list');
-      const items = COURS_DATA[matiere] || [];
+      var list = document.getElementById('courses-list');
+      var items = COURS_DATA[matiere] || [];
 
-      list.innerHTML = items.map((item, idx) => {
-        const isEditing = editingCoursIndex === idx;
-        return `
-          <div class="course-card">
-            <div class="course-header">
-              <div class="course-num">${item.num}</div>
-              <div class="course-title-text">${escapeHtml(item.titre)}</div>
-            </div>
+      list.innerHTML = items.map(function(item, idx) {
+        var isEditing = editingCoursIndex === idx;
+        var favKey = 'cours_' + matiere + '_' + item.num;
+        var isFav = FAVORIS_DATA.some(function(f) { return f.key === favKey; });
 
-            ${isEditing ? `
-              <div class="inline-edit-group">
-                <input type="text" id="edit-cours-titre-${idx}" class="inline-input" value="${escapeAttr(item.titre)}" placeholder="Modifier le titre du cours..." />
-                <input type="text" id="edit-cours-lien-${idx}" class="inline-input" value="${escapeAttr(item.lien)}" placeholder="Coller le lien du cours..." />
-                <button class="mini-btn btn-save" onclick="validerEditionCours(${idx})">💾 Enregistrer titre & lien</button>
-              </div>
-            ` : `
-              <input type="text" class="inline-input" value="${escapeAttr(item.lien)}" onchange="mettreAJourLienCoursDirect(${idx}, this.value)" placeholder="Coller un lien ici..." />
-            `}
-
-            <div class="card-actions">
-              <button class="mini-btn btn-open" onclick="ouvrirPdfAvecWatermark('${escapeJs(item.titre)}', '${escapeJs(item.lien)}')">📖 Lire PDF</button>
-              <button class="mini-btn btn-copy" onclick="copierLien('${escapeJs(item.lien)}')">📋 Copier lien</button>
-              <button class="mini-btn btn-edit" onclick="basculerEditionCours(${idx})">${isEditing ? '✖ Annuler' : '✏️ Modifier titre'}</button>
-            </div>
-          </div>
-        `;
+        return (
+          '<div class="entry-card">' +
+            '<div class="entry-top">' +
+              '<div class="entry-left">' +
+                '<div class="entry-num">' + item.num + '</div>' +
+                '<div class="entry-title">' + escapeHtml(item.titre) + '</div>' +
+              '</div>' +
+              '<button class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFavori(\'' + escapeJs(favKey) + '\', \'cours\', \'' + escapeJs(matiere) + '\', ' + idx + ')">♥</button>' +
+            '</div>' +
+            (isEditing
+              ? '<div class="edit-panel">' +
+                  '<input type="text" id="edit-c-titre-' + idx + '" class="inline-input" value="' + escapeAttr(item.titre) + '" placeholder="Titre du cours..." />' +
+                  '<input type="text" id="edit-c-lien-' + idx + '" class="inline-input" value="' + escapeAttr(item.lien) + '" placeholder="Lien du cours..." />' +
+                  '<button class="action-chip chip-save" onclick="validerEditionCours(' + idx + ')">Enregistrer titre & lien</button>' +
+                '</div>'
+              : '<input type="text" class="inline-input" value="' + escapeAttr(item.lien) + '" onchange="mettreAJourLienCoursDirect(' + idx + ', this.value)" placeholder="Coller un lien ici..." />'
+            ) +
+            '<div class="card-actions">' +
+              '<button class="action-chip chip-primary" onclick="ouvrirPdfAvecWatermark(\'' + escapeJs(item.titre) + '\', \'' + escapeJs(item.lien) + '\')">Lire PDF</button>' +
+              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(item.lien) + '\')">Copier lien</button>' +
+              '<button class="action-chip chip-edit" onclick="basculerEditionCours(' + idx + ')">' + (isEditing ? 'Annuler' : 'Modifier titre') + '</button>' +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
     }
 
     function filterCourses(matiere, btn) {
       editingCoursIndex = null;
-      document.querySelectorAll('#cours-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      var tabs = document.querySelectorAll('#cours-tabs .tab-btn');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      if (btn) btn.classList.add('active');
       renderCourses(matiere);
     }
 
@@ -1415,64 +1707,65 @@
     }
 
     function validerEditionCours(idx) {
-      const titreInput = document.getElementById(`edit-cours-titre-${idx}`);
-      const lienInput = document.getElementById(`edit-cours-lien-${idx}`);
-      if (titreInput && titreInput.value.trim()) {
-        COURS_DATA[currentCoursMatiere][idx].titre = titreInput.value.trim();
-      }
-      if (lienInput) {
-        COURS_DATA[currentCoursMatiere][idx].lien = lienInput.value.trim();
-      }
-      saveCoursState();
+      var tInp = document.getElementById('edit-c-titre-' + idx);
+      var lInp = document.getElementById('edit-c-lien-' + idx);
+      if (tInp && tInp.value.trim()) COURS_DATA[currentCoursMatiere][idx].titre = tInp.value.trim();
+      if (lInp) COURS_DATA[currentCoursMatiere][idx].lien = lInp.value.trim();
+      safeSetItem('reserve_cours_v5', JSON.stringify(COURS_DATA));
       editingCoursIndex = null;
-      showToast('Titre et lien enregistrés !');
+      showToast('Cours enregistré');
       renderCourses(currentCoursMatiere);
     }
 
     function mettreAJourLienCoursDirect(idx, val) {
-      COURS_DATA[currentCoursMatiere][idx].lien = val.trim();
-      saveCoursState();
-      showToast('Lien mis à jour !');
+      COURS_DATA[currentCoursMatiere][idx].lien = String(val || '').trim();
+      safeSetItem('reserve_cours_v5', JSON.stringify(COURS_DATA));
+      showToast('Lien cours mis à jour');
     }
 
+    /* VIDÉOS */
     function renderVideos(matiere) {
       currentVideoMatiere = matiere;
-      const list = document.getElementById('videos-list');
-      const items = VIDEOS_DATA[matiere] || [];
+      var list = document.getElementById('videos-list');
+      var items = VIDEOS_DATA[matiere] || [];
 
-      list.innerHTML = items.map((v, idx) => {
-        const isEditing = editingVideoIndex === idx;
-        return `
-          <div class="course-card">
-            <div class="course-header">
-              <div class="course-num">▶ ${v.num}</div>
-              <div class="course-title-text">${escapeHtml(v.titre)}</div>
-            </div>
+      list.innerHTML = items.map(function(v, idx) {
+        var isEditing = editingVideoIndex === idx;
+        var favKey = 'video_' + matiere + '_' + v.num;
+        var isFav = FAVORIS_DATA.some(function(f) { return f.key === favKey; });
 
-            ${isEditing ? `
-              <div class="inline-edit-group">
-                <input type="text" id="edit-video-titre-${idx}" class="inline-input" value="${escapeAttr(v.titre)}" placeholder="Modifier le titre de la vidéo..." />
-                <input type="text" id="edit-video-lien-${idx}" class="inline-input" value="${escapeAttr(v.lien)}" placeholder="Coller le lien de la vidéo..." />
-                <button class="mini-btn btn-save" onclick="validerEditionVideo(${idx})">💾 Enregistrer titre & lien</button>
-              </div>
-            ` : `
-              <input type="text" class="inline-input" value="${escapeAttr(v.lien)}" onchange="mettreAJourLienVideoDirect(${idx}, this.value)" placeholder="Coller un lien vidéo ici..." />
-            `}
-
-            <div class="card-actions">
-              <button class="mini-btn btn-open" onclick="ouvrirLecteurVideo('${escapeJs(v.titre)}', '${escapeJs(v.lien)}')">▶️ Lire Vidéo</button>
-              <button class="mini-btn btn-copy" onclick="copierLien('${escapeJs(v.lien)}')">📋 Copier lien</button>
-              <button class="mini-btn btn-edit" onclick="basculerEditionVideo(${idx})">${isEditing ? '✖ Annuler' : '✏️ Modifier titre'}</button>
-            </div>
-          </div>
-        `;
+        return (
+          '<div class="entry-card">' +
+            '<div class="entry-top">' +
+              '<div class="entry-left">' +
+                '<div class="entry-num">▶ ' + v.num + '</div>' +
+                '<div class="entry-title">' + escapeHtml(v.titre) + '</div>' +
+              '</div>' +
+              '<button class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFavori(\'' + escapeJs(favKey) + '\', \'video\', \'' + escapeJs(matiere) + '\', ' + idx + ')">♥</button>' +
+            '</div>' +
+            (isEditing
+              ? '<div class="edit-panel">' +
+                  '<input type="text" id="edit-v-titre-' + idx + '" class="inline-input" value="' + escapeAttr(v.titre) + '" placeholder="Titre de la vidéo..." />' +
+                  '<input type="text" id="edit-v-lien-' + idx + '" class="inline-input" value="' + escapeAttr(v.lien) + '" placeholder="Lien de la vidéo..." />' +
+                  '<button class="action-chip chip-save" onclick="validerEditionVideo(' + idx + ')">Enregistrer titre & lien</button>' +
+                '</div>'
+              : '<input type="text" class="inline-input" value="' + escapeAttr(v.lien) + '" onchange="mettreAJourLienVideoDirect(' + idx + ', this.value)" placeholder="Coller un lien vidéo ici..." />'
+            ) +
+            '<div class="card-actions">' +
+              '<button class="action-chip chip-primary" onclick="ouvrirLecteurVideo(\'' + escapeJs(v.titre) + '\', \'' + escapeJs(v.lien) + '\')">Lire Vidéo</button>' +
+              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(v.lien) + '\')">Copier lien</button>' +
+              '<button class="action-chip chip-edit" onclick="basculerEditionVideo(' + idx + ')">' + (isEditing ? 'Annuler' : 'Modifier titre') + '</button>' +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
     }
 
     function filterVideos(matiere, btn) {
       editingVideoIndex = null;
-      document.querySelectorAll('#videos-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      var tabs = document.querySelectorAll('#videos-tabs .tab-btn');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      if (btn) btn.classList.add('active');
       renderVideos(matiere);
     }
 
@@ -1482,207 +1775,266 @@
     }
 
     function validerEditionVideo(idx) {
-      const titreInput = document.getElementById(`edit-video-titre-${idx}`);
-      const lienInput = document.getElementById(`edit-video-lien-${idx}`);
-      if (titreInput && titreInput.value.trim()) {
-        VIDEOS_DATA[currentVideoMatiere][idx].titre = titreInput.value.trim();
-      }
-      if (lienInput) {
-        VIDEOS_DATA[currentVideoMatiere][idx].lien = lienInput.value.trim();
-      }
-      saveVideosState();
+      var tInp = document.getElementById('edit-v-titre-' + idx);
+      var lInp = document.getElementById('edit-v-lien-' + idx);
+      if (tInp && tInp.value.trim()) VIDEOS_DATA[currentVideoMatiere][idx].titre = tInp.value.trim();
+      if (lInp) VIDEOS_DATA[currentVideoMatiere][idx].lien = lInp.value.trim();
+      safeSetItem('reserve_videos_v5', JSON.stringify(VIDEOS_DATA));
       editingVideoIndex = null;
-      showToast('Titre et lien vidéo enregistrés !');
+      showToast('Vidéo enregistrée');
       renderVideos(currentVideoMatiere);
     }
 
     function mettreAJourLienVideoDirect(idx, val) {
-      VIDEOS_DATA[currentVideoMatiere][idx].lien = val.trim();
-      saveVideosState();
-      showToast('Lien vidéo mis à jour !');
+      VIDEOS_DATA[currentVideoMatiere][idx].lien = String(val || '').trim();
+      safeSetItem('reserve_videos_v5', JSON.stringify(VIDEOS_DATA));
+      showToast('Lien vidéo mis à jour');
     }
 
-    function ouvrirPdfAvecWatermark(titre, urlOrBlobUrl) {
-      const safeSrc = urlOrBlobUrl.includes('#')
-        ? `${urlOrBlobUrl}&toolbar=0&navpanes=0`
-        : `${urlOrBlobUrl}#toolbar=0&navpanes=0`;
-
-      const watermarkTags = Array.from({ length: 8 }, () =>
-        `<div class="watermark-tag">SÉRIE S • BAC MADA<br>LECTURE TÉLÉPHONE</div>`
-      ).join('');
-
-      openModal(titre, `
-        <div class="pdf-viewer-box">
-          <div class="watermark-layer">${watermarkTags}</div>
-          <embed class="pdf-frame" src="${safeSrc}" type="application/pdf" />
-        </div>
-        <p style="margin-top:8px; font-size:0.75rem; color:#64748b;">
-          Filigrane actif sur cet appareil.
-        </p>
-      `);
-    }
-
-    function ouvrirLecteurVideo(titre, urlOrBlobUrl) {
-      const isDirectVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(urlOrBlobUrl) || urlOrBlobUrl.startsWith('blob:');
-      const playerHtml = isDirectVideo
-        ? `<video controls autoplay playsinline controlsList="nodownload" src="${urlOrBlobUrl}"></video>`
-        : `<iframe src="${urlOrBlobUrl}" allowfullscreen></iframe>`;
-
-      openModal(titre, `
-        <div class="video-player-box">${playerHtml}</div>
-        <p style="margin-top:8px; font-size:0.78rem; color:#475569;">
-          Lecture vidéo intégrée • Série S Madagascar.
-        </p>
-      `);
-    }
-
-    async function importerFichiersTelephone(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-      for (const file of files) {
-        await saveMediaToPhone(file.name, file.type || 'application/octet-stream', file);
+    /* FAVORIS */
+    function toggleFavori(key, kind, matiere, idx) {
+      var exists = FAVORIS_DATA.some(function(f) { return f.key === key; });
+      if (exists) {
+        FAVORIS_DATA = FAVORIS_DATA.filter(function(f) { return f.key !== key; });
+        showToast('Retiré des favoris');
+      } else {
+        var src = (kind === 'cours' ? COURS_DATA[matiere][idx] : VIDEOS_DATA[matiere][idx]);
+        FAVORIS_DATA.push({
+          key: key,
+          kind: kind,
+          titre: src.titre,
+          lien: src.lien
+        });
+        showToast('Ajouté aux favoris');
       }
-      event.target.value = '';
-      showToast(`${files.length} fichier(s) enregistré(s) dans ce téléphone`);
-      renderPhoneMediaList();
+      safeSetItem('reserve_favs_v5', JSON.stringify(FAVORIS_DATA));
+      renderCourses(currentCoursMatiere);
+      renderVideos(currentVideoMatiere);
+      renderFavoris();
+      refreshStats();
     }
 
-    async function ouvrirPdfFichierLocal(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      await saveMediaToPhone(file.name, 'application/pdf', file);
-      const blobUrl = URL.createObjectURL(file);
-      activeBlobUrls.push(blobUrl);
-      event.target.value = '';
-      ouvrirPdfAvecWatermark(file.name, blobUrl);
-    }
-
-    async function renderPhoneMediaList() {
-      const container = document.getElementById('local-files-list');
-      const items = await getAllPhoneMedia();
-      if (!items.length) {
-        container.innerHTML = `<div class="sim-card"><p style="font-size:0.84rem; color:#64748b;">Aucun fichier enregistré localement sur ce téléphone pour l'instant.</p></div>`;
+    function renderFavoris() {
+      var list = document.getElementById('favoris-list');
+      if (!FAVORIS_DATA.length) {
+        list.innerHTML = '<div class="entry-card"><span class="entry-title">Aucun favori enregistré.</span></div>';
         return;
       }
-
-      container.innerHTML = items.map(item => {
-        const isPdf = (item.mimeType || '').includes('pdf') || item.name.toLowerCase().endsWith('.pdf');
-        return `
-          <div class="course-card">
-            <div class="course-header">
-              <div class="course-num">${isPdf ? 'PDF' : '🎬'}</div>
-              <div class="course-title-text">${escapeHtml(item.name)}</div>
-            </div>
-            <div class="card-actions">
-              <button class="mini-btn btn-open" onclick="ouvrirMediaTelephone(${item.id})">${isPdf ? '📖 Lire avec Watermark' : '▶️ Lire Vidéo'}</button>
-              <button class="mini-btn btn-copy" onclick="supprimerMediaTelephone(${item.id})">🗑️ Supprimer</button>
-            </div>
-          </div>
-        `;
+      list.innerHTML = FAVORIS_DATA.map(function(f) {
+        var openCmd = f.kind === 'cours'
+          ? 'ouvrirPdfAvecWatermark(\'' + escapeJs(f.titre) + '\', \'' + escapeJs(f.lien) + '\')'
+          : 'ouvrirLecteurVideo(\'' + escapeJs(f.titre) + '\', \'' + escapeJs(f.lien) + '\')';
+        return (
+          '<div class="entry-card">' +
+            '<div class="entry-top">' +
+              '<div class="entry-left">' +
+                '<div class="entry-num">' + (f.kind === 'cours' ? 'PDF' : '▶') + '</div>' +
+                '<div class="entry-title">' + escapeHtml(f.titre) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              '<button class="action-chip chip-primary" onclick="' + openCmd + '">Ouvrir</button>' +
+              '<button class="action-chip chip-secondary" onclick="copierLien(\'' + escapeJs(f.lien) + '\')">Copier lien</button>' +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
     }
 
-    async function ouvrirMediaTelephone(id) {
-      const items = await getAllPhoneMedia();
-      const found = items.find(x => x.id === id);
-      if (!found) return;
-      const blobUrl = URL.createObjectURL(found.blob);
-      activeBlobUrls.push(blobUrl);
-      const isPdf = (found.mimeType || '').includes('pdf') || found.name.toLowerCase().endsWith('.pdf');
-      if (isPdf) {
-        ouvrirPdfAvecWatermark(found.name, blobUrl);
-      } else {
-        ouvrirLecteurVideo(found.name, blobUrl);
+    /* LECTEUR PDF CLAIR + WATERMARK + COMPATIBILITÉ MULTI-ANDROID */
+    function ouvrirPdfAvecWatermark(titre, urlOrBlobUrl) {
+      var cleanUrl = String(urlOrBlobUrl || '').trim();
+      var sep = cleanUrl.indexOf('#') !== -1 ? '&' : '#';
+      var safeSrc = cleanUrl + sep + 'toolbar=0&navpanes=0&view=FitH';
+
+      var marks = '';
+      for (var i = 0; i < 8; i++) {
+        marks += '<div class="watermark-item">ESPACE RÉSERVE<br>LECTURE SÉCURISÉE</div>';
       }
+
+      var fallbackHtml =
+        '<div style="padding:14px; color:#cbd5e1; font-size:0.84rem; line-height:1.5;">' +
+          '<p style="margin-bottom:8px;">Si votre WebView Android bloque l\'affichage intégré de ce lien PDF, utilisez l\'ouverture directe ou importez le fichier PDF localement.</p>' +
+          (cleanUrl.indexOf('http') === 0 || cleanUrl.indexOf('blob:') === 0
+            ? '<a href="' + escapeAttr(cleanUrl) + '" target="_blank" rel="noopener" style="display:inline-block; padding:8px 12px; border-radius:8px; background:#0ea5e9; color:#fff; text-decoration:none; font-weight:700;">Ouvrir dans le navigateur / lecteur</a>'
+            : '') +
+        '</div>';
+
+      openModal(titre,
+        '<div class="pdf-stage">' +
+          '<div class="watermark-grid">' + marks + '</div>' +
+          '<object class="pdf-object" data="' + escapeAttr(safeSrc) + '" type="application/pdf">' +
+            fallbackHtml +
+          '</object>' +
+        '</div>' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">' +
+          '<span style="font-size:0.76rem; color:#94a3b8;">Filigrane actif • Compatibilité WebView Android</span>' +
+          (cleanUrl.indexOf('http') === 0 || cleanUrl.indexOf('blob:') === 0
+            ? '<a href="' + escapeAttr(cleanUrl) + '" target="_blank" rel="noopener" class="action-chip chip-secondary" style="text-decoration:none;">Plein écran</a>'
+            : '') +
+        '</div>'
+      );
     }
 
-    async function supprimerMediaTelephone(id) {
-      await deletePhoneMedia(id);
-      showToast('Fichier supprimé de ce téléphone');
-      renderPhoneMediaList();
+    function ouvrirLecteurVideo(titre, urlOrBlobUrl) {
+      var cleanUrl = String(urlOrBlobUrl || '').trim();
+      var isDirect = /\.(mp4|webm|ogg)(\?|$)/i.test(cleanUrl) || cleanUrl.indexOf('blob:') === 0;
+      var playerHtml = isDirect
+        ? '<video controls autoplay playsinline webkit-playsinline controlsList="nodownload" src="' + escapeAttr(cleanUrl) + '"></video>'
+        : '<iframe src="' + escapeAttr(cleanUrl) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+
+      openModal(titre,
+        '<div class="video-stage">' + playerHtml + '</div>' +
+        '<p style="margin-top:8px; font-size:0.78rem; color:#94a3b8;">Lecteur vidéo intégré • Espace Réserve</p>'
+      );
     }
 
-    function copierLien(lien) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lien).then(() => showToast('Lien copié !')).catch(() => fallbackCopy(lien));
-      } else {
-        fallbackCopy(lien);
-      }
+    function handleQuickPdf(event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      saveMediaToPhone(file.name, 'application/pdf', file).then(function() {
+        var blobUrl = URL.createObjectURL(file);
+        activeBlobUrls.push(blobUrl);
+        event.target.value = '';
+        refreshStats();
+        ouvrirPdfAvecWatermark(file.name, blobUrl);
+      });
     }
 
-    function fallbackCopy(text) {
-      const inp = document.createElement('input');
-      inp.value = text;
-      document.body.appendChild(inp);
-      inp.select();
-      document.execCommand('copy');
-      document.body.removeChild(inp);
-      showToast('Lien copié !');
+    function handlePhoneImport(event) {
+      var files = Array.prototype.slice.call(event.target.files || []);
+      if (!files.length) return;
+      var chain = Promise.resolve();
+      files.forEach(function(f) {
+        chain = chain.then(function() {
+          return saveMediaToPhone(f.name, f.type || 'application/octet-stream', f);
+        });
+      });
+      chain.then(function() {
+        event.target.value = '';
+        showToast(files.length + ' fichier(s) enregistré(s)');
+        renderPhoneMediaList();
+        refreshStats();
+      });
     }
 
+    function renderPhoneMediaList() {
+      var list = document.getElementById('phone-media-list');
+      getAllPhoneMedia().then(function(items) {
+        if (!items.length) {
+          list.innerHTML = '<div class="entry-card"><span class="entry-title" style="color:#94a3b8; font-weight:500;">Aucun fichier enregistré localement sur ce téléphone.</span></div>';
+          return;
+        }
+        list.innerHTML = items.map(function(item) {
+          var isPdf = (item.mimeType || '').indexOf('pdf') !== -1 || /\.pdf$/i.test(item.name);
+          return (
+            '<div class="entry-card">' +
+              '<div class="entry-top">' +
+                '<div class="entry-left">' +
+                  '<div class="entry-num">' + (isPdf ? 'PDF' : '▶') + '</div>' +
+                  '<div class="entry-title">' + escapeHtml(item.name) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-actions">' +
+                '<button class="action-chip chip-primary" onclick="openStoredMedia(' + item.id + ')">' + (isPdf ? 'Lire avec Watermark' : 'Lire Vidéo') + '</button>' +
+                '<button class="action-chip chip-secondary" onclick="removeStoredMedia(' + item.id + ')">Supprimer</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      });
+    }
+
+    function openStoredMedia(id) {
+      getAllPhoneMedia().then(function(items) {
+        var found = null;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].id === id) { found = items[i]; break; }
+        }
+        if (!found) return;
+        var blobUrl = URL.createObjectURL(found.blob);
+        activeBlobUrls.push(blobUrl);
+        var isPdf = (found.mimeType || '').indexOf('pdf') !== -1 || /\.pdf$/i.test(found.name);
+        if (isPdf) ouvrirPdfAvecWatermark(found.name, blobUrl);
+        else ouvrirLecteurVideo(found.name, blobUrl);
+      });
+    }
+
+    function removeStoredMedia(id) {
+      deletePhoneMedia(id).then(function() {
+        showToast('Fichier supprimé');
+        renderPhoneMediaList();
+        refreshStats();
+      });
+    }
+
+    /* QCM */
     function filterQcm(cat, btn) {
-      document.querySelectorAll('#qcm-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeQcmList = (cat === 'all') ? [...QCM_BANK] : QCM_BANK.filter(q => q.cat === cat);
+      var tabs = document.querySelectorAll('#qcm-tabs .tab-btn');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      if (btn) btn.classList.add('active');
+      activeQcmList = (cat === 'all') ? QCM_BANK.slice() : QCM_BANK.filter(function(q) { return q.cat === cat; });
       currentQcmIndex = 0;
       loadQuestion(0);
     }
 
     function startTimer() {
-      timerInterval = setInterval(() => {
+      timerInterval = setInterval(function() {
         if (timerSeconds > 0) {
           timerSeconds--;
-          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-          const s = String(timerSeconds % 60).padStart(2, '0');
-          document.getElementById('qcm-timer').textContent = `${m}:${s}`;
+          var m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          var s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('qcm-timer').textContent = m + ':' + s;
         }
       }, 1000);
     }
 
     function loadQuestion(index) {
       qcmAnswered = false;
-      const q = activeQcmList[index];
+      var q = activeQcmList[index];
       document.getElementById('qcm-index').textContent = index + 1;
       document.getElementById('qcm-total').textContent = activeQcmList.length;
       document.getElementById('qcm-subject').textContent = q.matiere;
       document.getElementById('qcm-question').textContent = q.question;
 
-      const feedback = document.getElementById('qcm-feedback');
-      const explanation = document.getElementById('qcm-explanation');
-      feedback.classList.add('hidden');
-      explanation.classList.add('hidden');
-      explanation.textContent = q.explanation;
+      var fb = document.getElementById('qcm-feedback');
+      var exp = document.getElementById('qcm-explanation');
+      fb.classList.add('hidden');
+      exp.classList.add('hidden');
+      exp.textContent = q.explanation;
 
-      const letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('qcm-options').innerHTML = q.options.map((opt, i) => `
-        <button class="option-btn" onclick="selectOption(${i}, this)">
-          <span class="option-letter">${letters[i]}</span>
-          <span>${opt}</span>
-        </button>
-      `).join('');
+      var letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('qcm-options').innerHTML = q.options.map(function(opt, i) {
+        return (
+          '<button class="opt-btn" onclick="selectOption(' + i + ', this)">' +
+            '<span class="opt-letter">' + letters[i] + '</span>' +
+            '<span>' + escapeHtml(opt) + '</span>' +
+          '</button>'
+        );
+      }).join('');
     }
 
     function selectOption(selectedIndex, btnEl) {
       if (qcmAnswered) return;
       qcmAnswered = true;
 
-      const q = activeQcmList[currentQcmIndex];
-      const buttons = document.querySelectorAll('.option-btn');
-      const feedback = document.getElementById('qcm-feedback');
-      feedback.classList.remove('hidden', 'ok', 'ko');
+      var q = activeQcmList[currentQcmIndex];
+      var buttons = document.querySelectorAll('.opt-btn');
+      var fb = document.getElementById('qcm-feedback');
+      fb.classList.remove('hidden', 'ok', 'ko');
 
       if (selectedIndex === q.answer) {
         btnEl.classList.add('correct');
-        feedback.classList.add('ok');
-        feedback.textContent = '✅ Bonne réponse ! C’est bien !';
+        fb.classList.add('ok');
+        fb.textContent = '✅ Bonne réponse !';
         score += 10;
-        localStorage.setItem('bac_s_score', score);
-        updateScoreUI();
+        safeSetItem('reserve_score_v5', String(score));
+        refreshStats();
       } else {
         btnEl.classList.add('wrong');
-        buttons[q.answer].classList.add('correct');
-        feedback.classList.add('ko');
-        feedback.textContent = '❌ Mauvaise réponse. Cliquez sur « Voir l\'explication ».';
+        if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+        fb.classList.add('ko');
+        fb.textContent = '❌ Réponse incorrecte. Consultez l\'explication.';
       }
     }
 
@@ -1700,20 +2052,40 @@
       document.getElementById('qcm-explanation').classList.toggle('hidden');
     }
 
-    function updateScoreUI() {
-      const savedEl = document.getElementById('saved-score');
-      if (savedEl) savedEl.textContent = score;
-      const pct = Math.min(100, 70 + Math.floor(score / 20));
-      document.getElementById('progress-percent').textContent = `${pct}%`;
-      if (pct >= 85) document.getElementById('progress-level').textContent = 'Niveau : Excellent';
+    function refreshStats() {
+      document.getElementById('stat-score').textContent = score;
+      document.getElementById('stat-favs').textContent = FAVORIS_DATA.length;
+      var lvl = document.getElementById('home-level-label');
+      if (score >= 120) lvl.textContent = 'Niveau : Avancé';
+      else if (score >= 40) lvl.textContent = 'Niveau : Actif';
+      else lvl.textContent = 'Niveau : En cours';
+
+      getAllPhoneMedia().then(function(items) {
+        document.getElementById('stat-phone').textContent = items.length;
+      });
     }
 
-    function resetProgress() {
-      score = 0;
-      localStorage.setItem('bac_s_score', '0');
-      document.getElementById('progress-percent').textContent = '70%';
-      document.getElementById('progress-level').textContent = 'Niveau : Très bon';
-      updateScoreUI();
+    /* UTILITAIRES */
+    function copierLien(lien) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lien).then(function() {
+          showToast('Lien copié');
+        }, function() {
+          fallbackCopy(lien);
+        });
+      } else {
+        fallbackCopy(lien);
+      }
+    }
+
+    function fallbackCopy(text) {
+      var inp = document.createElement('input');
+      inp.value = text;
+      document.body.appendChild(inp);
+      inp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(inp);
+      showToast('Lien copié');
     }
 
     function openModal(title, htmlContent) {
@@ -1728,15 +2100,19 @@
     }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
+      var t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+      window._toastTimer = setTimeout(function() { t.classList.add('hidden'); }, 1700);
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function escapeAttr(str) {
@@ -1744,7 +2120,9 @@
     }
 
     function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'");
     }
   </script>
 </body>
