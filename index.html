@@ -2,90 +2,73 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090e15" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b111a" />
   <title>Préparation bacc serie S</title>
-
-  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Pr%C3%A9paration%20bacc%20serie%20S%22%2C%22short_name%22%3A%22Bacc%20Serie%20S%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090e15%22%2C%22theme_color%22%3A%22%23090e15%22%2C%22orientation%22%3A%22portrait%22%7D' />
-
-  <!-- Rendu PDF natif cross-Android haute netteté via PDF.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <style>
     :root {
-      --bg-app: #090e15;
-      --bg-surface: #101824;
-      --bg-card: #152030;
-      --bg-card-hover: #1b293d;
-      --border-soft: rgba(148, 163, 184, 0.14);
-      --border-brand: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc;
+      --bg-app: #0b111a;
+      --bg-surface: #121b28;
+      --bg-card: #182334;
+      --bg-card-hover: #1e2c40;
+      --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --accent-blue: #2563eb;
       --accent-cyan: #38bdf8;
       --accent-emerald: #10b981;
-      --accent-violet: #7c3aed;
+      --accent-amber: #f59e0b;
       --accent-rose: #f43f5e;
+      --accent-violet: #7c3aed;
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --border-brand: rgba(56, 189, 248, 0.35);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
       -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
       user-select: none;
     }
 
-    input, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-
     html, body {
-      background-color: #05080c;
+      background-color: var(--bg-app);
       color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      min-height: 100dvh;
       overflow-x: hidden;
     }
 
-    body {
-      display: flex;
-      justify-content: center;
+    .hidden {
+      display: none !important;
     }
 
     .app-shell {
-      width: 100%;
       max-width: 460px;
+      margin: 0 auto;
       min-height: 100vh;
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 85% 4%, rgba(16, 185, 129, 0.12), transparent 36%),
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
-        linear-gradient(180deg, #0d1520 0%, var(--bg-app) 45%, #070b10 100%);
-      display: flex;
-      flex-direction: column;
+      background: var(--bg-app);
       position: relative;
-      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 0 56px rgba(0, 0, 0, 0.92);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     }
 
+    /* EN-TÊTE */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
+      background: rgba(11, 17, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      background: rgba(9, 14, 21, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-soft);
     }
 
     .header-left {
@@ -93,26 +76,10 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
-      flex: 1;
     }
 
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-soft);
-      color: var(--text-primary);
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      border-radius: 11px;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .app-header h1 {
-      font-size: 0.98rem;
+    .header-left h1 {
+      font-size: 1.02rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -120,118 +87,122 @@
     }
 
     .header-badge {
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid var(--border-brand);
+      color: var(--accent-cyan);
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.13);
-      border: 1px solid var(--border-brand);
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .hidden {
-      display: none !important;
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
     }
 
+    /* ÉCRANS */
     .screen {
       display: none;
-      padding: 14px;
-      animation: fadeIn 0.18s ease-out;
+      padding: 14px 16px 20px;
     }
 
     .screen.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* BANNIÈRE LOGO SUR L'ACCUEIL */
+    /* LOGO & BANNIÈRE D'ACCUEIL */
     .logo-banner {
-      background: linear-gradient(145deg, rgba(21, 32, 48, 0.96) 0%, rgba(13, 21, 32, 0.98) 100%);
+      background: linear-gradient(135deg, #132033 0%, #192b45 100%);
       border: 1px solid var(--border-brand);
-      border-radius: 20px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 15px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(2, 8, 20, 0.65);
     }
 
     .logo-emblem {
-      width: 72px;
-      height: 72px;
-      min-width: 72px;
-      border-radius: 20px;
-      background: linear-gradient(160deg, #111c2c 0%, #0b121c 100%);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      border-radius: 16px;
+      background: rgba(11, 17, 26, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow:
-        0 6px 18px rgba(56, 189, 248, 0.16),
-        inset 0 0 18px rgba(16, 185, 129, 0.12);
     }
 
     .logo-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
-      color: var(--text-primary);
-      margin-bottom: 3px;
+      color: #ffffff;
+      line-height: 1.25;
     }
 
     .logo-tagline {
       font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      margin-bottom: 7px;
+      color: #cbd5e1;
+      margin-top: 3px;
     }
 
     .logo-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #a7f3d0;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-top: 7px;
       padding: 3px 9px;
       border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.7rem;
+      font-weight: 700;
     }
 
     /* RECHERCHE */
     .search-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--bg-card);
+      gap: 8px;
+      background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: 13px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       margin-bottom: 14px;
     }
 
     .search-box input {
-      width: 100%;
+      flex: 1;
       background: transparent;
       border: none;
       outline: none;
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .search-box input::placeholder {
       color: var(--text-secondary);
     }
 
+    /* SECTIONS */
     .section-block {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .section-head {
@@ -242,18 +213,18 @@
     }
 
     .section-title {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
     .section-meta {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
     }
 
+    /* QUESTION DU JOUR */
     .surface-card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 14px;
@@ -268,54 +239,52 @@
     }
 
     .badge-matiere {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.24);
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 999px;
     }
 
     .qod-q {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       line-height: 1.45;
-      color: #e2e8f0;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .qod-a {
-      font-size: 0.83rem;
-      line-height: 1.48;
-      color: #cbd5e1;
-      background: rgba(9, 14, 21, 0.72);
+      font-size: 0.8rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
       border-left: 3px solid var(--accent-emerald);
-      padding: 10px 12px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.4;
     }
 
+    /* GRILLE MODULES */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
     }
 
     .menu-tile {
-      background: linear-gradient(155deg, var(--bg-card) 0%, #111a27 100%);
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 13px 12px;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
       color: var(--text-primary);
       display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
+      flex-direction: column;
+      gap: 9px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .menu-tile:active {
+    .menu-tile:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-brand);
     }
@@ -323,44 +292,43 @@
     .tile-badge {
       width: 38px;
       height: 38px;
-      min-width: 38px;
       border-radius: 11px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
     }
 
     .tile-title {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      line-height: 1.25;
     }
 
     .tile-sub {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       margin-top: 2px;
     }
 
+    /* STATISTIQUES */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 11px 8px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--accent-cyan);
     }
@@ -374,11 +342,11 @@
     /* ONGLETS MATIÈRES */
     .tabs-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 10px;
+      padding-bottom: 6px;
       margin-bottom: 12px;
-      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
     .tabs-bar::-webkit-scrollbar {
@@ -387,11 +355,11 @@
 
     .tab-pill {
       background: var(--bg-card);
-      color: var(--text-secondary);
       border: 1px solid var(--border-soft);
-      padding: 8px 13px;
+      color: var(--text-secondary);
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -399,21 +367,21 @@
 
     .tab-pill.active {
       background: var(--accent-blue);
-      border-color: var(--accent-cyan);
-      color: #fff;
+      border-color: var(--accent-blue);
+      color: #ffffff;
     }
 
-    /* LISTES COURS & VIDÉOS */
+    /* LISTES DE CONTENU */
     .list-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .content-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -422,38 +390,37 @@
 
     .content-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .content-main {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       min-width: 0;
-      flex: 1;
     }
 
     .num-chip {
-      min-width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.24);
       color: var(--accent-cyan);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0 6px;
     }
 
     .content-name {
-      font-size: 0.87rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.35;
       color: var(--text-primary);
-      line-height: 1.3;
     }
 
     .content-footer {
@@ -461,23 +428,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
-      font-size: 0.69rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
     }
 
     .status-ready {
-      background: rgba(16, 185, 129, 0.16);
+      background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
     }
 
     .status-pending {
-      background: rgba(148, 163, 184, 0.14);
-      color: #cbd5e1;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
     }
 
     .fav-toggle {
@@ -657,7 +625,7 @@
     .bg-dark { background: #1e293b; }
     .bg-violet { background: var(--accent-violet); }
 
-    /* LECTEUR PDF NATIF HAUTE NETTETÉ + FILIGRANE "Préparation bacc serie S" */
+    /* LECTEUR PDF NATIF MULTI-ANDROID HAUTE NETTETÉ + FILIGRANE */
     .clarity-bar {
       display: flex;
       gap: 8px;
@@ -727,6 +695,7 @@
       filter: contrast(1.05) brightness(1.01);
     }
 
+    /* LECTEUR VIDÉO NATIF + FILIGRANE */
     .video-stage {
       position: relative;
       width: 100%;
@@ -738,9 +707,11 @@
 
     .video-el {
       width: 100%;
-      height: 230px;
+      height: 215px;
       display: block;
       border: none;
+      object-fit: contain;
+      background: #05080c;
     }
 
     .video-stage.low-mode .video-el {
@@ -751,9 +722,59 @@
       filter: contrast(1.06) brightness(1.02);
     }
 
+    .native-vid-controls {
+      position: relative;
+      z-index: 25;
+      background: rgba(10, 16, 26, 0.96);
+      border-top: 1px solid var(--border-soft);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .vid-timeline {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .vid-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vid-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vid-time {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .vid-speed-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent-cyan);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .watermark-layer {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       pointer-events: none;
       z-index: 20;
       display: grid;
@@ -762,6 +783,10 @@
       align-items: center;
       justify-items: center;
       overflow: hidden;
+    }
+
+    .video-stage .watermark-layer {
+      bottom: 66px;
     }
 
     .watermark-item {
@@ -778,9 +803,10 @@
     }
 
     .video-stage .watermark-item {
-      color: rgba(248, 250, 252, 0.30);
-      background: rgba(9, 14, 21, 0.25);
-      border-color: rgba(56, 189, 248, 0.32);
+      color: rgba(248, 250, 252, 0.42);
+      background: rgba(9, 14, 21, 0.34);
+      border-color: rgba(56, 189, 248, 0.38);
+      font-size: 0.68rem;
     }
 
     /* MODALE */
@@ -1066,7 +1092,7 @@
           <span class="section-meta">Lecture dans l'app</span>
         </div>
         <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.45; margin-bottom:10px;">
-          Téléchargez d'abord vos cours et vidéos pour les enregistrer dans l'application et les lire uniquement ici. Vous pouvez aussi importer un fichier PDF ou vidéo dans l'application.
+          Téléchargez d'abord vos cours et vidéos pour les enregistrer dans l'application et les lire uniquement ici. Vous pouvez aussi stocker un fichier PDF ou vidéo local dans l'application.
         </p>
         <input type="file" id="internal-file-input" accept=".pdf,video/*" multiple style="display:none" onchange="importLocalToApp(event)" />
         <button class="btn-block bg-blue" onclick="document.getElementById('internal-file-input').click()">
@@ -1125,372 +1151,376 @@
 
   <script>
     /* =========================================================================
-       1. BASE DE RÉSERVE : 20 COURS ET 20 VIDÉOS PAR MATIÈRE (8 MATIÈRES)
+       1. EMPLACEMENTS DES LIENS À COLLER (20 COURS & 20 VIDÉOS PAR MATIÈRE)
+       Collez vos liens directs (PDF ou vidéo) dans le champ `url: ""` de chaque
+       élément. Ces liens restent privés dans le code et ne sont pas affichés
+       aux utilisateurs : quand l'utilisateur clique sur "Télécharger", l'app
+       récupère le contenu et l'enregistre dans sa mémoire interne.
        ========================================================================= */
     var RESERVE_DATABASE = {
       cours: {
         maths: [
-          { num: 1,  titre: "Cours 1 : Nombres complexes (Forme algébrique & trigonométrique)" },
-          { num: 2,  titre: "Cours 2 : Nombres complexes et géométrie" },
-          { num: 3,  titre: "Cours 3 : Limites et continuité d'une fonction" },
-          { num: 4,  titre: "Cours 4 : Dérivabilité et étude de fonctions" },
-          { num: 5,  titre: "Cours 5 : Fonction logarithme népérien (ln)" },
-          { num: 6,  titre: "Cours 6 : Fonction exponentielle (exp)" },
-          { num: 7,  titre: "Cours 7 : Fonctions puissances et croissance comparée" },
-          { num: 8,  titre: "Cours 8 : Primitives d'une fonction continue" },
-          { num: 9,  titre: "Cours 9 : Calcul intégral et aires" },
-          { num: 10, titre: "Cours 10 : Équations différentielles linéaires" },
-          { num: 11, titre: "Cours 11 : Suites numériques et récurrence" },
-          { num: 12, titre: "Cours 12 : Suites adjacentes et convergence" },
-          { num: 13, titre: "Cours 13 : Dénombrement et analyse combinatoire" },
-          { num: 14, titre: "Cours 14 : Probabilités conditionnelles et indépendance" },
-          { num: 15, titre: "Cours 15 : Variables aléatoires et loi binomiale" },
-          { num: 16, titre: "Cours 16 : Arithmétique dans Z (Divisibilité & congruences)" },
-          { num: 17, titre: "Cours 17 : Nombres premiers et théorème de Bézout" },
-          { num: 18, titre: "Cours 18 : Géométrie dans l'espace (Produit scalaire)" },
-          { num: 19, titre: "Cours 19 : Droites et plans de l'espace" },
-          { num: 20, titre: "Cours 20 : Similitudes planes directes ",lien :"assets/Images/Mathématiques (série S ).pdf"}
+          { num: 1,  titre: "Cours 1 : Nombres complexes (Forme algébrique & trigonométrique)", url: "" },
+          { num: 2,  titre: "Cours 2 : Nombres complexes et géométrie", url: "" },
+          { num: 3,  titre: "Cours 3 : Limites et continuité d'une fonction", url: "" },
+          { num: 4,  titre: "Cours 4 : Dérivabilité et étude de fonctions", url: "" },
+          { num: 5,  titre: "Cours 5 : Fonction logarithme népérien (ln)", url: "" },
+          { num: 6,  titre: "Cours 6 : Fonction exponentielle (exp)", url: "" },
+          { num: 7,  titre: "Cours 7 : Fonctions puissances et croissance comparée", url: "" },
+          { num: 8,  titre: "Cours 8 : Primitives d'une fonction continue", url: "" },
+          { num: 9,  titre: "Cours 9 : Calcul intégral et aires", url: "" },
+          { num: 10, titre: "Cours 10 : Équations différentielles linéaires", url: "" },
+          { num: 11, titre: "Cours 11 : Suites numériques et récurrence", url: "" },
+          { num: 12, titre: "Cours 12 : Suites adjacentes et convergence", url: "" },
+          { num: 13, titre: "Cours 13 : Dénombrement et analyse combinatoire", url: "" },
+          { num: 14, titre: "Cours 14 : Probabilités conditionnelles et indépendance", url: "" },
+          { num: 15, titre: "Cours 15 : Variables aléatoires et loi binomiale", url: "" },
+          { num: 16, titre: "Cours 16 : Arithmétique dans Z (Divisibilité & congruences)", url: "" },
+          { num: 17, titre: "Cours 17 : Nombres premiers et théorème de Bézout", url: "" },
+          { num: 18, titre: "Cours 18 : Géométrie dans l'espace (Produit scalaire)", url: "" },
+          { num: 19, titre: "Cours 19 : Droites et plans de l'espace", url: "" },
+          { num: 20, titre: "Cours 20 : Similitudes planes directes", url: "" }
         ],
         pc: [
-          { num: 1,  titre: "Cours 1 : Cinématique du point matériel" },
-          { num: 2,  titre: "Cours 2 : Les trois lois de Newton" },
-          { num: 3,  titre: "Cours 3 : Mouvement dans un champ de pesanteur uniforme" },
-          { num: 4,  titre: "Cours 4 : Mouvement des satellites et planètes" },
-          { num: 5,  titre: "Cours 5 : Oscillateurs mécaniques libres (Pendule)" },
-          { num: 6,  titre: "Cours 6 : Champ magnétique et force de Lorentz" },
-          { num: 7,  titre: "Cours 7 : Induction électromagnétique et loi de Lenz" },
-          { num: 8,  titre: "Cours 8 : Dipôle RC (Charge et décharge)" },
-          { num: 9,  titre: "Cours 9 : Dipôle RL et bobine" },
-          { num: 10, titre: "Cours 10 : Circuit RLC série en régime forcé" },
-          { num: 11, titre: "Cours 11 : Ondes mécaniques progressives" },
-          { num: 12, titre: "Cours 12 : Interférences lumineuses (Fentes de Young)" },
-          { num: 13, titre: "Cours 13 : Radioactivité et réactions nucléaires" },
-          { num: 14, titre: "Cours 14 : Cinétique chimique et facteurs cinétiques" },
-          { num: 15, titre: "Cours 15 : Autoprotolyse de l'eau et pH" },
-          { num: 16, titre: "Cours 16 : Acides forts et bases fortes" },
-          { num: 17, titre: "Cours 17 : Acides faibles, bases faibles et tampons" },
-          { num: 18, titre: "Cours 18 : Dosages acido-basiques" },
-          { num: 19, titre: "Cours 19 : Les alcools et leurs oxydations" },
-          { num: 20, titre: "Cours 20 : Acides carboxyliques, esters et saponification" }
+          { num: 1,  titre: "Cours 1 : Cinématique du point matériel", url: "" },
+          { num: 2,  titre: "Cours 2 : Les trois lois de Newton", url: "" },
+          { num: 3,  titre: "Cours 3 : Mouvement dans un champ de pesanteur uniforme", url: "" },
+          { num: 4,  titre: "Cours 4 : Mouvement des satellites et planètes", url: "" },
+          { num: 5,  titre: "Cours 5 : Oscillateurs mécaniques libres (Pendule)", url: "" },
+          { num: 6,  titre: "Cours 6 : Champ magnétique et force de Lorentz", url: "" },
+          { num: 7,  titre: "Cours 7 : Induction électromagnétique et loi de Lenz", url: "" },
+          { num: 8,  titre: "Cours 8 : Dipôle RC (Charge et décharge)", url: "" },
+          { num: 9,  titre: "Cours 9 : Dipôle RL et bobine", url: "" },
+          { num: 10, titre: "Cours 10 : Circuit RLC série en régime forcé", url: "" },
+          { num: 11, titre: "Cours 11 : Ondes mécaniques progressives", url: "" },
+          { num: 12, titre: "Cours 12 : Interférences lumineuses (Fentes de Young)", url: "" },
+          { num: 13, titre: "Cours 13 : Radioactivité et réactions nucléaires", url: "" },
+          { num: 14, titre: "Cours 14 : Cinétique chimique et facteurs cinétiques", url: "" },
+          { num: 15, titre: "Cours 15 : Autoprotolyse de l'eau et pH", url: "" },
+          { num: 16, titre: "Cours 16 : Acides forts et bases fortes", url: "" },
+          { num: 17, titre: "Cours 17 : Acides faibles, bases faibles et tampons", url: "" },
+          { num: 18, titre: "Cours 18 : Dosages acido-basiques", url: "" },
+          { num: 19, titre: "Cours 19 : Les alcools et leurs oxydations", url: "" },
+          { num: 20, titre: "Cours 20 : Acides carboxyliques, esters et saponification", url: "" }
         ],
         svt: [
-          { num: 1,  titre: "Cours 1 : Structure et réplication de l'ADN" },
-          { num: 2,  titre: "Cours 2 : Synthèse des protéines (Transcription & Traduction)" },
-          { num: 3,  titre: "Cours 3 : La mitose et le cycle cellulaire" },
-          { num: 4,  titre: "Cours 4 : La méiose et le brassage chromosomique" },
-          { num: 5,  titre: "Cours 5 : Lois de Mendel (Monohybridisme)" },
-          { num: 6,  titre: "Cours 6 : Dihybridisme et gènes liés" },
-          { num: 7,  titre: "Cours 7 : Génétique humaine et arbres généalogiques" },
-          { num: 8,  titre: "Cours 8 : Gamétogenèse chez l'Homme" },
-          { num: 9,  titre: "Cours 9 : Fécondation et développement embryonnaire" },
-          { num: 10, titre: "Cours 10 : Régulation des cycles sexuels" },
-          { num: 11, titre: "Cours 11 : Maîtrise de la reproduction" },
-          { num: 12, titre: "Cours 12 : Le tissu nerveux et le potentiel d'action" },
-          { num: 13, titre: "Cours 13 : La transmission synaptique" },
-          { num: 14, titre: "Cours 14 : Le réflexe myotatique" },
-          { num: 15, titre: "Cours 15 : Activité cardiaque et pression artérielle" },
-          { num: 16, titre: "Cours 16 : Régulation de la glycémie" },
-          { num: 17, titre: "Cours 17 : Le système immunitaire" },
-          { num: 18, titre: "Cours 18 : Dysfonctionnements immunitaires et VIH" },
-          { num: 19, titre: "Cours 19 : Cartographie géologique" },
-          { num: 20, titre: "Cours 20 : Géologie de Madagascar" }
+          { num: 1,  titre: "Cours 1 : Structure et réplication de l'ADN", url: "" },
+          { num: 2,  titre: "Cours 2 : Synthèse des protéines (Transcription & Traduction)", url: "" },
+          { num: 3,  titre: "Cours 3 : La mitose et le cycle cellulaire", url: "" },
+          { num: 4,  titre: "Cours 4 : La méiose et le brassage chromosomique", url: "" },
+          { num: 5,  titre: "Cours 5 : Lois de Mendel (Monohybridisme)", url: "" },
+          { num: 6,  titre: "Cours 6 : Dihybridisme et gènes liés", url: "" },
+          { num: 7,  titre: "Cours 7 : Génétique humaine et arbres généalogiques", url: "" },
+          { num: 8,  titre: "Cours 8 : Gamétogenèse chez l'Homme", url: "" },
+          { num: 9,  titre: "Cours 9 : Fécondation et développement embryonnaire", url: "" },
+          { num: 10, titre: "Cours 10 : Régulation des cycles sexuels", url: "" },
+          { num: 11, titre: "Cours 11 : Maîtrise de la reproduction", url: "" },
+          { num: 12, titre: "Cours 12 : Le tissu nerveux et le potentiel d'action", url: "" },
+          { num: 13, titre: "Cours 13 : La transmission synaptique", url: "" },
+          { num: 14, titre: "Cours 14 : Le réflexe myotatique", url: "" },
+          { num: 15, titre: "Cours 15 : Activité cardiaque et pression artérielle", url: "" },
+          { num: 16, titre: "Cours 16 : Régulation de la glycémie", url: "" },
+          { num: 17, titre: "Cours 17 : Le système immunitaire", url: "" },
+          { num: 18, titre: "Cours 18 : Dysfonctionnements immunitaires et VIH", url: "" },
+          { num: 19, titre: "Cours 19 : Cartographie géologique", url: "" },
+          { num: 20, titre: "Cours 20 : Géologie de Madagascar", url: "" }
         ],
         philo: [
-          { num: 1,  titre: "Cours 1 : Méthodologie de la dissertation philosophique" },
-          { num: 2,  titre: "Cours 2 : Méthodologie du commentaire de texte" },
-          { num: 3,  titre: "Cours 3 : La conscience et l'inconscient" },
-          { num: 4,  titre: "Cours 4 : Le désir et les passions" },
-          { num: 5,  titre: "Cours 5 : Autrui et l'intersubjectivité" },
-          { num: 6,  titre: "Cours 6 : La liberté et le déterminisme" },
-          { num: 7,  titre: "Cours 7 : Le devoir et la morale" },
-          { num: 8,  titre: "Cours 8 : Le bonheur" },
-          { num: 9,  titre: "Cours 9 : La culture et la nature" },
-          { num: 10, titre: "Cours 10 : Le langage et la communication" },
-          { num: 11, titre: "Cours 11 : Le travail et la technique" },
-          { num: 12, titre: "Cours 12 : L'art et le beau" },
-          { num: 13, titre: "Cours 13 : La religion" },
-          { num: 14, titre: "Cours 14 : La science et la vérité" },
-          { num: 15, titre: "Cours 15 : La démonstration et l'expérimentation" },
-          { num: 16, titre: "Cours 16 : L'État, la justice et le droit" },
-          { num: 17, titre: "Cours 17 : La société et les échanges" },
-          { num: 18, titre: "Cours 18 : L'histoire et le progrès" },
-          { num: 19, titre: "Cours 19 : Le temps et l'existence" },
-          { num: 20, titre: "Cours 20 : Synthèse des auteurs clés du Bac" }
+          { num: 1,  titre: "Cours 1 : Méthodologie de la dissertation philosophique", url: "" },
+          { num: 2,  titre: "Cours 2 : Méthodologie du commentaire de texte", url: "" },
+          { num: 3,  titre: "Cours 3 : La conscience et l'inconscient", url: "" },
+          { num: 4,  titre: "Cours 4 : Le désir et les passions", url: "" },
+          { num: 5,  titre: "Cours 5 : Autrui et l'intersubjectivité", url: "" },
+          { num: 6,  titre: "Cours 6 : La liberté et le déterminisme", url: "" },
+          { num: 7,  titre: "Cours 7 : Le devoir et la morale", url: "" },
+          { num: 8,  titre: "Cours 8 : Le bonheur", url: "" },
+          { num: 9,  titre: "Cours 9 : La culture et la nature", url: "" },
+          { num: 10, titre: "Cours 10 : Le langage et la communication", url: "" },
+          { num: 11, titre: "Cours 11 : Le travail et la technique", url: "" },
+          { num: 12, titre: "Cours 12 : L'art et le beau", url: "" },
+          { num: 13, titre: "Cours 13 : La religion", url: "" },
+          { num: 14, titre: "Cours 14 : La science et la vérité", url: "" },
+          { num: 15, titre: "Cours 15 : La démonstration et l'expérimentation", url: "" },
+          { num: 16, titre: "Cours 16 : L'État, la justice et le droit", url: "" },
+          { num: 17, titre: "Cours 17 : La société et les échanges", url: "" },
+          { num: 18, titre: "Cours 18 : L'histoire et le progrès", url: "" },
+          { num: 19, titre: "Cours 19 : Le temps et l'existence", url: "" },
+          { num: 20, titre: "Cours 20 : Synthèse des auteurs clés du Bac", url: "" }
         ],
         francais: [
-          { num: 1,  titre: "Cours 1 : Méthodologie du résumé de texte" },
-          { num: 2,  titre: "Cours 2 : Méthodologie de la discussion" },
-          { num: 3,  titre: "Cours 3 : L'essai argumentatif" },
-          { num: 4,  titre: "Cours 4 : Le commentaire composé" },
-          { num: 5,  titre: "Cours 5 : Les figures de style essentielles" },
-          { num: 6,  titre: "Cours 6 : Les registres littéraires" },
-          { num: 7,  titre: "Cours 7 : Les connecteurs logiques et l'argumentation" },
-          { num: 8,  titre: "Cours 8 : Les propositions subordonnées" },
-          { num: 9,  titre: "Cours 9 : Valeurs des temps de l'indicatif" },
-          { num: 10, titre: "Cours 10 : L'emploi du subjonctif" },
-          { num: 11, titre: "Cours 11 : Discours direct, indirect et indirect libre" },
-          { num: 12, titre: "Cours 12 : L'énonciation et les indices de subjectivité" },
-          { num: 13, titre: "Cours 13 : La littérature engagée" },
-          { num: 14, titre: "Cours 14 : Le roman et ses personnages" },
-          { num: 15, titre: "Cours 15 : La poésie moderne et contemporaine" },
-          { num: 16, titre: "Cours 16 : Le théâtre : texte et représentation" },
-          { num: 17, titre: "Cours 17 : Littérature francophone et malgache" },
-          { num: 18, titre: "Cours 18 : Les accords grammaticaux complexes" },
-          { num: 19, titre: "Cours 19 : Enrichir son vocabulaire argumentatif" },
-          { num: 20, titre: "Cours 20 : Sujets types Bac Français corrigés" }
+          { num: 1,  titre: "Cours 1 : Méthodologie du résumé de texte", url: "" },
+          { num: 2,  titre: "Cours 2 : Méthodologie de la discussion", url: "" },
+          { num: 3,  titre: "Cours 3 : L'essai argumentatif", url: "" },
+          { num: 4,  titre: "Cours 4 : Le commentaire composé", url: "" },
+          { num: 5,  titre: "Cours 5 : Les figures de style essentielles", url: "" },
+          { num: 6,  titre: "Cours 6 : Les registres littéraires", url: "" },
+          { num: 7,  titre: "Cours 7 : Les connecteurs logiques et l'argumentation", url: "" },
+          { num: 8,  titre: "Cours 8 : Les propositions subordonnées", url: "" },
+          { num: 9,  titre: "Cours 9 : Valeurs des temps de l'indicatif", url: "" },
+          { num: 10, titre: "Cours 10 : L'emploi du subjonctif", url: "" },
+          { num: 11, titre: "Cours 11 : Discours direct, indirect et indirect libre", url: "" },
+          { num: 12, titre: "Cours 12 : L'énonciation et les indices de subjectivité", url: "" },
+          { num: 13, titre: "Cours 13 : La littérature engagée", url: "" },
+          { num: 14, titre: "Cours 14 : Le roman et ses personnages", url: "" },
+          { num: 15, titre: "Cours 15 : La poésie moderne et contemporaine", url: "" },
+          { num: 16, titre: "Cours 16 : Le théâtre : texte et représentation", url: "" },
+          { num: 17, titre: "Cours 17 : Littérature francophone et malgache", url: "" },
+          { num: 18, titre: "Cours 18 : Les accords grammaticaux complexes", url: "" },
+          { num: 19, titre: "Cours 19 : Enrichir son vocabulaire argumentatif", url: "" },
+          { num: 20, titre: "Cours 20 : Sujets types Bac Français corrigés", url: "" }
         ],
         anglais: [
-          { num: 1,  titre: "Cours 1 : Reading Comprehension Strategies" },
-          { num: 2,  titre: "Cours 2 : Present Tenses (Simple, Continuous, Perfect)" },
-          { num: 3,  titre: "Cours 3 : Past Tenses & Narrative" },
-          { num: 4,  titre: "Cours 4 : Future Forms & Modals" },
-          { num: 5,  titre: "Cours 5 : Conditional Sentences (Types 0, 1, 2, 3)" },
-          { num: 6,  titre: "Cours 6 : Passive Voice" },
-          { num: 7,  titre: "Cours 7 : Reported Speech" },
-          { num: 8,  titre: "Cours 8 : Relative Clauses" },
-          { num: 9,  titre: "Cours 9 : Comparatives and Superlatives" },
-          { num: 10, titre: "Cours 10 : Gerunds vs Infinitives" },
-          { num: 11, titre: "Cours 11 : Prepositions & Phrasal Verbs" },
-          { num: 12, titre: "Cours 12 : Linking Words for Essay Writing" },
-          { num: 13, titre: "Cours 13 : Writing an Argumentative Essay" },
-          { num: 14, titre: "Cours 14 : Writing a Formal & Informal Letter" },
-          { num: 15, titre: "Cours 15 : Science, Technology & Environment" },
-          { num: 16, titre: "Cours 16 : Health, Education & Society" },
-          { num: 17, titre: "Cours 17 : Word Formation (Prefixes & Suffixes)" },
-          { num: 18, titre: "Cours 18 : Asking & Answering Questions" },
-          { num: 19, titre: "Cours 19 : Common Mistakes to Avoid at the Bac" },
-          { num: 20, titre: "Cours 20 : Past Bac English Exam Practice" }
+          { num: 1,  titre: "Cours 1 : Reading Comprehension Strategies", url: "" },
+          { num: 2,  titre: "Cours 2 : Present Tenses (Simple, Continuous, Perfect)", url: "" },
+          { num: 3,  titre: "Cours 3 : Past Tenses & Narrative", url: "" },
+          { num: 4,  titre: "Cours 4 : Future Forms & Modals", url: "" },
+          { num: 5,  titre: "Cours 5 : Conditional Sentences (Types 0, 1, 2, 3)", url: "" },
+          { num: 6,  titre: "Cours 6 : Passive Voice", url: "" },
+          { num: 7,  titre: "Cours 7 : Reported Speech", url: "" },
+          { num: 8,  titre: "Cours 8 : Relative Clauses", url: "" },
+          { num: 9,  titre: "Cours 9 : Comparatives and Superlatives", url: "" },
+          { num: 10, titre: "Cours 10 : Gerunds vs Infinitives", url: "" },
+          { num: 11, titre: "Cours 11 : Prepositions & Phrasal Verbs", url: "" },
+          { num: 12, titre: "Cours 12 : Linking Words for Essay Writing", url: "" },
+          { num: 13, titre: "Cours 13 : Writing an Argumentative Essay", url: "" },
+          { num: 14, titre: "Cours 14 : Writing a Formal & Informal Letter", url: "" },
+          { num: 15, titre: "Cours 15 : Science, Technology & Environment", url: "" },
+          { num: 16, titre: "Cours 16 : Health, Education & Society", url: "" },
+          { num: 17, titre: "Cours 17 : Word Formation (Prefixes & Suffixes)", url: "" },
+          { num: 18, titre: "Cours 18 : Asking & Answering Questions", url: "" },
+          { num: 19, titre: "Cours 19 : Common Mistakes to Avoid at the Bac", url: "" },
+          { num: 20, titre: "Cours 20 : Past Bac English Exam Practice", url: "" }
         ],
         ses: [
-          { num: 1,  titre: "Cours 1 : Les sources de la croissance économique" },
-          { num: 2,  titre: "Cours 2 : Les fluctuations économiques et les crises" },
-          { num: 3,  titre: "Cours 3 : Le marché, l'offre et la demande" },
-          { num: 4,  titre: "Cours 4 : La concurrence parfaite et imparfaite" },
-          { num: 5,  titre: "Cours 5 : Les défaillances du marché et l'État" },
-          { num: 6,  titre: "Cours 6 : La monnaie et le financement de l'économie" },
-          { num: 7,  titre: "Cours 7 : Les politiques budgétaires et monétaires" },
-          { num: 8,  titre: "Cours 8 : Le commerce international et la mondialisation" },
-          { num: 9,  titre: "Cours 9 : Libre-échange et protectionnisme" },
-          { num: 10, titre: "Cours 10 : Le développement durable et ses enjeux" },
-          { num: 11, titre: "Cours 11 : La stratification sociale et les classes sociales" },
-          { num: 12, titre: "Cours 12 : La mobilité sociale" },
-          { num: 13, titre: "Cours 13 : La socialisation et la construction des identités" },
-          { num: 14, titre: "Cours 14 : Les liens sociaux et l'intégration" },
-          { num: 15, titre: "Cours 15 : Les conflits sociaux et l'action collective" },
-          { num: 16, titre: "Cours 16 : Les inégalités économiques et sociales" },
-          { num: 17, titre: "Cours 17 : La justice sociale et la protection sociale" },
-          { num: 18, titre: "Cours 18 : Le marché du travail et le chômage" },
-          { num: 19, titre: "Cours 19 : Méthodologie de l'épreuve composée en SES" },
-          { num: 20, titre: "Cours 20 : Lecture et analyse de documents statistiques" }
+          { num: 1,  titre: "Cours 1 : Les sources de la croissance économique", url: "" },
+          { num: 2,  titre: "Cours 2 : Les fluctuations économiques et les crises", url: "" },
+          { num: 3,  titre: "Cours 3 : Le marché, l'offre et la demande", url: "" },
+          { num: 4,  titre: "Cours 4 : La concurrence parfaite et imparfaite", url: "" },
+          { num: 5,  titre: "Cours 5 : Les défaillances du marché et l'État", url: "" },
+          { num: 6,  titre: "Cours 6 : La monnaie et le financement de l'économie", url: "" },
+          { num: 7,  titre: "Cours 7 : Les politiques budgétaires et monétaires", url: "" },
+          { num: 8,  titre: "Cours 8 : Le commerce international et la mondialisation", url: "" },
+          { num: 9,  titre: "Cours 9 : Libre-échange et protectionnisme", url: "" },
+          { num: 10, titre: "Cours 10 : Le développement durable et ses enjeux", url: "" },
+          { num: 11, titre: "Cours 11 : La stratification sociale et les classes sociales", url: "" },
+          { num: 12, titre: "Cours 12 : La mobilité sociale", url: "" },
+          { num: 13, titre: "Cours 13 : La socialisation et la construction des identités", url: "" },
+          { num: 14, titre: "Cours 14 : Les liens sociaux et l'intégration", url: "" },
+          { num: 15, titre: "Cours 15 : Les conflits sociaux et l'action collective", url: "" },
+          { num: 16, titre: "Cours 16 : Les inégalités économiques et sociales", url: "" },
+          { num: 17, titre: "Cours 17 : La justice sociale et la protection sociale", url: "" },
+          { num: 18, titre: "Cours 18 : Le marché du travail et le chômage", url: "" },
+          { num: 19, titre: "Cours 19 : Méthodologie de l'épreuve composée en SES", url: "" },
+          { num: 20, titre: "Cours 20 : Lecture et analyse de documents statistiques", url: "" }
         ],
         histgeo: [
-          { num: 1,  titre: "Cours 1 : Le monde au lendemain de la Seconde Guerre mondiale" },
-          { num: 2,  titre: "Cours 2 : La Guerre froide et la bipolarisation (1947-1991)" },
-          { num: 3,  titre: "Cours 3 : La décolonisation et l'émergence du Tiers-Monde" },
-          { num: 4,  titre: "Cours 4 : Madagascar de la colonisation à l'indépendance" },
-          { num: 5,  titre: "Cours 5 : Les Républiques à Madagascar depuis 1960" },
-          { num: 6,  titre: "Cours 6 : La fin de la Guerre froide et le nouvel ordre mondial" },
-          { num: 7,  titre: "Cours 7 : Les grandes puissances mondiales contemporaines" },
-          { num: 8,  titre: "Cours 8 : L'Organisation des Nations Unies (ONU)" },
-          { num: 9,  titre: "Cours 9 : Les conflits contemporains au Moyen-Orient et en Afrique" },
-          { num: 10, titre: "Cours 10 : L'intégration régionale (UA, SADC, COI)" },
-          { num: 11, titre: "Cours 11 : La mondialisation : acteurs, flux et réseaux" },
-          { num: 12, titre: "Cours 12 : Les inégalités de développement Nord-Sud" },
-          { num: 13, titre: "Cours 13 : Les espaces maritimes et géostratégiques" },
-          { num: 14, titre: "Cours 14 : Géographie physique et humaine de Madagascar" },
-          { num: 15, titre: "Cours 15 : L'économie de Madagascar : atouts et défis" },
-          { num: 16, titre: "Cours 16 : Les États-Unis : superpuissance mondiale" },
-          { num: 17, titre: "Cours 17 : L'Union Européenne dans la mondialisation" },
-          { num: 18, titre: "Cours 18 : La Chine et l'Asie orientale" },
-          { num: 19, titre: "Cours 19 : Méthodologie de la dissertation en Histoire-Géo" },
-          { num: 20, titre: "Cours 20 : Commentaire de document et croquis géographique" }
+          { num: 1,  titre: "Cours 1 : Le monde au lendemain de la Seconde Guerre mondiale", url: "" },
+          { num: 2,  titre: "Cours 2 : La Guerre froide et la bipolarisation (1947-1991)", url: "" },
+          { num: 3,  titre: "Cours 3 : La décolonisation et l'émergence du Tiers-Monde", url: "" },
+          { num: 4,  titre: "Cours 4 : Madagascar de la colonisation à l'indépendance", url: "" },
+          { num: 5,  titre: "Cours 5 : Les Républiques à Madagascar depuis 1960", url: "" },
+          { num: 6,  titre: "Cours 6 : La fin de la Guerre froide et le nouvel ordre mondial", url: "" },
+          { num: 7,  titre: "Cours 7 : Les grandes puissances mondiales contemporaines", url: "" },
+          { num: 8,  titre: "Cours 8 : L'Organisation des Nations Unies (ONU)", url: "" },
+          { num: 9,  titre: "Cours 9 : Les conflits contemporains au Moyen-Orient et en Afrique", url: "" },
+          { num: 10, titre: "Cours 10 : L'intégration régionale (UA, SADC, COI)", url: "" },
+          { num: 11, titre: "Cours 11 : La mondialisation : acteurs, flux et réseaux", url: "" },
+          { num: 12, titre: "Cours 12 : Les inégalités de développement Nord-Sud", url: "" },
+          { num: 13, titre: "Cours 13 : Les espaces maritimes et géostratégiques", url: "" },
+          { num: 14, titre: "Cours 14 : Géographie physique et humaine de Madagascar", url: "" },
+          { num: 15, titre: "Cours 15 : L'économie de Madagascar : atouts et défis", url: "" },
+          { num: 16, titre: "Cours 16 : Les États-Unis : superpuissance mondiale", url: "" },
+          { num: 17, titre: "Cours 17 : L'Union Européenne dans la mondialisation", url: "" },
+          { num: 18, titre: "Cours 18 : La Chine et l'Asie orientale", url: "" },
+          { num: 19, titre: "Cours 19 : Méthodologie de la dissertation en Histoire-Géo", url: "" },
+          { num: 20, titre: "Cours 20 : Commentaire de document et croquis géographique", url: "" }
         ]
       },
       videos: {
         maths: [
-          { num: 1,  titre: "Vidéo 1 : Nombres complexes (Forme algébrique & trigonométrique)", duree: "12:00" },
-          { num: 2,  titre: "Vidéo 2 : Nombres complexes et géométrie", duree: "14:15" },
-          { num: 3,  titre: "Vidéo 3 : Limites et continuité d'une fonction", duree: "11:30" },
-          { num: 4,  titre: "Vidéo 4 : Dérivabilité et étude de fonctions", duree: "15:00" },
-          { num: 5,  titre: "Vidéo 5 : Fonction logarithme népérien (ln)", duree: "13:20" },
-          { num: 6,  titre: "Vidéo 6 : Fonction exponentielle (exp)", duree: "12:45" },
-          { num: 7,  titre: "Vidéo 7 : Fonctions puissances et croissance comparée", duree: "10:10" },
-          { num: 8,  titre: "Vidéo 8 : Primitives d'une fonction continue", duree: "11:50" },
-          { num: 9,  titre: "Vidéo 9 : Calcul intégral et aires", duree: "16:00" },
-          { num: 10, titre: "Vidéo 10 : Équations différentielles linéaires", duree: "13:40" },
-          { num: 11, titre: "Vidéo 11 : Suites numériques et récurrence", duree: "14:05" },
-          { num: 12, titre: "Vidéo 12 : Suites adjacentes et convergence", duree: "11:15" },
-          { num: 13, titre: "Vidéo 13 : Dénombrement et analyse combinatoire", duree: "12:30" },
-          { num: 14, titre: "Vidéo 14 : Probabilités conditionnelles et indépendance", duree: "13:55" },
-          { num: 15, titre: "Vidéo 15 : Variables aléatoires et loi binomiale", duree: "14:20" },
-          { num: 16, titre: "Vidéo 16 : Arithmétique dans Z", duree: "15:10" },
-          { num: 17, titre: "Vidéo 17 : Nombres premiers et théorème de Bézout", duree: "12:00" },
-          { num: 18, titre: "Vidéo 18 : Géométrie dans l'espace (Produit scalaire)", duree: "14:45" },
-          { num: 19, titre: "Vidéo 19 : Droites et plans de l'espace", duree: "13:10" },
-          { num: 20, titre: "Vidéo 20 : Similitudes planes directes", duree: "15:30" }
+          { num: 1,  titre: "Vidéo 1 : Nombres complexes (Forme algébrique & trigonométrique)", duree: "12:00", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Nombres complexes et géométrie", duree: "14:15", url: "" },
+          { num: 3,  titre: "Vidéo 3 : Limites et continuité d'une fonction", duree: "11:30", url: "" },
+          { num: 4,  titre: "Vidéo 4 : Dérivabilité et étude de fonctions", duree: "15:00", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Fonction logarithme népérien (ln)", duree: "13:20", url: "" },
+          { num: 6,  titre: "Vidéo 6 : Fonction exponentielle (exp)", duree: "12:45", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Fonctions puissances et croissance comparée", duree: "10:10", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Primitives d'une fonction continue", duree: "11:50", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Calcul intégral et aires", duree: "16:00", url: "" },
+          { num: 10, titre: "Vidéo 10 : Équations différentielles linéaires", duree: "13:40", url: "" },
+          { num: 11, titre: "Vidéo 11 : Suites numériques et récurrence", duree: "14:05", url: "" },
+          { num: 12, titre: "Vidéo 12 : Suites adjacentes et convergence", duree: "11:15", url: "" },
+          { num: 13, titre: "Vidéo 13 : Dénombrement et analyse combinatoire", duree: "12:30", url: "" },
+          { num: 14, titre: "Vidéo 14 : Probabilités conditionnelles et indépendance", duree: "13:55", url: "" },
+          { num: 15, titre: "Vidéo 15 : Variables aléatoires et loi binomiale", duree: "14:20", url: "" },
+          { num: 16, titre: "Vidéo 16 : Arithmétique dans Z", duree: "15:10", url: "" },
+          { num: 17, titre: "Vidéo 17 : Nombres premiers et théorème de Bézout", duree: "12:00", url: "" },
+          { num: 18, titre: "Vidéo 18 : Géométrie dans l'espace (Produit scalaire)", duree: "14:45", url: "" },
+          { num: 19, titre: "Vidéo 19 : Droites et plans de l'espace", duree: "13:10", url: "" },
+          { num: 20, titre: "Vidéo 20 : Similitudes planes directes", duree: "15:30", url: "" }
         ],
         pc: [
-          { num: 1,  titre: "Vidéo 1 : Cinématique du point matériel", duree: "11:20" },
-          { num: 2,  titre: "Vidéo 2 : Les trois lois de Newton", duree: "13:45" },
-          { num: 3,  titre: "Vidéo 3 : Mouvement dans un champ de pesanteur uniforme", duree: "14:10" },
-          { num: 4,  titre: "Vidéo 4 : Mouvement des satellites et planètes", duree: "12:30" },
-          { num: 5,  titre: "Vidéo 5 : Oscillateurs mécaniques libres", duree: "15:00" },
-          { num: 6,  titre: "Vidéo 6 : Champ magnétique et force de Lorentz", duree: "13:15" },
-          { num: 7,  titre: "Vidéo 7 : Induction électromagnétique et loi de Lenz", duree: "12:40" },
-          { num: 8,  titre: "Vidéo 8 : Dipôle RC (Charge et décharge)", duree: "14:25" },
-          { num: 9,  titre: "Vidéo 9 : Dipôle RL et bobine", duree: "13:05" },
-          { num: 10, titre: "Vidéo 10 : Circuit RLC série en régime forcé", duree: "16:20" },
-          { num: 11, titre: "Vidéo 11 : Ondes mécaniques progressives", duree: "11:50" },
-          { num: 12, titre: "Vidéo 12 : Interférences lumineuses", duree: "14:00" },
-          { num: 13, titre: "Vidéo 13 : Radioactivité et réactions nucléaires", duree: "12:15" },
-          { num: 14, titre: "Vidéo 14 : Cinétique chimique", duree: "11:40" },
-          { num: 15, titre: "Vidéo 15 : Autoprotolyse de l'eau et pH", duree: "10:55" },
-          { num: 16, titre: "Vidéo 16 : Acides forts et bases fortes", duree: "12:35" },
-          { num: 17, titre: "Vidéo 17 : Acides faibles, bases faibles et tampons", duree: "14:50" },
-          { num: 18, titre: "Vidéo 18 : Dosages acido-basiques", duree: "15:15" },
-          { num: 19, titre: "Vidéo 19 : Les alcools et leurs oxydations", duree: "12:10" },
-          { num: 20, titre: "Vidéo 20 : Acides carboxyliques, esters et saponification", duree: "13:50" }
+          { num: 1,  titre: "Vidéo 1 : Cinématique du point matériel", duree: "11:20", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Les trois lois de Newton", duree: "13:45", url: "" },
+          { num: 3,  titre: "Vidéo 3 : Mouvement dans un champ de pesanteur uniforme", duree: "14:10", url: "" },
+          { num: 4,  titre: "Vidéo 4 : Mouvement des satellites et planètes", duree: "12:30", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Oscillateurs mécaniques libres", duree: "15:00", url: "" },
+          { num: 6,  titre: "Vidéo 6 : Champ magnétique et force de Lorentz", duree: "13:15", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Induction électromagnétique et loi de Lenz", duree: "12:40", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Dipôle RC (Charge et décharge)", duree: "14:25", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Dipôle RL et bobine", duree: "13:05", url: "" },
+          { num: 10, titre: "Vidéo 10 : Circuit RLC série en régime forcé", duree: "16:20", url: "" },
+          { num: 11, titre: "Vidéo 11 : Ondes mécaniques progressives", duree: "11:50", url: "" },
+          { num: 12, titre: "Vidéo 12 : Interférences lumineuses", duree: "14:00", url: "" },
+          { num: 13, titre: "Vidéo 13 : Radioactivité et réactions nucléaires", duree: "12:15", url: "" },
+          { num: 14, titre: "Vidéo 14 : Cinétique chimique", duree: "11:40", url: "" },
+          { num: 15, titre: "Vidéo 15 : Autoprotolyse de l'eau et pH", duree: "10:55", url: "" },
+          { num: 16, titre: "Vidéo 16 : Acides forts et bases fortes", duree: "12:35", url: "" },
+          { num: 17, titre: "Vidéo 17 : Acides faibles, bases faibles et tampons", duree: "14:50", url: "" },
+          { num: 18, titre: "Vidéo 18 : Dosages acido-basiques", duree: "15:15", url: "" },
+          { num: 19, titre: "Vidéo 19 : Les alcools et leurs oxydations", duree: "12:10", url: "" },
+          { num: 20, titre: "Vidéo 20 : Acides carboxyliques, esters et saponification", duree: "13:50", url: "" }
         ],
         svt: [
-          { num: 1,  titre: "Vidéo 1 : Structure et réplication de l'ADN", duree: "10:40" },
-          { num: 2,  titre: "Vidéo 2 : Synthèse des protéines", duree: "12:20" },
-          { num: 3,  titre: "Vidéo 3 : La mitose et le cycle cellulaire", duree: "09:50" },
-          { num: 4,  titre: "Vidéo 4 : La méiose et le brassage chromosomique", duree: "13:30" },
-          { num: 5,  titre: "Vidéo 5 : Lois de Mendel (Monohybridisme)", duree: "11:45" },
-          { num: 6,  titre: "Vidéo 6 : Dihybridisme et gènes liés", duree: "14:15" },
-          { num: 7,  titre: "Vidéo 7 : Génétique humaine et arbres généalogiques", duree: "13:00" },
-          { num: 8,  titre: "Vidéo 8 : Gamétogenèse chez l'Homme", duree: "11:10" },
-          { num: 9,  titre: "Vidéo 9 : Fécondation et développement embryonnaire", duree: "12:05" },
-          { num: 10, titre: "Vidéo 10 : Régulation des cycles sexuels", duree: "13:40" },
-          { num: 11, titre: "Vidéo 11 : Maîtrise de la reproduction", duree: "10:25" },
-          { num: 12, titre: "Vidéo 12 : Le tissu nerveux et le potentiel d'action", duree: "12:50" },
-          { num: 13, titre: "Vidéo 13 : La transmission synaptique", duree: "11:35" },
-          { num: 14, titre: "Vidéo 14 : Le réflexe myotatique", duree: "10:15" },
-          { num: 15, titre: "Vidéo 15 : Activité cardiaque et pression artérielle", duree: "13:20" },
-          { num: 16, titre: "Vidéo 16 : Régulation de la glycémie", duree: "12:00" },
-          { num: 17, titre: "Vidéo 17 : Le système immunitaire", duree: "14:30" },
-          { num: 18, titre: "Vidéo 18 : Dysfonctionnements immunitaires et VIH", duree: "11:55" },
-          { num: 19, titre: "Vidéo 19 : Cartographie géologique", duree: "15:10" },
-          { num: 20, titre: "Vidéo 20 : Géologie de Madagascar", duree: "13:45" }
+          { num: 1,  titre: "Vidéo 1 : Structure et réplication de l'ADN", duree: "10:40", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Synthèse des protéines", duree: "12:20", url: "" },
+          { num: 3,  titre: "Vidéo 3 : La mitose et le cycle cellulaire", duree: "09:50", url: "" },
+          { num: 4,  titre: "Vidéo 4 : La méiose et le brassage chromosomique", duree: "13:30", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Lois de Mendel (Monohybridisme)", duree: "11:45", url: "" },
+          { num: 6,  titre: "Vidéo 6 : Dihybridisme et gènes liés", duree: "14:15", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Génétique humaine et arbres généalogiques", duree: "13:00", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Gamétogenèse chez l'Homme", duree: "11:10", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Fécondation et développement embryonnaire", duree: "12:05", url: "" },
+          { num: 10, titre: "Vidéo 10 : Régulation des cycles sexuels", duree: "13:40", url: "" },
+          { num: 11, titre: "Vidéo 11 : Maîtrise de la reproduction", duree: "10:25", url: "" },
+          { num: 12, titre: "Vidéo 12 : Le tissu nerveux et le potentiel d'action", duree: "12:50", url: "" },
+          { num: 13, titre: "Vidéo 13 : La transmission synaptique", duree: "11:35", url: "" },
+          { num: 14, titre: "Vidéo 14 : Le réflexe myotatique", duree: "10:15", url: "" },
+          { num: 15, titre: "Vidéo 15 : Activité cardiaque et pression artérielle", duree: "13:20", url: "" },
+          { num: 16, titre: "Vidéo 16 : Régulation de la glycémie", duree: "12:00", url: "" },
+          { num: 17, titre: "Vidéo 17 : Le système immunitaire", duree: "14:30", url: "" },
+          { num: 18, titre: "Vidéo 18 : Dysfonctionnements immunitaires et VIH", duree: "11:55", url: "" },
+          { num: 19, titre: "Vidéo 19 : Cartographie géologique", duree: "15:10", url: "" },
+          { num: 20, titre: "Vidéo 20 : Géologie de Madagascar", duree: "13:45", url: "" }
         ],
         philo: [
-          { num: 1,  titre: "Vidéo 1 : Méthodologie de la dissertation philosophique", duree: "14:00" },
-          { num: 2,  titre: "Vidéo 2 : Méthodologie du commentaire de texte", duree: "13:20" },
-          { num: 3,  titre: "Vidéo 3 : La conscience et l'inconscient", duree: "12:15" },
-          { num: 4,  titre: "Vidéo 4 : Le désir et les passions", duree: "11:30" },
-          { num: 5,  titre: "Vidéo 5 : Autrui et l'intersubjectivité", duree: "10:45" },
-          { num: 6,  titre: "Vidéo 6 : La liberté et le déterminisme", duree: "13:10" },
-          { num: 7,  titre: "Vidéo 7 : Le devoir et la morale", duree: "11:50" },
-          { num: 8,  titre: "Vidéo 8 : Le bonheur", duree: "10:20" },
-          { num: 9,  titre: "Vidéo 9 : La culture et la nature", duree: "11:05" },
-          { num: 10, titre: "Vidéo 10 : Le langage et la communication", duree: "10:40" },
-          { num: 11, titre: "Vidéo 11 : Le travail et la technique", duree: "12:00" },
-          { num: 12, titre: "Vidéo 12 : L'art et le beau", duree: "10:55" },
-          { num: 13, titre: "Vidéo 13 : La religion", duree: "11:15" },
-          { num: 14, titre: "Vidéo 14 : La science et la vérité", duree: "13:35" },
-          { num: 15, titre: "Vidéo 15 : La démonstration et l'expérimentation", duree: "12:25" },
-          { num: 16, titre: "Vidéo 16 : L'État, la justice et le droit", duree: "13:00" },
-          { num: 17, titre: "Vidéo 17 : La société et les échanges", duree: "10:50" },
-          { num: 18, titre: "Vidéo 18 : L'histoire et le progrès", duree: "11:40" },
-          { num: 19, titre: "Vidéo 19 : Le temps et l'existence", duree: "11:20" },
-          { num: 20, titre: "Vidéo 20 : Synthèse des auteurs clés du Bac", duree: "15:00" }
+          { num: 1,  titre: "Vidéo 1 : Méthodologie de la dissertation philosophique", duree: "14:00", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Méthodologie du commentaire de texte", duree: "13:20", url: "" },
+          { num: 3,  titre: "Vidéo 3 : La conscience et l'inconscient", duree: "12:15", url: "" },
+          { num: 4,  titre: "Vidéo 4 : Le désir et les passions", duree: "11:30", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Autrui et l'intersubjectivité", duree: "10:45", url: "" },
+          { num: 6,  titre: "Vidéo 6 : La liberté et le déterminisme", duree: "13:10", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Le devoir et la morale", duree: "11:50", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Le bonheur", duree: "10:20", url: "" },
+          { num: 9,  titre: "Vidéo 9 : La culture et la nature", duree: "11:05", url: "" },
+          { num: 10, titre: "Vidéo 10 : Le langage et la communication", duree: "10:40", url: "" },
+          { num: 11, titre: "Vidéo 11 : Le travail et la technique", duree: "12:00", url: "" },
+          { num: 12, titre: "Vidéo 12 : L'art et le beau", duree: "10:55", url: "" },
+          { num: 13, titre: "Vidéo 13 : La religion", duree: "11:15", url: "" },
+          { num: 14, titre: "Vidéo 14 : La science et la vérité", duree: "13:35", url: "" },
+          { num: 15, titre: "Vidéo 15 : La démonstration et l'expérimentation", duree: "12:25", url: "" },
+          { num: 16, titre: "Vidéo 16 : L'État, la justice et le droit", duree: "13:00", url: "" },
+          { num: 17, titre: "Vidéo 17 : La société et les échanges", duree: "10:50", url: "" },
+          { num: 18, titre: "Vidéo 18 : L'histoire et le progrès", duree: "11:40", url: "" },
+          { num: 19, titre: "Vidéo 19 : Le temps et l'existence", duree: "11:20", url: "" },
+          { num: 20, titre: "Vidéo 20 : Synthèse des auteurs clés du Bac", duree: "15:00", url: "" }
         ],
         francais: [
-          { num: 1,  titre: "Vidéo 1 : Méthodologie du résumé de texte", duree: "11:30" },
-          { num: 2,  titre: "Vidéo 2 : Méthodologie de la discussion", duree: "12:15" },
-          { num: 3,  titre: "Vidéo 3 : L'essai argumentatif", duree: "13:00" },
-          { num: 4,  titre: "Vidéo 4 : Le commentaire composé", duree: "14:10" },
-          { num: 5,  titre: "Vidéo 5 : Les figures de style essentielles", duree: "10:45" },
-          { num: 6,  titre: "Vidéo 6 : Les registres littéraires", duree: "09:55" },
-          { num: 7,  titre: "Vidéo 7 : Les connecteurs logiques", duree: "08:50" },
-          { num: 8,  titre: "Vidéo 8 : Les propositions subordonnées", duree: "11:20" },
-          { num: 9,  titre: "Vidéo 9 : Valeurs des temps de l'indicatif", duree: "10:15" },
-          { num: 10, titre: "Vidéo 10 : L'emploi du subjonctif", duree: "09:40" },
-          { num: 11, titre: "Vidéo 11 : Discours direct et indirect", duree: "10:30" },
-          { num: 12, titre: "Vidéo 12 : L'énonciation", duree: "09:20" },
-          { num: 13, titre: "Vidéo 13 : La littérature engagée", duree: "11:50" },
-          { num: 14, titre: "Vidéo 14 : Le roman et ses personnages", duree: "11:10" },
-          { num: 15, titre: "Vidéo 15 : La poésie moderne", duree: "10:05" },
-          { num: 16, titre: "Vidéo 16 : Le théâtre : texte et représentation", duree: "11:40" },
-          { num: 17, titre: "Vidéo 17 : Littérature francophone et malgache", duree: "12:25" },
-          { num: 18, titre: "Vidéo 18 : Les accords grammaticaux complexes", duree: "09:35" },
-          { num: 19, titre: "Vidéo 19 : Vocabulaire argumentatif", duree: "08:45" },
-          { num: 20, titre: "Vidéo 20 : Sujets types Bac Français corrigés", duree: "14:30" }
+          { num: 1,  titre: "Vidéo 1 : Méthodologie du résumé de texte", duree: "11:30", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Méthodologie de la discussion", duree: "12:15", url: "" },
+          { num: 3,  titre: "Vidéo 3 : L'essai argumentatif", duree: "13:00", url: "" },
+          { num: 4,  titre: "Vidéo 4 : Le commentaire composé", duree: "14:10", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Les figures de style essentielles", duree: "10:45", url: "" },
+          { num: 6,  titre: "Vidéo 6 : Les registres littéraires", duree: "09:55", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Les connecteurs logiques", duree: "08:50", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Les propositions subordonnées", duree: "11:20", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Valeurs des temps de l'indicatif", duree: "10:15", url: "" },
+          { num: 10, titre: "Vidéo 10 : L'emploi du subjonctif", duree: "09:40", url: "" },
+          { num: 11, titre: "Vidéo 11 : Discours direct et indirect", duree: "10:30", url: "" },
+          { num: 12, titre: "Vidéo 12 : L'énonciation", duree: "09:20", url: "" },
+          { num: 13, titre: "Vidéo 13 : La littérature engagée", duree: "11:50", url: "" },
+          { num: 14, titre: "Vidéo 14 : Le roman et ses personnages", duree: "11:10", url: "" },
+          { num: 15, titre: "Vidéo 15 : La poésie moderne", duree: "10:05", url: "" },
+          { num: 16, titre: "Vidéo 16 : Le théâtre : texte et représentation", duree: "11:40", url: "" },
+          { num: 17, titre: "Vidéo 17 : Littérature francophone et malgache", duree: "12:25", url: "" },
+          { num: 18, titre: "Vidéo 18 : Les accords grammaticaux complexes", duree: "09:35", url: "" },
+          { num: 19, titre: "Vidéo 19 : Vocabulaire argumentatif", duree: "08:45", url: "" },
+          { num: 20, titre: "Vidéo 20 : Sujets types Bac Français corrigés", duree: "14:30", url: "" }
         ],
         anglais: [
-          { num: 1,  titre: "Vidéo 1 : Reading Comprehension Strategies", duree: "10:15" },
-          { num: 2,  titre: "Vidéo 2 : Present Tenses", duree: "11:00" },
-          { num: 3,  titre: "Vidéo 3 : Past Tenses & Narrative", duree: "10:45" },
-          { num: 4,  titre: "Vidéo 4 : Future Forms & Modals", duree: "09:50" },
-          { num: 5,  titre: "Vidéo 5 : Conditional Sentences (Types 0, 1, 2, 3)", duree: "12:10" },
-          { num: 6,  titre: "Vidéo 6 : Passive Voice", duree: "10:30" },
-          { num: 7,  titre: "Vidéo 7 : Reported Speech", duree: "11:40" },
-          { num: 8,  titre: "Vidéo 8 : Relative Clauses", duree: "09:35" },
-          { num: 9,  titre: "Vidéo 9 : Comparatives and Superlatives", duree: "08:55" },
-          { num: 10, titre: "Vidéo 10 : Gerunds vs Infinitives", duree: "10:20" },
-          { num: 11, titre: "Vidéo 11 : Prepositions & Phrasal Verbs", duree: "11:15" },
-          { num: 12, titre: "Vidéo 12 : Linking Words for Essay Writing", duree: "09:10" },
-          { num: 13, titre: "Vidéo 13 : Writing an Argumentative Essay", duree: "12:30" },
-          { num: 14, titre: "Vidéo 14 : Writing a Formal & Informal Letter", duree: "10:05" },
-          { num: 15, titre: "Vidéo 15 : Science & Environment Vocabulary", duree: "09:40" },
-          { num: 16, titre: "Vidéo 16 : Health & Society Vocabulary", duree: "09:25" },
-          { num: 17, titre: "Vidéo 17 : Word Formation", duree: "08:50" },
-          { num: 18, titre: "Vidéo 18 : Asking & Answering Questions", duree: "09:15" },
-          { num: 19, titre: "Vidéo 19 : Common Mistakes to Avoid", duree: "10:50" },
-          { num: 20, titre: "Vidéo 20 : Past Bac English Exam Practice", duree: "13:45" }
+          { num: 1,  titre: "Vidéo 1 : Reading Comprehension Strategies", duree: "10:15", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Present Tenses", duree: "11:00", url: "" },
+          { num: 3,  titre: "Vidéo 3 : Past Tenses & Narrative", duree: "10:45", url: "" },
+          { num: 4,  titre: "Vidéo 4 : Future Forms & Modals", duree: "09:50", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Conditional Sentences (Types 0, 1, 2, 3)", duree: "12:10", url: "" },
+          { num: 6,  titre: "Vidéo 6 : Passive Voice", duree: "10:30", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Reported Speech", duree: "11:40", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Relative Clauses", duree: "09:35", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Comparatives and Superlatives", duree: "08:55", url: "" },
+          { num: 10, titre: "Vidéo 10 : Gerunds vs Infinitives", duree: "10:20", url: "" },
+          { num: 11, titre: "Vidéo 11 : Prepositions & Phrasal Verbs", duree: "11:15", url: "" },
+          { num: 12, titre: "Vidéo 12 : Linking Words for Essay Writing", duree: "09:10", url: "" },
+          { num: 13, titre: "Vidéo 13 : Writing an Argumentative Essay", duree: "12:30", url: "" },
+          { num: 14, titre: "Vidéo 14 : Writing a Formal & Informal Letter", duree: "10:05", url: "" },
+          { num: 15, titre: "Vidéo 15 : Science & Environment Vocabulary", duree: "09:40", url: "" },
+          { num: 16, titre: "Vidéo 16 : Health & Society Vocabulary", duree: "09:25", url: "" },
+          { num: 17, titre: "Vidéo 17 : Word Formation", duree: "08:50", url: "" },
+          { num: 18, titre: "Vidéo 18 : Asking & Answering Questions", duree: "09:15", url: "" },
+          { num: 19, titre: "Vidéo 19 : Common Mistakes to Avoid", duree: "10:50", url: "" },
+          { num: 20, titre: "Vidéo 20 : Past Bac English Exam Practice", duree: "13:45", url: "" }
         ],
         ses: [
-          { num: 1,  titre: "Vidéo 1 : Les sources de la croissance économique", duree: "12:20" },
-          { num: 2,  titre: "Vidéo 2 : Les fluctuations économiques et les crises", duree: "11:45" },
-          { num: 3,  titre: "Vidéo 3 : Le marché, l'offre et la demande", duree: "10:50" },
-          { num: 4,  titre: "Vidéo 4 : La concurrence parfaite et imparfaite", duree: "11:30" },
-          { num: 5,  titre: "Vidéo 5 : Les défaillances du marché", duree: "12:10" },
-          { num: 6,  titre: "Vidéo 6 : La monnaie et le financement", duree: "11:15" },
-          { num: 7,  titre: "Vidéo 7 : Les politiques budgétaires et monétaires", duree: "13:05" },
-          { num: 8,  titre: "Vidéo 8 : Le commerce international", duree: "12:40" },
-          { num: 9,  titre: "Vidéo 9 : Libre-échange et protectionnisme", duree: "10:35" },
-          { num: 10, titre: "Vidéo 10 : Le développement durable", duree: "11:00" },
-          { num: 11, titre: "Vidéo 11 : La stratification sociale", duree: "11:55" },
-          { num: 12, titre: "Vidéo 12 : La mobilité sociale", duree: "12:15" },
-          { num: 13, titre: "Vidéo 13 : La socialisation", duree: "10:25" },
-          { num: 14, titre: "Vidéo 14 : Les liens sociaux et l'intégration", duree: "11:10" },
-          { num: 15, titre: "Vidéo 15 : Les conflits sociaux", duree: "10:40" },
-          { num: 16, titre: "Vidéo 16 : Les inégalités économiques et sociales", duree: "12:00" },
-          { num: 17, titre: "Vidéo 17 : La justice sociale", duree: "11:35" },
-          { num: 18, titre: "Vidéo 18 : Le marché du travail et le chômage", duree: "12:50" },
-          { num: 19, titre: "Vidéo 19 : Méthodologie de l'épreuve composée", duree: "13:20" },
-          { num: 20, titre: "Vidéo 20 : Analyse de documents statistiques", duree: "11:45" }
+          { num: 1,  titre: "Vidéo 1 : Les sources de la croissance économique", duree: "12:20", url: "" },
+          { num: 2,  titre: "Vidéo 2 : Les fluctuations économiques et les crises", duree: "11:45", url: "" },
+          { num: 3,  titre: "Vidéo 3 : Le marché, l'offre et la demande", duree: "10:50", url: "" },
+          { num: 4,  titre: "Vidéo 4 : La concurrence parfaite et imparfaite", duree: "11:30", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Les défaillances du marché", duree: "12:10", url: "" },
+          { num: 6,  titre: "Vidéo 6 : La monnaie et le financement", duree: "11:15", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Les politiques budgétaires et monétaires", duree: "13:05", url: "" },
+          { num: 8,  titre: "Vidéo 8 : Le commerce international", duree: "12:40", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Libre-échange et protectionnisme", duree: "10:35", url: "" },
+          { num: 10, titre: "Vidéo 10 : Le développement durable", duree: "11:00", url: "" },
+          { num: 11, titre: "Vidéo 11 : La stratification sociale", duree: "11:55", url: "" },
+          { num: 12, titre: "Vidéo 12 : La mobilité sociale", duree: "12:15", url: "" },
+          { num: 13, titre: "Vidéo 13 : La socialisation", duree: "10:25", url: "" },
+          { num: 14, titre: "Vidéo 14 : Les liens sociaux et l'intégration", duree: "11:10", url: "" },
+          { num: 15, titre: "Vidéo 15 : Les conflits sociaux", duree: "10:40", url: "" },
+          { num: 16, titre: "Vidéo 16 : Les inégalités économiques et sociales", duree: "12:00", url: "" },
+          { num: 17, titre: "Vidéo 17 : La justice sociale", duree: "11:35", url: "" },
+          { num: 18, titre: "Vidéo 18 : Le marché du travail et le chômage", duree: "12:50", url: "" },
+          { num: 19, titre: "Vidéo 19 : Méthodologie de l'épreuve composée", duree: "13:20", url: "" },
+          { num: 20, titre: "Vidéo 20 : Analyse de documents statistiques", duree: "11:45", url: "" }
         ],
         histgeo: [
-          { num: 1,  titre: "Vidéo 1 : Le monde au lendemain de 1945", duree: "12:30" },
-          { num: 2,  titre: "Vidéo 2 : La Guerre froide (1947-1991)", duree: "14:15" },
-          { num: 3,  titre: "Vidéo 3 : La décolonisation et le Tiers-Monde", duree: "13:00" },
-          { num: 4,  titre: "Vidéo 4 : Madagascar vers l'indépendance (1960)", duree: "12:45" },
-          { num: 5,  titre: "Vidéo 5 : Les Républiques à Madagascar depuis 1960", duree: "13:20" },
-          { num: 6,  titre: "Vidéo 6 : La fin de la Guerre froide", duree: "11:10" },
-          { num: 7,  titre: "Vidéo 7 : Les grandes puissances mondiales", duree: "12:05" },
-          { num: 8,  titre: "Vidéo 8 : L'Organisation des Nations Unies (ONU)", duree: "10:40" },
-          { num: 9,  titre: "Vidéo 9 : Les conflits contemporains", duree: "12:55" },
-          { num: 10, titre: "Vidéo 10 : L'intégration régionale (UA, SADC, COI)", duree: "11:25" },
-          { num: 11, titre: "Vidéo 11 : La mondialisation : acteurs et flux", duree: "13:15" },
-          { num: 12, titre: "Vidéo 12 : Les inégalités Nord-Sud", duree: "11:30" },
-          { num: 13, titre: "Vidéo 13 : Les espaces maritimes", duree: "10:50" },
-          { num: 14, titre: "Vidéo 14 : Géographie physique et humaine de Madagascar", duree: "13:40" },
-          { num: 15, titre: "Vidéo 15 : L'économie de Madagascar", duree: "12:20" },
-          { num: 16, titre: "Vidéo 16 : Les États-Unis : superpuissance", duree: "11:45" },
-          { num: 17, titre: "Vidéo 17 : L'Union Européenne", duree: "11:15" },
-          { num: 18, titre: "Vidéo 18 : La Chine et l'Asie orientale", duree: "12:35" },
-          { num: 19, titre: "Vidéo 19 : Méthodologie de la dissertation", duree: "13:10" },
-          { num: 20, titre: "Vidéo 20 : Commentaire de document et croquis", duree: "12:50" }
+          { num: 1,  titre: "Vidéo 1 : Le monde au lendemain de 1945", duree: "12:30", url: "" },
+          { num: 2,  titre: "Vidéo 2 : La Guerre froide (1947-1991)", duree: "14:15", url: "" },
+          { num: 3,  titre: "Vidéo 3 : La décolonisation et le Tiers-Monde", duree: "13:00", url: "" },
+          { num: 4,  titre: "Vidéo 4 : Madagascar vers l'indépendance (1960)", duree: "12:45", url: "" },
+          { num: 5,  titre: "Vidéo 5 : Les Républiques à Madagascar depuis 1960", duree: "13:20", url: "" },
+          { num: 6,  titre: "Vidéo 6 : La fin de la Guerre froide", duree: "11:10", url: "" },
+          { num: 7,  titre: "Vidéo 7 : Les grandes puissances mondiales", duree: "12:05", url: "" },
+          { num: 8,  titre: "Vidéo 8 : L'Organisation des Nations Unies (ONU)", duree: "10:40", url: "" },
+          { num: 9,  titre: "Vidéo 9 : Les conflits contemporains", duree: "12:55", url: "" },
+          { num: 10, titre: "Vidéo 10 : L'intégration régionale (UA, SADC, COI)", duree: "11:25", url: "" },
+          { num: 11, titre: "Vidéo 11 : La mondialisation : acteurs et flux", duree: "13:15", url: "" },
+          { num: 12, titre: "Vidéo 12 : Les inégalités Nord-Sud", duree: "11:30", url: "" },
+          { num: 13, titre: "Vidéo 13 : Les espaces maritimes", duree: "10:50", url: "" },
+          { num: 14, titre: "Vidéo 14 : Géographie physique et humaine de Madagascar", duree: "13:40", url: "" },
+          { num: 15, titre: "Vidéo 15 : L'économie de Madagascar", duree: "12:20", url: "" },
+          { num: 16, titre: "Vidéo 16 : Les États-Unis : superpuissance", duree: "11:45", url: "" },
+          { num: 17, titre: "Vidéo 17 : L'Union Européenne", duree: "11:15", url: "" },
+          { num: 18, titre: "Vidéo 18 : La Chine et l'Asie orientale", duree: "12:35", url: "" },
+          { num: 19, titre: "Vidéo 19 : Méthodologie de la dissertation", duree: "13:10", url: "" },
+          { num: 20, titre: "Vidéo 20 : Commentaire de document et croquis", duree: "12:50", url: "" }
         ]
       }
     };
 
     /* =========================================================================
-       2. STOCKAGE INTERNE À L'APPLICATION (INDEXEDDB)
+       2. STOCKAGE INTERNE À L'APPLICATION (INDEXEDDB — LIENS INVISIBLES)
        ========================================================================= */
     var db = null;
-    var DB_NAME = 'PrepBaccSerieS_InternalStore_v2';
+    var DB_NAME = 'PrepBaccSerieS_InternalStore_v5';
     var STORE_NAME = 'contents';
     var DOWNLOADED_MAP = {};
 
@@ -1563,7 +1593,6 @@
       });
     }
 
-    /* Génère un PDF interne valide rendu par PDF.js dans l'application */
     function buildInternalCoursePdfBlob(titre, matiereLabel) {
       var safeTitle = String(titre).replace(/[^\x20-\x7EÀ-ÿ]/g, ' ').replace(/[()\\]/g, ' ');
       var safeSub = String('Préparation bacc serie S — ' + matiereLabel).replace(/[()\\]/g, ' ');
@@ -1597,21 +1626,34 @@
       return new Blob([pdf], { type: 'application/pdf' });
     }
 
+    function fetchBlobIfUrlProvided(url, fallbackBlob) {
+      if (!url) return Promise.resolve(fallbackBlob);
+      return fetch(url).then(function(res) {
+        if (!res.ok) return fallbackBlob;
+        return res.blob();
+      }).catch(function() {
+        return fallbackBlob;
+      });
+    }
+
     function downloadCourseToApp(matiere, idx) {
       var item = RESERVE_DATABASE.cours[matiere][idx];
       var key = 'cours_' + matiere + '_' + item.num;
-      var blob = buildInternalCoursePdfBlob(item.titre, LABELS_MATIERES[matiere]);
+      var fallback = buildInternalCoursePdfBlob(item.titre, LABELS_MATIERES[matiere]);
 
-      putInternalItem({
-        itemKey: key,
-        kind: 'cours',
-        matiere: matiere,
-        title: item.titre,
-        mimeType: 'application/pdf',
-        blob: blob,
-        savedAt: new Date().toLocaleDateString('fr-FR')
+      showToast('Téléchargement dans l\'application...');
+      fetchBlobIfUrlProvided(item.url, fallback).then(function(blob) {
+        return putInternalItem({
+          itemKey: key,
+          kind: 'cours',
+          matiere: matiere,
+          title: item.titre,
+          mimeType: 'application/pdf',
+          blob: blob,
+          savedAt: new Date().toLocaleDateString('fr-FR')
+        });
       }).then(function() {
-        showToast('Cours téléchargé dans l\'application');
+        showToast('Cours enregistré dans l\'application');
         refreshDownloadedIndex();
       });
     }
@@ -1620,17 +1662,20 @@
       var item = RESERVE_DATABASE.videos[matiere][idx];
       var key = 'video_' + matiere + '_' + item.num;
 
-      putInternalItem({
-        itemKey: key,
-        kind: 'video',
-        matiere: matiere,
-        title: item.titre,
-        duration: item.duree,
-        mimeType: 'video/mp4',
-        blob: null,
-        savedAt: new Date().toLocaleDateString('fr-FR')
+      showToast('Téléchargement dans l\'application...');
+      fetchBlobIfUrlProvided(item.url, null).then(function(blob) {
+        return putInternalItem({
+          itemKey: key,
+          kind: 'video',
+          matiere: matiere,
+          title: item.titre,
+          duration: item.duree,
+          mimeType: 'video/mp4',
+          blob: blob,
+          savedAt: new Date().toLocaleDateString('fr-FR')
+        });
       }).then(function() {
-        showToast('Vidéo téléchargée dans l\'application');
+        showToast('Vidéo enregistrée dans l\'application');
         refreshDownloadedIndex();
       });
     }
@@ -1688,13 +1733,15 @@
     }
 
     /* =========================================================================
-       3. LECTEUR PDF NATIF MULTI-ANDROID HAUTE NETTETÉ (PDF.JS)
+       3. LECTEUR PDF NATIF & LECTEUR VIDÉO NATIF INTÉGRÉ + FILIGRANE
        ========================================================================= */
     var pdfDocRef = null;
     var pdfCurrentPage = 1;
     var pdfTotalPages = 1;
     var clarityMode = 'high-mode';
     var tempBlobUrls = [];
+    var videoSpeedIndex = 0;
+    var VIDEO_SPEEDS = [1, 1.25, 1.5, 0.75];
 
     function openNativePdfReader(title, pdfBlob) {
       pdfDocRef = null;
@@ -1793,18 +1840,19 @@
     }
 
     function openInternalVideoModal(title, videoBlob, duration) {
+      videoSpeedIndex = 0;
       var url = '';
       if (videoBlob) {
         url = URL.createObjectURL(videoBlob);
         tempBlobUrls.push(url);
       }
 
-      var playerHtml = url
-        ? '<video class="video-el" controls autoplay playsinline webkit-playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture src="' + escapeAttr(url) + '"></video>'
-        : '<div style="height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#f8fafc; background:#0b1320; padding:14px; text-align:center;">' +
-            '<div style="font-size:1.5rem; margin-bottom:6px;">▶</div>' +
+      var mediaArea = url
+        ? '<video id="native-video-el" class="video-el" playsinline webkit-playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture src="' + escapeAttr(url) + '"></video>'
+        : '<div style="height:215px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#f8fafc; background:#09111c; padding:14px; text-align:center;">' +
+            '<div style="font-size:1.4rem; margin-bottom:6px;">▶</div>' +
             '<div style="font-size:0.86rem; font-weight:700;">' + escapeHtml(title) + '</div>' +
-            '<div style="font-size:0.76rem; color:#94a3b8; margin-top:4px;">Durée : ' + escapeHtml(duration) + ' • Lecture interne</div>' +
+            '<div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Durée : ' + escapeHtml(duration) + ' • Lecture interne</div>' +
           '</div>';
 
       var html =
@@ -1814,10 +1862,81 @@
         '</div>' +
         '<div id="reader-container" class="video-stage ' + clarityMode + '">' +
           buildWatermarkOverlay() +
-          playerHtml +
+          mediaArea +
+          '<div class="native-vid-controls">' +
+            '<input id="vid-seek" class="vid-timeline" type="range" min="0" max="100" value="0" step="0.1" oninput="seekNativeVideo(this.value)" />' +
+            '<div class="vid-bottom-row">' +
+              '<div class="vid-left-group">' +
+                '<button id="vid-play-btn" class="btn-action btn-read" onclick="toggleNativeVideoPlay()">▶ Lecture</button>' +
+                '<span id="vid-clock" class="vid-time">00:00 / ' + escapeHtml(duration) + '</span>' +
+              '</div>' +
+              '<button id="vid-speed-btn" class="vid-speed-btn" onclick="cycleVideoSpeed()">1x</button>' +
+            '</div>' +
+          '</div>' +
         '</div>';
 
       openReader(title, html);
+      bindNativeVideoEvents();
+    }
+
+    function bindNativeVideoEvents() {
+      var vid = document.getElementById('native-video-el');
+      if (!vid) return;
+
+      vid.addEventListener('timeupdate', function() {
+        var seek = document.getElementById('vid-seek');
+        var clock = document.getElementById('vid-clock');
+        if (seek && vid.duration && isFinite(vid.duration)) {
+          seek.value = (vid.currentTime / vid.duration) * 100;
+        }
+        if (clock) {
+          var cur = formatSec(vid.currentTime || 0);
+          var tot = (vid.duration && isFinite(vid.duration)) ? formatSec(vid.duration) : '--:--';
+          clock.textContent = cur + ' / ' + tot;
+        }
+      });
+
+      vid.addEventListener('play', function() {
+        var btn = document.getElementById('vid-play-btn');
+        if (btn) btn.textContent = '❚❚ Pause';
+      });
+
+      vid.addEventListener('pause', function() {
+        var btn = document.getElementById('vid-play-btn');
+        if (btn) btn.textContent = '▶ Lecture';
+      });
+    }
+
+    function toggleNativeVideoPlay() {
+      var vid = document.getElementById('native-video-el');
+      if (!vid) {
+        showToast('Lecteur vidéo interne prêt');
+        return;
+      }
+      if (vid.paused) vid.play().catch(function() {});
+      else vid.pause();
+    }
+
+    function seekNativeVideo(pct) {
+      var vid = document.getElementById('native-video-el');
+      if (!vid || !vid.duration || !isFinite(vid.duration)) return;
+      vid.currentTime = (Number(pct) / 100) * vid.duration;
+    }
+
+    function cycleVideoSpeed() {
+      videoSpeedIndex = (videoSpeedIndex + 1) % VIDEO_SPEEDS.length;
+      var rate = VIDEO_SPEEDS[videoSpeedIndex];
+      var vid = document.getElementById('native-video-el');
+      if (vid) vid.playbackRate = rate;
+      var btn = document.getElementById('vid-speed-btn');
+      if (btn) btn.textContent = rate + 'x';
+    }
+
+    function formatSec(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      var m = String(Math.floor(s / 60)).padStart(2, '0');
+      var r = String(s % 60).padStart(2, '0');
+      return m + ':' + r;
     }
 
     function switchClarity(mode) {
@@ -1862,7 +1981,7 @@
       histgeo: 'Histoire & Géographie'
     };
 
-    var FAVORIS_LIST = JSON.parse(readStorage('bacc_s_favs_v2') || '[]');
+    var FAVORIS_LIST = JSON.parse(readStorage('bacc_s_favs_v5') || '[]');
     var currentCours = 'maths';
     var currentVideo = 'maths';
 
@@ -1936,7 +2055,7 @@
     var activeQcm = QCM_BANK.slice();
     var qcmIndex = 0;
     var qcmLocked = false;
-    var points = parseInt(readStorage('bacc_s_points_v2') || '0', 10) || 0;
+    var points = parseInt(readStorage('bacc_s_points_v5') || '0', 10) || 0;
     var qcmSeconds = 30 * 60;
     var qcmTimer = null;
     var qodPos = 0;
@@ -2185,7 +2304,7 @@
         FAVORIS_LIST.push({ key: key, kind: kind, titre: item.titre });
         showToast('Ajouté aux favoris');
       }
-      writeStorage('bacc_s_favs_v2', JSON.stringify(FAVORIS_LIST));
+      writeStorage('bacc_s_favs_v5', JSON.stringify(FAVORIS_LIST));
       renderCourses(currentCours);
       renderVideos(currentVideo);
       renderFavs();
@@ -2277,7 +2396,7 @@
         fb.classList.add('ok');
         fb.textContent = '✅ Bonne réponse';
         points += 10;
-        writeStorage('bacc_s_points_v2', String(points));
+        writeStorage('bacc_s_points_v5', String(points));
         refreshStats();
       } else {
         el.classList.add('wrong');
@@ -2318,6 +2437,10 @@
     }
 
     function closeReader() {
+      var vid = document.getElementById('native-video-el');
+      if (vid && !vid.paused) {
+        try { vid.pause(); } catch (e) {}
+      }
       document.getElementById('reader-modal').classList.add('hidden');
       document.getElementById('modal-content').innerHTML = '';
       pdfDocRef = null;
