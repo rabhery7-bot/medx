@@ -47,6 +47,13 @@
       display: none !important;
     }
 
+    .svg-ico {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .app-shell {
       max-width: 460px;
       margin: 0 auto;
@@ -127,34 +134,52 @@
       background: linear-gradient(135deg, #132033 0%, #192b45 100%);
       border: 1px solid var(--border-brand);
       border-radius: 18px;
-      padding: 15px;
+      padding: 14px;
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
+    .logo-emblem-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .logo-emblem {
-      width: 54px;
-      height: 54px;
-      min-width: 54px;
+      width: 60px;
+      height: 60px;
       border-radius: 16px;
-      background: rgba(11, 17, 26, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(11, 17, 26, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .mada-map-box {
+      width: 36px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(11, 17, 26, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
     .logo-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.25;
+      line-height: 1.22;
     }
 
     .logo-tagline {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #cbd5e1;
       margin-top: 3px;
     }
@@ -169,7 +194,7 @@
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
     }
 
@@ -183,6 +208,7 @@
       border-radius: 13px;
       padding: 10px 13px;
       margin-bottom: 14px;
+      color: var(--text-secondary);
     }
 
     .search-box input {
@@ -290,15 +316,15 @@
     }
 
     .tile-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.22);
     }
 
     .tile-title {
@@ -403,12 +429,12 @@
     }
 
     .num-chip {
-      min-width: 28px;
+      min-width: 34px;
       height: 28px;
       border-radius: 8px;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent-cyan);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -456,7 +482,9 @@
       height: 34px;
       min-width: 34px;
       border-radius: 10px;
-      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
@@ -518,6 +546,9 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .qcm-q {
@@ -625,74 +656,154 @@
     .bg-dark { background: #1e293b; }
     .bg-violet { background: var(--accent-violet); }
 
-    /* LECTEUR PDF NATIF MULTI-ANDROID HAUTE NETTETÉ + FILIGRANE */
-    .clarity-bar {
+    /* LECTEUR PDF PLEIN ÉCRAN ULTRA-NET + ZOOM + NAVIGATION BASSE ANDROID */
+    .pdf-fullscreen-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #080d14;
       display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
     }
 
-    .clarity-btn {
+    .pdf-top-bar {
+      background: rgba(11, 17, 26, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pdf-top-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       flex: 1;
-      padding: 7px 10px;
-      border-radius: 9px;
+    }
+
+    .pdf-zoom-bar {
+      background: #0d1520;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .zoom-btn {
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      background: #0c121b;
-      color: var(--text-secondary);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 5px 10px;
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .clarity-btn.active {
+    .zoom-btn.active {
       background: var(--accent-blue);
       border-color: var(--accent-cyan);
       color: #fff;
     }
 
-    .pdf-nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      background: #0c121b;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .zoom-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      min-width: 48px;
+      text-align: center;
     }
 
-    .pdf-stage {
+    .pdf-viewport {
       position: relative;
+      flex: 1;
       width: 100%;
-      min-height: 360px;
-      max-height: 440px;
       overflow: auto;
-      border-radius: 12px;
-      background: #0e1622;
-      border: 1px solid var(--border-soft);
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      background: #0b111a;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 8px;
+      padding: 12px;
+    }
+
+    .pdf-canvas-wrap {
+      position: relative;
+      display: inline-block;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
     }
 
     .pdf-canvas-el {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
       display: block;
       background: #ffffff;
     }
 
-    .pdf-stage.low-mode .pdf-canvas-el {
-      filter: contrast(0.92) brightness(0.96);
+    .pdf-bottom-nav {
+      background: rgba(9, 14, 21, 0.98);
+      border-top: 1px solid var(--border-brand);
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 30;
     }
 
-    .pdf-stage.high-mode .pdf-canvas-el {
-      filter: contrast(1.05) brightness(1.01);
+    .pdf-nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pdf-nav-btn.primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .pdf-page-jump {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pdf-page-input {
+      width: 48px;
+      text-align: center;
+      background: #121b28;
+      border: 1px solid var(--border-soft);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 4px;
+      font-size: 0.8rem;
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     /* LECTEUR VIDÉO NATIF + FILIGRANE */
@@ -712,14 +823,6 @@
       border: none;
       object-fit: contain;
       background: #05080c;
-    }
-
-    .video-stage.low-mode .video-el {
-      filter: contrast(0.92) brightness(0.95);
-    }
-
-    .video-stage.high-mode .video-el {
-      filter: contrast(1.06) brightness(1.02);
     }
 
     .native-vid-controls {
@@ -771,10 +874,7 @@
 
     .watermark-layer {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       pointer-events: none;
       z-index: 20;
       display: grid;
@@ -809,7 +909,7 @@
       font-size: 0.68rem;
     }
 
-    /* MODALE */
+    /* MODALE VIDÉO */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -872,8 +972,8 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 1.08rem;
-      padding: 3px 8px;
+      font-size: 0.68rem;
+      padding: 4px 8px;
       cursor: pointer;
     }
 
@@ -897,7 +997,7 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      z-index: 80;
+      z-index: 120;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       white-space: nowrap;
     }
@@ -916,22 +1016,47 @@
     <!-- PAGE D'ACCUEIL -->
     <main id="screen-home" class="screen active">
       <div class="logo-banner">
-        <div class="logo-emblem" aria-label="Logo Préparation bacc serie S">
-          <svg width="52" height="52" viewBox="0 0 56 56" fill="none">
-            <rect x="4" y="4" width="48" height="48" rx="15" fill="#0d1724" stroke="#38bdf8" stroke-width="2.4" />
-            <path d="M20 16H33C36.3 16 39 18.7 39 22C39 25.3 36.3 28 33 28H23C19.7 28 17 30.7 17 34C17 37.3 19.7 40 23 40H37" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
-            <circle cx="40" cy="40" r="4.5" fill="#10b981" />
-          </svg>
+        <div class="logo-emblem-group">
+          <div class="logo-emblem" aria-label="Logo Cours Préparation Bacc S">
+            <svg width="46" height="46" viewBox="0 0 56 56" fill="none">
+              <defs>
+                <linearGradient id="baccGrad" x1="6" y1="6" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#2563eb" />
+                </linearGradient>
+              </defs>
+              <path d="M28 11L49 20L28 29L7 20L28 11Z" fill="url(#baccGrad)" />
+              <path d="M16 25V35C16 39 21.4 42 28 42C34.6 42 40 39 40 35V25" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M47 21V34" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" />
+              <circle cx="47" cy="36" r="3" fill="#10b981" />
+              <text x="28" y="52" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="800" font-family="sans-serif">BACC S</text>
+            </svg>
+          </div>
+          <div class="mada-map-box" aria-label="Carte de Madagascar">
+            <svg width="28" height="52" viewBox="0 0 40 76" fill="none">
+              <path
+                d="M23 3C26 5 28 9 29 13C32 18 35 23 36 29C37 35 35 41 33 47C31 53 28 59 24 64C20 69 15 73 11 73C9 73 8 70 9 67C10 62 11 58 10 54C8 49 5 44 5 38C5 31 8 24 12 18C15 13 18 8 21 4C21.6 3.2 22.3 2.8 23 3Z"
+                fill="rgba(16, 185, 129, 0.22)"
+                stroke="#34d399"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <circle cx="21" cy="32" r="2.6" fill="#38bdf8" />
+            </svg>
+          </div>
         </div>
         <div>
-          <div class="logo-title">Préparation bacc serie S</div>
-          <div class="logo-tagline">Espace de réserve • Cours, Vidéos & QCM</div>
-          <span class="logo-chip">✓ Stockage interne & lecture dans l'app</span>
+          <div class="logo-title">Cours Préparation Bacc S</div>
+          <div class="logo-tagline">Madagascar • Cours, Vidéos &amp; QCM</div>
+          <span class="logo-chip">Stockage interne &amp; PDF plein écran</span>
         </div>
       </div>
 
       <div class="search-box">
-        <span>🔍</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
         <input type="text" id="global-search" placeholder="Rechercher un cours, une vidéo ou un QCM..." oninput="handleSearch(this.value)" />
       </div>
 
@@ -965,7 +1090,12 @@
         </div>
         <div class="menu-grid">
           <button class="menu-tile" onclick="navigateTo('cours')">
-            <div class="tile-badge">📚</div>
+            <div class="tile-badge">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
             <div>
               <div class="tile-title">Cours (160)</div>
               <div class="tile-sub">20 par matière</div>
@@ -973,7 +1103,12 @@
           </button>
 
           <button class="menu-tile" onclick="navigateTo('videos')">
-            <div class="tile-badge">▶️</div>
+            <div class="tile-badge">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
             <div>
               <div class="tile-title">Vidéos (160)</div>
               <div class="tile-sub">20 par matière</div>
@@ -981,7 +1116,15 @@
           </button>
 
           <button class="menu-tile" onclick="navigateTo('qcm')">
-            <div class="tile-badge">☑️</div>
+            <div class="tile-badge">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="6" height="6" rx="1.5" />
+                <path d="M5.2 8.1l1.2 1.2 2.2-2.4" />
+                <line x1="13" y1="8" x2="21" y2="8" />
+                <rect x="3" y="13" width="6" height="6" rx="1.5" />
+                <line x1="13" y1="16" x2="21" y2="16" />
+              </svg>
+            </div>
             <div>
               <div class="tile-title">QCM (160)</div>
               <div class="tile-sub">20 par matière</div>
@@ -989,7 +1132,13 @@
           </button>
 
           <button class="menu-tile" onclick="navigateTo('bibliotheque')">
-            <div class="tile-badge">📥</div>
+            <div class="tile-badge">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
             <div>
               <div class="tile-title">Téléchargés</div>
               <div class="tile-sub">Mémoire interne</div>
@@ -1030,7 +1179,7 @@
         <button class="tab-pill" onclick="filterCourses('francais', this)">Français (20)</button>
         <button class="tab-pill" onclick="filterCourses('anglais', this)">Anglais (20)</button>
         <button class="tab-pill" onclick="filterCourses('ses', this)">SES (20)</button>
-        <button class="tab-pill" onclick="filterCourses('histgeo', this)">Histoire & Géo (20)</button>
+        <button class="tab-pill" onclick="filterCourses('histgeo', this)">Histoire &amp; Géo (20)</button>
       </div>
       <div id="courses-list" class="list-stack"></div>
     </section>
@@ -1045,7 +1194,7 @@
         <button class="tab-pill" onclick="filterVideos('francais', this)">Français (20)</button>
         <button class="tab-pill" onclick="filterVideos('anglais', this)">Anglais (20)</button>
         <button class="tab-pill" onclick="filterVideos('ses', this)">SES (20)</button>
-        <button class="tab-pill" onclick="filterVideos('histgeo', this)">Histoire & Géo (20)</button>
+        <button class="tab-pill" onclick="filterVideos('histgeo', this)">Histoire &amp; Géo (20)</button>
       </div>
       <div id="videos-list" class="list-stack"></div>
     </section>
@@ -1061,11 +1210,18 @@
         <button class="tab-pill" onclick="filterQcm('francais', this)">Français (20)</button>
         <button class="tab-pill" onclick="filterQcm('anglais', this)">Anglais (20)</button>
         <button class="tab-pill" onclick="filterQcm('ses', this)">SES (20)</button>
-        <button class="tab-pill" onclick="filterQcm('histgeo', this)">Histoire & Géo (20)</button>
+        <button class="tab-pill" onclick="filterQcm('histgeo', this)">Histoire &amp; Géo (20)</button>
       </div>
 
       <div class="qcm-top">
-        <span class="info-pill">⏱️ <span id="qcm-clock">30:00</span></span>
+        <span class="info-pill">
+          <svg class="svg-ico" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 1.5" />
+            <line x1="9.5" y1="2.5" x2="14.5" y2="2.5" />
+          </svg>
+          <span id="qcm-clock">30:00</span>
+        </span>
         <span class="info-pill">Q <span id="qcm-pos">1</span> / <span id="qcm-count">160</span></span>
       </div>
 
@@ -1081,7 +1237,7 @@
         <button class="btn-block bg-dark" onclick="prevQcm()">← Précédente</button>
         <button class="btn-block bg-blue" onclick="nextQcm()">Suivante →</button>
       </div>
-      <button class="btn-block bg-violet" onclick="toggleQcmDetail()">💡 Voir l'explication</button>
+      <button class="btn-block bg-violet" onclick="toggleQcmDetail()">Voir l'explication</button>
     </section>
 
     <!-- ESPACE INTERNE TÉLÉCHARGÉS -->
@@ -1096,7 +1252,7 @@
         </p>
         <input type="file" id="internal-file-input" accept=".pdf,video/*" multiple style="display:none" onchange="importLocalToApp(event)" />
         <button class="btn-block bg-blue" onclick="document.getElementById('internal-file-input').click()">
-          📥 Stocker un fichier dans l'application
+          Stocker un fichier dans l'application
         </button>
       </div>
       <div id="downloaded-list" class="list-stack"></div>
@@ -1106,12 +1262,45 @@
     <section id="screen-favoris" class="screen">
       <div class="section-head">
         <span class="section-title">Favoris</span>
-        <span class="section-meta">Cours & Vidéos</span>
+        <span class="section-meta">Cours &amp; Vidéos</span>
       </div>
       <div id="fav-list" class="list-stack"></div>
     </section>
 
-    <!-- MODALE LECTEUR INTERNE -->
+    <!-- LECTEUR PDF PLEIN ÉCRAN -->
+    <div id="pdf-fullscreen-viewer" class="pdf-fullscreen-shell hidden">
+      <div class="pdf-top-bar">
+        <button class="icon-btn" onclick="closePdfViewer()" aria-label="Fermer le lecteur PDF">✕</button>
+        <div id="pdf-viewer-title" class="pdf-top-title">Cours PDF</div>
+        <button class="zoom-btn" onclick="fitPdfToWidth()">Ajuster</button>
+      </div>
+
+      <div class="pdf-zoom-bar">
+        <button class="zoom-btn" onclick="stepPdfZoom(-0.25)">−</button>
+        <span id="pdf-zoom-label" class="zoom-label">100%</span>
+        <button class="zoom-btn" onclick="stepPdfZoom(0.25)">+</button>
+        <button id="btn-quality-ultra" class="zoom-btn active" onclick="setPdfQuality('ultra')">Ultra HD</button>
+        <button id="btn-quality-eco" class="zoom-btn" onclick="setPdfQuality('eco')">Éco</button>
+      </div>
+
+      <div id="pdf-viewport" class="pdf-viewport">
+        <div id="pdf-canvas-wrap" class="pdf-canvas-wrap">
+          <canvas id="pdf-render-canvas" class="pdf-canvas-el"></canvas>
+          <div class="watermark-layer" id="pdf-watermark-layer"></div>
+        </div>
+      </div>
+
+      <div class="pdf-bottom-nav">
+        <button class="pdf-nav-btn" onclick="changePdfPage(-1)">◀ Préc.</button>
+        <div class="pdf-page-jump">
+          <input id="pdf-page-input" class="pdf-page-input" type="number" min="1" value="1" onchange="jumpPdfPage(this.value)" />
+          <span>/ <span id="pdf-total-pages">1</span></span>
+        </div>
+        <button class="pdf-nav-btn primary" onclick="changePdfPage(1)">Suiv. ▶</button>
+      </div>
+    </div>
+
+    <!-- MODALE LECTEUR VIDÉO INTERNE -->
     <div id="reader-modal" class="modal-overlay hidden">
       <div class="modal-panel">
         <div class="modal-top">
@@ -1124,26 +1313,39 @@
 
     <div id="toast-box" class="notice-toast hidden"></div>
 
-    <!-- BARRE DE NAVIGATION BASSE -->
+    <!-- BARRE DE NAVIGATION BASSE (ICÔNES SVG MODERNES) -->
     <nav class="bottom-bar">
       <button class="bar-btn active" data-target="home" onclick="navigateTo('home', this)">
-        <span>🏠</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
         <small>Accueil</small>
       </button>
       <button class="bar-btn" data-target="cours" onclick="navigateTo('cours', this)">
-        <span>📚</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
         <small>Cours</small>
       </button>
       <button class="bar-btn" data-target="videos" onclick="navigateTo('videos', this)">
-        <span>▶️</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none" />
+        </svg>
         <small>Vidéos</small>
       </button>
       <button class="bar-btn" data-target="qcm" onclick="navigateTo('qcm', this)">
-        <span>☑️</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
         <small>QCM</small>
       </button>
       <button class="bar-btn" data-target="favoris" onclick="navigateTo('favoris', this)">
-        <span>❤️</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
         <small>Favoris</small>
       </button>
     </nav>
@@ -1152,17 +1354,13 @@
   <script>
     /* =========================================================================
        1. EMPLACEMENTS DES LIENS À COLLER (20 COURS & 20 VIDÉOS PAR MATIÈRE)
-       Collez vos liens directs (PDF ou vidéo) dans le champ `url: ""` de chaque
-       élément. Ces liens restent privés dans le code et ne sont pas affichés
-       aux utilisateurs : quand l'utilisateur clique sur "Télécharger", l'app
-       récupère le contenu et l'enregistre dans sa mémoire interne.
        ========================================================================= */
     var RESERVE_DATABASE = {
       cours: {
         maths: [
           { num: 1,  titre: "Cours 1 : Nombres complexes (Forme algébrique & trigonométrique)", url: "" },
           { num: 2,  titre: "Cours 2 : Nombres complexes et géométrie", url: "" },
-          { num: 3,  titre: "Cours 3 : Analyse d'une fonction", url: "assets/Images/(Analyse1)Cours_Preparation_Bacc_Serie_S_Analyse.pdf" },
+          { num: 3,  titre: "Cours 3 : Analyse d'une fonction", url: "assets/Images/(Analyse1) Cours_Preparation_Bacc_Serie_S_Analyse.pdf" },
           { num: 4,  titre: "Cours 4 : Dérivabilité, continuité et étude de fonctions", url: "assets/Images/(1)Lecon_Detaillee_Continuite_Derivabilite_15_Exemples .pdf" },
           { num: 5,  titre: "Cours 5 : Fonction logarithme népérien (ln)", url: "" },
           { num: 6,  titre: "Cours 6 : Fonction exponentielle (exp) et Primitive", url: "assets/Images/(exponentielle et primitive)Cours_Preparation_Bacc_Serie_S_Exponentielle_Primitives.pdf" },
@@ -1179,7 +1377,7 @@
           { num: 17, titre: "Cours 17 : Nombres premiers et théorème de Bézout", url: "" },
           { num: 18, titre: "Cours 18 : Géométrie dans l'espace (Produit scalaire)", url: "" },
           { num: 19, titre: "Cours 19 : Droites et plans de l'espace", url: "" },
-          { num: 20, titre: "Sujet : Bacc serie S 2021", url: "assets/Images/Mathématiques (série S ).pdf" }
+          { num: 20, titre: "Sujet : Bacc serie S 2021", url: "assets/Images/Mathématiques (série S).pdf" }
         ],
         pc: [
           { num: 1,  titre: "Cours 1 : Cinématique du point matériel", url: "" },
@@ -1517,7 +1715,7 @@
     };
 
     /* =========================================================================
-       2. STOCKAGE INTERNE À L'APPLICATION (INDEXEDDB — LIENS INVISIBLES)
+       2. STOCKAGE INTERNE À L'APPLICATION (INDEXEDDB)
        ========================================================================= */
     var db = null;
     var DB_NAME = 'PrepBaccSerieS_InternalStore_v5';
@@ -1595,7 +1793,7 @@
 
     function buildInternalCoursePdfBlob(titre, matiereLabel) {
       var safeTitle = String(titre).replace(/[^\x20-\x7EÀ-ÿ]/g, ' ').replace(/[()\\]/g, ' ');
-      var safeSub = String('Préparation bacc serie S — ' + matiereLabel).replace(/[()\\]/g, ' ');
+      var safeSub = String('Cours Preparation Bacc S - ' + matiereLabel).replace(/[()\\]/g, ' ');
       var contentStream =
         'BT\n' +
         '/F1 15 Tf\n' +
@@ -1608,7 +1806,7 @@
         '/F1 11 Tf\n' +
         '(Contenu telecharge et lu uniquement dans l application.) Tj\n' +
         '0 -20 Td\n' +
-        '(Rendu haute nettete multi-versions Android.) Tj\n' +
+        '(Lecteur PDF plein ecran multi-Android.) Tj\n' +
         'ET\n';
 
       var pdf =
@@ -1641,7 +1839,7 @@
       var key = 'cours_' + matiere + '_' + item.num;
       var fallback = buildInternalCoursePdfBlob(item.titre, LABELS_MATIERES[matiere]);
 
-      showToast('Téléchargement dans l\'application...');
+      showToast("Téléchargement dans l'application...");
       fetchBlobIfUrlProvided(item.url, fallback).then(function(blob) {
         return putInternalItem({
           itemKey: key,
@@ -1653,7 +1851,7 @@
           savedAt: new Date().toLocaleDateString('fr-FR')
         });
       }).then(function() {
-        showToast('Cours enregistré dans l\'application');
+        showToast("Cours enregistré dans l'application");
         refreshDownloadedIndex();
       });
     }
@@ -1662,7 +1860,7 @@
       var item = RESERVE_DATABASE.videos[matiere][idx];
       var key = 'video_' + matiere + '_' + item.num;
 
-      showToast('Téléchargement dans l\'application...');
+      showToast("Téléchargement dans l'application...");
       fetchBlobIfUrlProvided(item.url, null).then(function(blob) {
         return putInternalItem({
           itemKey: key,
@@ -1675,7 +1873,7 @@
           savedAt: new Date().toLocaleDateString('fr-FR')
         });
       }).then(function() {
-        showToast('Vidéo enregistrée dans l\'application');
+        showToast("Vidéo enregistrée dans l'application");
         refreshDownloadedIndex();
       });
     }
@@ -1683,17 +1881,17 @@
     function openInternalCourse(key) {
       getInternalItem(key).then(function(rec) {
         if (!rec) {
-          showToast('Téléchargez d\'abord ce cours dans l\'application');
+          showToast("Téléchargez d'abord ce cours dans l'application");
           return;
         }
-        openNativePdfReader(rec.title, rec.blob);
+        openFullScreenPdfReader(rec.title, rec.blob);
       });
     }
 
     function openInternalVideo(key) {
       getInternalItem(key).then(function(rec) {
         if (!rec) {
-          showToast('Téléchargez d\'abord cette vidéo dans l\'application');
+          showToast("Téléchargez d'abord cette vidéo dans l'application");
           return;
         }
         openInternalVideoModal(rec.title, rec.blob, rec.duration || '10:00');
@@ -1720,7 +1918,7 @@
       });
       chain.then(function() {
         event.target.value = '';
-        showToast('Stocké dans l\'application');
+        showToast("Stocké dans l'application");
         refreshDownloadedIndex();
       });
     }
@@ -1733,40 +1931,42 @@
     }
 
     /* =========================================================================
-       3. LECTEUR PDF NATIF & LECTEUR VIDÉO NATIF INTÉGRÉ + FILIGRANE
+       3. LECTEUR PDF PLEIN ÉCRAN ULTRA-NET + ZOOM + FILIGRANE
        ========================================================================= */
     var pdfDocRef = null;
     var pdfCurrentPage = 1;
     var pdfTotalPages = 1;
-    var clarityMode = 'high-mode';
+    var pdfZoom = 1.0;
+    var pdfQuality = 'ultra';
+    var pdfRenderTask = null;
     var tempBlobUrls = [];
     var videoSpeedIndex = 0;
     var VIDEO_SPEEDS = [1, 1.25, 1.5, 0.75];
 
-    function openNativePdfReader(title, pdfBlob) {
+    function renderWatermarkCells(targetEl) {
+      if (!targetEl) return;
+      var cells = '';
+      for (var i = 0; i < 8; i++) {
+        cells += '<div class="watermark-item">Préparation bacc serie S</div>';
+      }
+      targetEl.innerHTML = cells;
+    }
+
+    function openFullScreenPdfReader(title, pdfBlob) {
       pdfDocRef = null;
       pdfCurrentPage = 1;
       pdfTotalPages = 1;
+      pdfZoom = 1.0;
 
-      var html =
-        '<div class="clarity-bar">' +
-          '<button id="btn-low-clarity" class="clarity-btn ' + (clarityMode === 'low-mode' ? 'active' : '') + '" onclick="switchClarity(\'low-mode\')">Basse netteté</button>' +
-          '<button id="btn-high-clarity" class="clarity-btn ' + (clarityMode === 'high-mode' ? 'active' : '') + '" onclick="switchClarity(\'high-mode\')">Haute netteté</button>' +
-        '</div>' +
-        '<div class="pdf-nav-bar">' +
-          '<button class="btn-action btn-muted" onclick="changePdfPage(-1)">◀ Page</button>' +
-          '<span id="pdf-page-indicator">Page 1 / 1</span>' +
-          '<button class="btn-action btn-muted" onclick="changePdfPage(1)">Page ▶</button>' +
-        '</div>' +
-        '<div id="reader-container" class="pdf-stage ' + clarityMode + '">' +
-          buildWatermarkOverlay() +
-          '<canvas id="pdf-render-canvas" class="pdf-canvas-el"></canvas>' +
-        '</div>';
-
-      openReader(title, html);
+      document.getElementById('pdf-viewer-title').textContent = title;
+      document.getElementById('pdf-zoom-label').textContent = '100%';
+      document.getElementById('pdf-page-input').value = '1';
+      document.getElementById('pdf-total-pages').textContent = '1';
+      renderWatermarkCells(document.getElementById('pdf-watermark-layer'));
+      document.getElementById('pdf-fullscreen-viewer').classList.remove('hidden');
 
       if (!pdfBlob || !window.pdfjsLib) {
-        drawFallbackCanvas(title);
+        drawFallbackPdfCanvas(title);
         return;
       }
 
@@ -1781,62 +1981,116 @@
         pdfDocRef = doc;
         pdfTotalPages = doc.numPages || 1;
         pdfCurrentPage = 1;
+        document.getElementById('pdf-total-pages').textContent = String(pdfTotalPages);
         renderPdfPage(1);
       }).catch(function() {
-        drawFallbackCanvas(title);
+        drawFallbackPdfCanvas(title);
       });
+    }
+
+    function closePdfViewer() {
+      if (pdfRenderTask && typeof pdfRenderTask.cancel === 'function') {
+        try { pdfRenderTask.cancel(); } catch (e) {}
+      }
+      pdfRenderTask = null;
+      pdfDocRef = null;
+      document.getElementById('pdf-fullscreen-viewer').classList.add('hidden');
     }
 
     function renderPdfPage(pageNum) {
       if (!pdfDocRef) return;
+      if (pdfRenderTask && typeof pdfRenderTask.cancel === 'function') {
+        try { pdfRenderTask.cancel(); } catch (e) {}
+      }
+
       pdfDocRef.getPage(pageNum).then(function(page) {
         var canvas = document.getElementById('pdf-render-canvas');
-        if (!canvas) return;
+        var viewportBox = document.getElementById('pdf-viewport');
+        if (!canvas || !viewportBox) return;
+
         var ctx = canvas.getContext('2d');
-
         var baseViewport = page.getViewport({ scale: 1 });
-        var targetWidth = Math.min(390, Math.max(280, window.innerWidth - 54));
-        var scaleFactor = (targetWidth / baseViewport.width) * (clarityMode === 'high-mode' ? 2.0 : 1.0);
-        var viewport = page.getViewport({ scale: scaleFactor });
+        var availableWidth = Math.max(260, viewportBox.clientWidth - 24);
+        var fitScale = availableWidth / baseViewport.width;
+        var displayScale = fitScale * pdfZoom;
 
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        canvas.style.width = targetWidth + 'px';
-        canvas.style.height = 'auto';
+        var maxDpr = (pdfQuality === 'ultra') ? Math.min(window.devicePixelRatio || 1, 3) : 1;
+        var renderViewport = page.getViewport({ scale: displayScale * maxDpr });
 
-        document.getElementById('pdf-page-indicator').textContent = 'Page ' + pageNum + ' / ' + pdfTotalPages;
-        page.render({ canvasContext: ctx, viewport: viewport });
+        canvas.width = Math.floor(renderViewport.width);
+        canvas.height = Math.floor(renderViewport.height);
+        canvas.style.width = Math.floor(baseViewport.width * displayScale) + 'px';
+        canvas.style.height = Math.floor(baseViewport.height * displayScale) + 'px';
+
+        document.getElementById('pdf-page-input').value = String(pageNum);
+        document.getElementById('pdf-zoom-label').textContent = Math.round(pdfZoom * 100) + '%';
+
+        pdfRenderTask = page.render({ canvasContext: ctx, viewport: renderViewport });
       });
     }
 
     function changePdfPage(delta) {
       if (!pdfDocRef) return;
-      var nextPage = pdfCurrentPage + delta;
-      if (nextPage >= 1 && nextPage <= pdfTotalPages) {
-        pdfCurrentPage = nextPage;
+      var next = pdfCurrentPage + delta;
+      if (next >= 1 && next <= pdfTotalPages) {
+        pdfCurrentPage = next;
         renderPdfPage(pdfCurrentPage);
+        var vp = document.getElementById('pdf-viewport');
+        if (vp) vp.scrollTop = 0;
       }
     }
 
-    function drawFallbackCanvas(title) {
+    function jumpPdfPage(val) {
+      if (!pdfDocRef) return;
+      var num = parseInt(val, 10);
+      if (isNaN(num)) return;
+      num = Math.max(1, Math.min(pdfTotalPages, num));
+      pdfCurrentPage = num;
+      renderPdfPage(pdfCurrentPage);
+    }
+
+    function stepPdfZoom(delta) {
+      pdfZoom = Math.max(0.75, Math.min(3.0, Number((pdfZoom + delta).toFixed(2))));
+      if (pdfDocRef) renderPdfPage(pdfCurrentPage);
+      else drawFallbackPdfCanvas(document.getElementById('pdf-viewer-title').textContent);
+    }
+
+    function fitPdfToWidth() {
+      pdfZoom = 1.0;
+      if (pdfDocRef) renderPdfPage(pdfCurrentPage);
+      else drawFallbackPdfCanvas(document.getElementById('pdf-viewer-title').textContent);
+    }
+
+    function setPdfQuality(mode) {
+      pdfQuality = mode;
+      document.getElementById('btn-quality-ultra').classList.toggle('active', mode === 'ultra');
+      document.getElementById('btn-quality-eco').classList.toggle('active', mode === 'eco');
+      if (pdfDocRef) renderPdfPage(pdfCurrentPage);
+      else drawFallbackPdfCanvas(document.getElementById('pdf-viewer-title').textContent);
+    }
+
+    function drawFallbackPdfCanvas(title) {
       var canvas = document.getElementById('pdf-render-canvas');
       if (!canvas) return;
       var ctx = canvas.getContext('2d');
-      var scale = clarityMode === 'high-mode' ? 2 : 1;
-      canvas.width = 340 * scale;
-      canvas.height = 420 * scale;
-      canvas.style.width = '340px';
-      canvas.style.height = 'auto';
-      ctx.scale(scale, scale);
+      var dpr = (pdfQuality === 'ultra') ? Math.min(window.devicePixelRatio || 1, 2.5) : 1;
+      var w = Math.round(340 * pdfZoom);
+      var h = Math.round(460 * pdfZoom);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr * pdfZoom, 0, 0, dpr * pdfZoom, 0, 0);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 340, 420);
+      ctx.fillRect(0, 0, 340, 460);
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('Préparation bacc serie S', 20, 44);
+      ctx.fillText('Cours Préparation Bacc S', 20, 44);
       ctx.font = '13px sans-serif';
-      ctx.fillText(String(title).slice(0, 42), 20, 76);
+      ctx.fillText(String(title || '').slice(0, 42), 20, 76);
       ctx.fillStyle = '#475569';
-      ctx.fillText('Lecture interne dans l\'application.', 20, 112);
+      ctx.fillText('Lecture plein écran dans l\'application.', 20, 112);
+      document.getElementById('pdf-zoom-label').textContent = Math.round(pdfZoom * 100) + '%';
     }
 
     function openInternalVideoModal(title, videoBlob, duration) {
@@ -1855,13 +2109,14 @@
             '<div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Durée : ' + escapeHtml(duration) + ' • Lecture interne</div>' +
           '</div>';
 
+      var cells = '';
+      for (var i = 0; i < 8; i++) {
+        cells += '<div class="watermark-item">Préparation bacc serie S</div>';
+      }
+
       var html =
-        '<div class="clarity-bar">' +
-          '<button id="btn-low-clarity" class="clarity-btn ' + (clarityMode === 'low-mode' ? 'active' : '') + '" onclick="switchClarity(\'low-mode\')">Basse netteté</button>' +
-          '<button id="btn-high-clarity" class="clarity-btn ' + (clarityMode === 'high-mode' ? 'active' : '') + '" onclick="switchClarity(\'high-mode\')">Haute netteté</button>' +
-        '</div>' +
-        '<div id="reader-container" class="video-stage ' + clarityMode + '">' +
-          buildWatermarkOverlay() +
+        '<div class="video-stage">' +
+          '<div class="watermark-layer">' + cells + '</div>' +
           mediaArea +
           '<div class="native-vid-controls">' +
             '<input id="vid-seek" class="vid-timeline" type="range" min="0" max="100" value="0" step="0.1" oninput="seekNativeVideo(this.value)" />' +
@@ -1937,33 +2192,6 @@
       var m = String(Math.floor(s / 60)).padStart(2, '0');
       var r = String(s % 60).padStart(2, '0');
       return m + ':' + r;
-    }
-
-    function switchClarity(mode) {
-      clarityMode = mode;
-      var container = document.getElementById('reader-container');
-      var lowBtn = document.getElementById('btn-low-clarity');
-      var highBtn = document.getElementById('btn-high-clarity');
-
-      if (container) {
-        container.classList.remove('low-mode', 'high-mode');
-        container.classList.add(mode);
-      }
-      if (lowBtn && highBtn) {
-        lowBtn.classList.toggle('active', mode === 'low-mode');
-        highBtn.classList.toggle('active', mode === 'high-mode');
-      }
-      if (pdfDocRef) {
-        renderPdfPage(pdfCurrentPage);
-      }
-    }
-
-    function buildWatermarkOverlay() {
-      var cells = '';
-      for (var i = 0; i < 8; i++) {
-        cells += '<div class="watermark-item">Préparation bacc serie S</div>';
-      }
-      return '<div class="watermark-layer">' + cells + '</div>';
     }
 
     /* =========================================================================
@@ -2093,7 +2321,7 @@
         bibliotheque: 'Téléchargés',
         favoris: 'Favoris'
       };
-      document.getElementById('header-title').textContent = headings[screen] || 'Préparation bacc serie S';
+      document.getElementById('header-title').textContent = headings[screen] || 'Cours Préparation Bacc S';
 
       var back = document.getElementById('btn-back');
       if (screen === 'home') {
@@ -2179,7 +2407,7 @@
           '<div class="content-card">' +
             '<div class="content-top">' +
               '<div class="content-main">' +
-                '<div class="num-chip">' + (it.kind === 'cours' ? 'PDF' : '▶') + '</div>' +
+                '<div class="num-chip">' + (it.kind === 'cours' ? 'PDF' : 'VID') + '</div>' +
                 '<div class="content-name">' + escapeHtml(it.titre) + '</div>' +
               '</div>' +
             '</div>' +
@@ -2212,7 +2440,7 @@
               '<button class="fav-toggle ' + (isFav ? 'active' : '') + '" onclick="toggleFav(\'' + key + '\', \'cours\', \'' + matiere + '\', ' + idx + ')">♥</button>' +
             '</div>' +
             '<div class="content-footer">' +
-              '<span class="status-pill ' + (isDl ? 'status-ready' : 'status-pending') + '">' + (isDl ? 'Dans l\'application' : 'À télécharger') + '</span>' +
+              '<span class="status-pill ' + (isDl ? 'status-ready' : 'status-pending') + '">' + (isDl ? "Dans l'application" : 'À télécharger') + '</span>' +
               '<div class="action-row">' +
                 '<button class="btn-action btn-download" onclick="downloadCourseToApp(\'' + matiere + '\', ' + idx + ')">Télécharger</button>' +
                 '<button class="btn-action btn-read ' + (isDl ? '' : 'locked') + '" onclick="openInternalCourse(\'' + key + '\')">Lire</button>' +
@@ -2244,13 +2472,13 @@
           '<div class="content-card">' +
             '<div class="content-top">' +
               '<div class="content-main">' +
-                '<div class="num-chip">▶ ' + v.num + '</div>' +
+                '<div class="num-chip">V' + v.num + '</div>' +
                 '<div class="content-name">' + escapeHtml(v.titre) + '</div>' +
               '</div>' +
               '<button class="fav-toggle ' + (isFav ? 'active' : '') + '" onclick="toggleFav(\'' + key + '\', \'video\', \'' + matiere + '\', ' + idx + ')">♥</button>' +
             '</div>' +
             '<div class="content-footer">' +
-              '<span class="status-pill ' + (isDl ? 'status-ready' : 'status-pending') + '">' + (isDl ? 'Dans l\'application' : 'À télécharger') + '</span>' +
+              '<span class="status-pill ' + (isDl ? 'status-ready' : 'status-pending') + '">' + (isDl ? "Dans l'application" : 'À télécharger') + '</span>' +
               '<div class="action-row">' +
                 '<button class="btn-action btn-download" onclick="downloadVideoToApp(\'' + matiere + '\', ' + idx + ')">Télécharger</button>' +
                 '<button class="btn-action btn-read ' + (isDl ? '' : 'locked') + '" onclick="openInternalVideo(\'' + key + '\')">Lire</button>' +
@@ -2281,7 +2509,7 @@
           '<div class="content-card">' +
             '<div class="content-top">' +
               '<div class="content-main">' +
-                '<div class="num-chip">' + (isPdf ? 'PDF' : '▶') + '</div>' +
+                '<div class="num-chip">' + (isPdf ? 'PDF' : 'VID') + '</div>' +
                 '<div class="content-name">' + escapeHtml(row.title) + '</div>' +
               '</div>' +
             '</div>' +
@@ -2324,7 +2552,7 @@
           '<div class="content-card">' +
             '<div class="content-top">' +
               '<div class="content-main">' +
-                '<div class="num-chip">' + (f.kind === 'cours' ? 'PDF' : '▶') + '</div>' +
+                '<div class="num-chip">' + (f.kind === 'cours' ? 'PDF' : 'VID') + '</div>' +
                 '<div class="content-name">' + escapeHtml(f.titre) + '</div>' +
               '</div>' +
             '</div>' +
@@ -2394,7 +2622,7 @@
       if (choiceIdx === q.answer) {
         el.classList.add('correct');
         fb.classList.add('ok');
-        fb.textContent = '✅ Bonne réponse';
+        fb.textContent = 'Bonne réponse (+10 pts)';
         points += 10;
         writeStorage('bacc_s_points_v5', String(points));
         refreshStats();
@@ -2402,7 +2630,7 @@
         el.classList.add('wrong');
         if (btns[q.answer]) btns[q.answer].classList.add('correct');
         fb.classList.add('ko');
-        fb.textContent = '❌ Mauvaise réponse';
+        fb.textContent = 'Mauvaise réponse';
       }
     }
 
@@ -2443,7 +2671,6 @@
       }
       document.getElementById('reader-modal').classList.add('hidden');
       document.getElementById('modal-content').innerHTML = '';
-      pdfDocRef = null;
       while (tempBlobUrls.length) {
         try { URL.revokeObjectURL(tempBlobUrls.pop()); } catch (e) {}
       }
